@@ -144,6 +144,8 @@ jobs:
           go-version: '1.26.12'
           cache: false
       - run: make pkcs11-build bin/pqtls-healthcheck
+      - name: Prepare operator-owned lab directory
+        run: install -d -m 0700 .runtime
       - name: Token, deploy hook, lifecycle and recovery lab
         run: |
           python3 - <<'PY'
