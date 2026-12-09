@@ -10,7 +10,7 @@ post-quantum key exchange into existing HTTPS deployments. It combines Nginx
 and OpenSSL with configuration generation, authenticated TLS probes, isolated
 integration tests, bounded benchmarks, and browser compatibility checks.
 
-**Status: engineering prototype, v0.3.0.** Use it to evaluate a migration and
+**Status: engineering prototype, v0.3.1.** Use it to evaluate a migration and
 run a controlled pilot. Production acceptance and an independent security
 review remain open work.
 
@@ -78,7 +78,7 @@ The gateway can read the application traffic; this is hop-by-hop TLS.
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.3.0
+  --client-image pq-tls:0.3.1
 ```
 
 For a private CA, add `--ca-file /absolute/path/ca.pem`. The probe requests

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — Consistent loopback policy
+
+- Define the plain HTTP allowlist explicitly as IPv4 127.0.0.0/8 and IPv6 ::1.
+  This preserves rejection of IPv4-mapped IPv6 across Python patch releases
+  with different ipaddress.is_loopback classifications.
+- Retain Python CI failure details in check annotations for public diagnostics.
+
 ## 0.3.0 — Public engineering preview
 
 - Adopt KEMGate branding and Apache-2.0 licensing, with upstream license notices.

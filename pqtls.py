@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 PQ_GROUP = "X25519MLKEM768"
 PROFILES = {
     "compat": {
@@ -78,7 +78,11 @@ def upstream(value):
     normalized = endpoint(parsed.netloc)
     if parsed.scheme == "http":
         try:
-            local = ipaddress.ip_address(parsed.hostname).is_loopback
+            address = ipaddress.ip_address(parsed.hostname)
+            # is_loopback includes IPv4-mapped IPv6 on newer Python patches.
+            # Keep the accepted address space independent of that classifier.
+            local = (address in ipaddress.IPv4Network("127.0.0.0/8")
+                     or address == ipaddress.IPv6Address("::1"))
         except ValueError:
             local = False
         if not local:

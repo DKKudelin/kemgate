@@ -1,4 +1,4 @@
-IMAGE ?= pq-tls:0.3.0
+IMAGE ?= pq-tls:0.3.1
 GO ?= go
 
 .PHONY: build test test-client check lab doctor package benchmark browsers

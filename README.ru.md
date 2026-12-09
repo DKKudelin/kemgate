@@ -2,7 +2,7 @@
 
 [English](README.md) · [Архитектура](docs/ARCHITECTURE.md) · [Эксплуатация](docs/OPERATIONS.md) · [План](ROADMAP.md)
 
-Версия 0.3.0 — инженерный прототип. Собственный код управляет настройкой,
+Версия 0.3.1 — инженерный прототип. Собственный код управляет настройкой,
 проверкой и поставкой; криптографические примитивы реализованы upstream OpenSSL.
 Новый криптоалгоритм в этой версии не заявляется.
 
@@ -137,11 +137,11 @@ CLI находятся в `output/playwright/` и не входят в пере�
 ## Проверка своего HTTPS-сервера
 
 ```bash
-python3 pqtls.py doctor --client-image pq-tls:0.3.0
+python3 pqtls.py doctor --client-image pq-tls:0.3.1
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.3.0
+  --client-image pq-tls:0.3.1
 ```
 
 Для частного УЦ добавьте `--ca-file /absolute/path/ca.pem`. Проверка имени
@@ -195,9 +195,9 @@ WebSocket, gRPC, HTTP/3, mTLS, ACME и многодоменное управле
 ```bash
 make package
 cd dist
-sha256sum -c pq-tls-0.3.0-prototype.tar.gz.sha256
-tar -xzf pq-tls-0.3.0-prototype.tar.gz
-cd pq-tls-0.3.0
+sha256sum -c pq-tls-0.3.1-prototype.tar.gz.sha256
+tar -xzf pq-tls-0.3.1-prototype.tar.gz
+cd pq-tls-0.3.1
 sha256sum -c SHA256SUMS
 docker load -i image.tar
 make test

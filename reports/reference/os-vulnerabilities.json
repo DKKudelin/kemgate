@@ -3,10 +3,10 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a25ab3-e5fa-798e-8001-11b440345196",
-  "CreatedAt": "2026-12-09T13:07:48.986632196+01:00",
-  "ArtifactID": "sha256:190510a25bae3bbb35a7748f6a23bbe75ba2d3f65c72ddb6c6d6c2ec0ae860cf",
-  "ArtifactName": "pq-tls:0.3.0",
+  "ReportID": "01a25abc-18aa-72ff-830e-ab9c75179969",
+  "CreatedAt": "2026-12-09T13:16:46.250204009+01:00",
+  "ArtifactID": "sha256:f6c83defb523b57aeaf16ac87d3b596793eb9707e33eae90f1928a9b40281052",
+  "ArtifactName": "pq-tls:0.3.1",
   "ArtifactType": "container_image",
   "Metadata": {
     "Size": 222531584,
@@ -14,7 +14,7 @@
       "Family": "debian",
       "Name": "13.8"
     },
-    "ImageID": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99",
+    "ImageID": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386",
     "DiffIDs": [
       "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
       "sha256:4c3e40c776725dadd1875e0023923ad96879625601a23d82f710601ebdaa210e",
@@ -28,12 +28,12 @@
       "sha256:1db3756c3c3673c14c0fb1912750fd0551b7f8566aff925b377ed8699864b43a"
     ],
     "RepoTags": [
-      "pq-tls:0.3.0"
+      "pq-tls:0.3.1"
     ],
     "RepoDigests": [
-      "pq-tls@sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99"
+      "pq-tls@sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386"
     ],
-    "Reference": "pq-tls:0.3.0",
+    "Reference": "pq-tls:0.3.1",
     "ImageConfig": {
       "architecture": "amd64",
       "created": "2026-12-09T13:07:25.178832458+01:00",
@@ -162,7 +162,7 @@
         },
         {
           "created": "2026-12-09T12:07:25Z",
-          "created_by": "LABEL org.opencontainers.image.title=KEMGate org.opencontainers.image.version=0.3.0 org.opencontainers.image.source=https://github.com/DKKudelin/kemgate org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.description=Hybrid post-quantum TLS gateway and verification toolkit",
+          "created_by": "LABEL org.opencontainers.image.title=KEMGate org.opencontainers.image.version=0.3.1 org.opencontainers.image.source=https://github.com/DKKudelin/kemgate org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.description=Hybrid post-quantum TLS gateway and verification toolkit",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
@@ -232,7 +232,7 @@
           "org.opencontainers.image.licenses": "Apache-2.0",
           "org.opencontainers.image.source": "https://github.com/DKKudelin/kemgate",
           "org.opencontainers.image.title": "KEMGate",
-          "org.opencontainers.image.version": "0.3.0"
+          "org.opencontainers.image.version": "0.3.1"
         },
         "User": "10001:10001",
         "ExposedPorts": {
@@ -298,7 +298,7 @@
   },
   "Results": [
     {
-      "Target": "pq-tls:0.3.0 (debian 13.8)",
+      "Target": "pq-tls:0.3.1 (debian 13.8)",
       "Class": "os-pkgs",
       "Type": "debian",
       "Packages": [
@@ -7971,7 +7971,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ae5ecaeac23c3eccde2e3a21f5997e3fabfc760ad063ab7505c6c459712ec966",
+          "Fingerprint": "sha256:7d8f7fe369207e4aba9a6164ae0347a1ed935ea4dae31614ddaf3bdaa24ee16a",
           "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
           "Description": "It was found that apt-key in apt, all versions, do not correctly validate gpg keys with the master keyring, leading to a potential man-in-the-middle attack.",
           "Severity": "LOW",
@@ -8023,7 +8023,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d1b7b8deff83bdf72572ef50e67acb90e1d8a711c051200ae755cd0ab0f8b6c8",
+          "Fingerprint": "sha256:eb67d3d213d0192b566da5b405b2d901f293eaec1894550f7193ccbf606f8512",
           "Title": "[Privilege escalation possible to other user than root]",
           "Severity": "LOW",
           "VendorSeverity": {
@@ -8050,7 +8050,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2e2131a0be99f685058e835681a60e047f1f479aca8aa28083c5209fd507d4d2",
+          "Fingerprint": "sha256:8e1781db79351dfcbcb72cbcf69135b23068c766e8e4b360255264f3688da2af",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -8145,7 +8145,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a0c7c87000db6bb87c14baa81e356778136ce198df7a4b6c0f4b9b6d0389aeff",
+          "Fingerprint": "sha256:1dd6f9b7da5ff08ff9631f201166952f72d12df1fc10e81b73af745c3c446a22",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -8237,7 +8237,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:323520ba0212985327c8e2cf7a3f9b9b6e42ae2c2c6ea63d833c965a906491e1",
+          "Fingerprint": "sha256:0b399f3721302c3b2932e56786208cfe1d289a50a1dd4a9ad5c3ba9370c6b84c",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -8288,7 +8288,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b08fa214dbf233b5a9d37140da3b24fb3dce9d4446b00e0f6d52ef178aaa7f91",
+          "Fingerprint": "sha256:f2cca17b69d15f8f92391d7a77fccc9658d6fb21e68d41582465cf067db052f5",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -8379,7 +8379,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f5b13e07710ffe518e64a60d1d0e3422c9261a20535b3dce62e27df6baef78aa",
+          "Fingerprint": "sha256:ed05713de3b58fb151abafcf5bb6051aa608c78da730239be949a3a480d04022",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -8435,7 +8435,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:39b87cd25573aad0054d2edae30fa3d97225c110c526b1bf4f4677ff040bdb1d",
+          "Fingerprint": "sha256:b8beb0a083ef0a46faabd9ae5e76538d6d842da72ee39d262753f9c9eab60166",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -8504,7 +8504,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:cefcd41804c201e94c4bd3433b84f982f9d4f2291bd5c8c8e52460a67a185452",
+          "Fingerprint": "sha256:8fd07963d000630dfa5483da25d97af122a44a2019fabbb46b5c46ac477f7aba",
           "Title": "coreutils: race condition vulnerability in chown and chgrp",
           "Description": "In GNU Coreutils through 8.29, chown-core.c in chown and chgrp does not prevent replacement of a plain file with a symlink during use of the POSIX \"-R -L\" options, which allows local users to modify the ownership of arbitrary files by leveraging a race condition.",
           "Severity": "LOW",
@@ -8558,7 +8558,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d62a0a84ba9f9f071dda6da6e224ae5277814141a9bd937c5192f9ce22c866de",
+          "Fingerprint": "sha256:da4b861146a098f5ee424f64c3884c70ad6ea47c2c9f235357ee8032b8f68e28",
           "Title": "coreutils: Heap Buffer Under-Read in GNU Coreutils sort via Key Specification",
           "Description": "A flaw was found in GNU Coreutils. The sort utility's begfield() function is vulnerable to a heap buffer under-read. The program may access memory outside the allocated buffer if a user runs a crafted command using the traditional key format. A malicious input could lead to a crash or leak sensitive data.",
           "Severity": "LOW",
@@ -8649,7 +8649,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:49fa0c2208813ce651190baf5b77f9f81fde8c67709e1b03fb90e14f4e6db5a4",
+          "Fingerprint": "sha256:0ea344cf7e2a29376facc2a91800e98ceaad270da96947f25f1b890fe859a32f",
           "Title": "coreutils: GNU coreutils uniq: Denial of Service and information disclosure via out-of-bounds read with multibyte input",
           "Description": "GNU coreutils uniq is vulnerable to an out‑of‑bounds read due to incorrect handling of multibyte input when the -w (--check-chars) option is used. The find_field() function miscalculates the byte length of characters by repeatedly processing a fixed pointer instead of advancing through the input, resulting in an inflated length value. \nThis incorrect length is later used in a memcmp operation, causing reads beyond the allocated buffer when processing crafted multibyte input.\n\nWhen running GNU coreutils uniq with attacker-provided arguments, this behavior leads to a crash and potential adjacent heap memory exposure.\n\n\nThis issue has been fixed in the commit d64e35a8a4c0e4608321433e0d84d917e4e36371.",
           "Severity": "LOW",
@@ -8730,7 +8730,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e33f40f002a6c932d9ee9d2f5aea0c8bf2f6572dde2e9189171161bc16f9170c",
+          "Fingerprint": "sha256:751a351d9bfd3db1a43102ef9a52a495f0cdd03018fc143b4609bde81bbb517d",
           "Title": "coreutils: GNU coreutils unexpand: Denial of Service via crafted tab stop values",
           "Description": "GNU coreutils unexpand is vulnerable to a heap-based buffer overflow due to an integer overflow during buffer allocation when processing large tab stop (-t) values. The multiplication used to calculate the allocation size can wrap around, resulting in an undersized buffer.\nWhen processing crafted input, subsequent writes exceed the allocated memory, leading to an out‑of‑bounds heap write.\n\nWhen running GNU coreutils unexpand with attacker-provided large tab stop (-t) arguments, this behavior leads to a crash and potentially achieve a heap write primitive depending on memory layout.\n\n\n\n\n\n\n\n\n\n\nThis issue has been fixed in the commit b60a159fdc5bfcf9988d3a4cb6f53abe8ad5d35d",
           "Severity": "LOW",
@@ -8806,7 +8806,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7458ff22908d49105979b3c59d77360b1ffad733276106c053d942cc2af4a686",
+          "Fingerprint": "sha256:243fa68282cfbf8320c8c2ae9b7f0756b2090b220d996b4dee234ca5f8f47f8a",
           "Title": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
           "Description": "A flaw was found in dash. When built without libc fnmatch, the internal pmatch() matcher implements * by unbounded recursion over candidate positions. A local user who can plant filenames, or otherwise feed that matcher, can make a short multi-star pattern such as *.*.*.*.*.tar.gz consume excessive CPU.",
           "Severity": "LOW",
@@ -8854,7 +8854,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:30106bed3d6c5db9959de6f882b888fc81a9264d79d8b17a966f4278da50e93e",
+          "Fingerprint": "sha256:d02d121884d0ffa427ebb302e1807ebed752643264a9288e78c44b6bb09db88b",
           "Title": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
           "Description": "A flaw was found in dash. The printf builtin reserves four bytes before converting a Unicode \\u or \\U escape, but the multi-byte token can need five or six bytes. A local user who can supply such an escape to dash printf or echo %b, including through dash -c and a positional argument, can write one or two bytes past that reservation.",
           "Severity": "LOW",
@@ -8902,7 +8902,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4157d79105f06cbcaba3de21f80ef9e426d470706ece73a96d336282cede36d1",
+          "Fingerprint": "sha256:5554a834c848a7adc9e7a8c30fbba5d8a67b8835b11b2f72da3e3ac6091d4da7",
           "Title": "diffutils: heap‑based buffer overflow due to multiple signed integer overflows in line‑mapping calculations",
           "Description": "diff3 tool from GNU diffutils is vulnerable to a heap‑based buffer overflow due to multiple signed integer overflows in line‑mapping calculations. Incorrect arithmetic in mapping line ranges can result in corrupted values being used for memory allocation and loop bounds.\nWhen processing crafted diff output, these overflows may cause the application to allocate insufficient memory and subsequently perform out‑of‑bounds writes during internal processing. \nAn attacker who can control the output of the diff program used by diff3 (e.g. via --diff-program pointing to a malicious script) can trigger out-of-bounds writes, resulting in a crash and potentially remote code execution depending on the environment.\n\n\nThis issue has been fixed in commit 9ff04d5b84743e331e80b589335a52c5480d1815 \n\nNOTE:\nThe project maintainers claim that this is not a security issue. They state that the worst outcome this issue can cause is a crash of diff and that it cannot be used to escalate privileges.",
           "Severity": "LOW",
@@ -8953,7 +8953,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3ee7445f6460a3f0e248f6c0d44d9e0adcd3fcaa850248e903371f71acf11510",
+          "Fingerprint": "sha256:b1ffcc28577f1e45b4153064867b688558d6b007ff6d295297baa22a2e7085cd",
           "Title": "A directory traversal bug was discovered when unpacking 3.0 (quilt) so ...",
           "Description": "A directory traversal bug was discovered when unpacking 3.0 (quilt) source packages, where the packaging tarball could contain the quilt database directory (.pc) with attacker controlled symlinks, where that in combination with patches that would fail to apply, could be used to make the code used to restore the backup files to either modify or remove the files pointed to by the attacker controlled symlinks.",
           "Severity": "MEDIUM",
@@ -8991,7 +8991,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:cd0ac4ffe23b26b92cc84b398e1b1b5eea6d4b1741778b01cc5a00e4c50b7db9",
+          "Fingerprint": "sha256:007f23c98f00a4c01a4dacec97cb2747be4ea5d1c503820b80e0c765b8d0f4f8",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -9068,7 +9068,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:bcd5882bb03da1468cf986a2a80e53caa05e8584c7cbcefa6a49a10904344a1e",
+          "Fingerprint": "sha256:e5ee3c63b5cfb9e85fcbfe9ac190aafd0b35441f15a76f098f1bbfcb05c20d07",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -9143,7 +9143,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0b71df137e752fdfe11737875a80648b947ddaa548c94c536082b8c9b1c9b0ff",
+          "Fingerprint": "sha256:d116f61ed71783fc74c1000a1b6a923d12c5d10c467277621dc34ce3e4ba2db9",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -9218,7 +9218,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6b66c6fa7e3912bc7575a3c54aceb72edd66778974b56fddc1fd2fb5f3c18924",
+          "Fingerprint": "sha256:fc13935345c0017670842a0f5e6fa556752c4032ba081aa10b33dc9ce128591e",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -9292,7 +9292,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0f63f2bb06df8be054cd0fec240706fcd833efe26e1e66508db5e8a1ea844deb",
+          "Fingerprint": "sha256:335136cbe8b71fc1e30dbc8ceea8d8d720f4b495c33cbe036e72311f79d244f8",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -9340,7 +9340,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:19c497369e1a84714e2e1894c140cd37937017cdec5ee58224c9e215500b69f4",
+          "Fingerprint": "sha256:75e977f96edad6c4bdc37f9fff3060a0fcd26ab74c76c088d69113bfe61aac54",
           "Title": "gcc: libstdc++ integer overflow in `new` operator",
           "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
           "Severity": "MEDIUM",
@@ -9409,7 +9409,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:13709126b8b281e15a48f804ddb8a1b06cc5a4c71361059ab855e7e3f1337964",
+          "Fingerprint": "sha256:08ba32a1ac05341da9a84011fbc3c8329ec4de94901f0d0f73d511fe57d2767e",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "LOW",
@@ -9484,7 +9484,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e1a40c7ebeac3bce3c16448fc4701261b16249307a8e19685cdf5be67c9da512",
+          "Fingerprint": "sha256:33cc92d57294d6d49799fd4016e2cf350f26a62015750fdaf89146b81dba818b",
           "Title": "acl: Symlink traversal privilege escalation via libacl functions",
           "Description": "acl before version 2.4.0 contains a symlink traversal vulnerability in the libacl pathname-based functions acl_get_file(), acl_set_file(), acl_extended_file(), and acl_delete_def_file() that allows local attackers to escalate privileges by replacing any pathname component with a symbolic link. Attackers who control any component of a pathname processed by a privileged caller can redirect ACL read or write operations to arbitrary files or directories, enabling unauthorized manipulation of access control lists and local privilege escalation.",
           "Severity": "HIGH",
@@ -9563,7 +9563,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:20af2c46e1a9a8b543f0096b1918c56527fc206e842fc2625060eab6a42f64f7",
+          "Fingerprint": "sha256:5465c4eab60c32584eb3235bf6705cc21c4fd235541edd871d63d692c61f67dc",
           "Title": "acl: TOCTOU Symlink Traversal via getfacl/setfacl",
           "Description": "acl before version 2.4.0 contains a time-of-check to time-of-use (TOCTOU) race condition vulnerability that allows local attackers to escalate privileges by replacing a pathname component with a symbolic link between an lstat() check and subsequent symlink-following operations such as stat(), chown(), chmod(), acl_get_file(), and acl_set_file(). Attackers who control a pathname component can redirect file access control list operations to arbitrary files when getfacl, setfacl, or chacl is invoked by a privileged process over an attacker-controlled path, resulting in local privilege escalation.",
           "Severity": "MEDIUM",
@@ -9629,7 +9629,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:931cfbf67b1eb2e81460a1f880cc3295da7137556361dc97891e28df9dad9026",
+          "Fingerprint": "sha256:77abb70ebe9a5ad37abb1c8fb304559d136c9b90014199ee0dea84ba5de58ade",
           "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
           "Description": "It was found that apt-key in apt, all versions, do not correctly validate gpg keys with the master keyring, leading to a potential man-in-the-middle attack.",
           "Severity": "LOW",
@@ -9680,7 +9680,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6569819d6fe7612e6440282a7816cc2ce92d78c3dcaa4a989cec22977285837d",
+          "Fingerprint": "sha256:bf2c195623e2bf7eb6015f5a295256470c7353b33ebcefe7f14e3ec536654834",
           "Title": "attr: attr: Symlink Traversal Privilege Escalation via getfattr and setfattr",
           "Description": "attr before version 2.6.0 contains a symlink traversal vulnerability in the getfattr and setfattr utilities that allows local attackers to escalate privileges by replacing a pathname component with a symbolic link during directory hierarchy traversal. Attackers who control a pathname component can redirect getfattr and setfattr operations to arbitrary files by substituting a symlink, leading to local privilege escalation when getfattr or setfattr is invoked by a privileged process over an attacker-controlled path.",
           "Severity": "MEDIUM",
@@ -9751,7 +9751,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:593a9b825b747641dcade1dd84ec1ce1ea17b87f1927f173550c02105dbf15b8",
+          "Fingerprint": "sha256:ad9155dff3d9edd5751a894b4ee6dab55519ef8c087a5817af56e1ee28f32c43",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -9846,7 +9846,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:43d5df8da5831076a3fafcdc619ddb3ec1b9993df6810d7da5a658384d11b0fe",
+          "Fingerprint": "sha256:731e05104818bc5f317627c9f7a396260237e0111ba1e39ec6e787f6cb16ad0c",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -9938,7 +9938,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:443c113106d4205eaeddc109c1bf9a6a427c8ad1b72d8ef5571e82426e60b31c",
+          "Fingerprint": "sha256:b7561a8a89c09b92674acac4b9809e760e577df3f9f9cb291a71b0b07237100f",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -9989,7 +9989,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:da20d39f9d9e2ffda95bf9c32ba683d0d41ef754c53c76e734edde419c8f0f7c",
+          "Fingerprint": "sha256:2dfde444ead57a0e8d63e3af7337855d152dae52622d84183f87d9b2501e5040",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -10080,7 +10080,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1c5b1c561e1ba8f32084603727bd0135ab3e72553e33322f320d3989f1fe71e2",
+          "Fingerprint": "sha256:b4517b24e280c74b71bdaf5395383a1b6546373c19976f11700a30b092ab3c22",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -10136,7 +10136,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ac417efaac082b1351e0ed6ae8625895c46eefae3b05bcffb36f18ed1b7d16a0",
+          "Fingerprint": "sha256:25190ef0f37da91af37fbdfce9b309f98f7c77990d828f90810fa385d8f765ad",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -10204,7 +10204,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ddc754f0d924d305ab02592838f68deecf0a91930e683251eac63b5c51747b09",
+          "Fingerprint": "sha256:243e2201d0903e01b8a64c9486da3c0e4ac5f6dc5af7a85b85f7c202e6d5e5ff",
           "Title": "bzip2: bzip2: Denial of Service in bzip2recover via a specially crafted file",
           "Description": "bzip2 contains an off‑by‑one error in the bzip2recover utility. When processing a specially crafted file, the application performs an out‑of‑bounds write to a global buffer, resulting in memory corruption and a crash (denial of service).\n\nThis issue was fixed in bzip2 patch 35d122a3df8b0cc4082a4d89fdc6ee99f375fe67",
           "Severity": "MEDIUM",
@@ -10256,7 +10256,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4aa820f07e0692336f405fa3c8a5c5e58d9658469e2b5be3110deed33ff05114",
+          "Fingerprint": "sha256:a5763f9a88781cc9bfc82b9686ebba3db558034bddb249b3b18d4dcdcde71446",
           "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
           "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
           "Severity": "LOW",
@@ -10313,7 +10313,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ff09f71137ca160c76e17aaa2cb4e532789fc85b45d4c5ab139967ca0a3809b0",
+          "Fingerprint": "sha256:3202b8e2332943f0627afb0fe3b5372ed8867b4a9ba464e9178683e402447911",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
           "Severity": "LOW",
@@ -10377,7 +10377,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:df5c8c768659f013291e7a56b065e089acbb9b207ca49ea7576676d6691b3574",
+          "Fingerprint": "sha256:97ae2914d1a3fb1ef48ea4ed40648fe5f8d23f36fd74b7195be35caba9f3d11e",
           "Title": "glibc: stack guard protection bypass",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -10430,7 +10430,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:cfa71622363cac73810c1be64b62a73e9a398fafc0f91493090e1bb524a07822",
+          "Fingerprint": "sha256:4b1ebf353216ac73ac25b103b4eb15466fd9dd70b3f65ea237275b0e08f4d771",
           "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
           "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -10486,7 +10486,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5d2eafd02754ee9d0385f5b0768eefd424818bae7b45187411f66c2e9d35d16b",
+          "Fingerprint": "sha256:4606f160a7d4fc3c8cb7bb0c82e00416e65ac13506c0b1f7259b121f84c64db6",
           "Title": "glibc: ASLR bypass using cache of thread stack and heap",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -10546,7 +10546,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:eaabeb91cb422f442c0267138af3e4cd8f5550ccdc87f5cd9c68a69c7e8ca47e",
+          "Fingerprint": "sha256:c9cec584bae36b8166cb0140d531ef527df5db76a7d322ea1ff2e8d04a326b9d",
           "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
           "Severity": "LOW",
@@ -10605,7 +10605,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f8db76c67eeb97f73bf621721b331ea5ec8cc8acc849d8e4b0a92858dd1fc07d",
+          "Fingerprint": "sha256:1f36ac134d2622524a99025fd86ac6df7820bd0a70357b98870fd1322414b41a",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
           "Severity": "LOW",
@@ -10660,7 +10660,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:063ce13f128cfb4eedaefbe7801882045da3faa9db7d69feec77f8fa6f1272fe",
+          "Fingerprint": "sha256:04265210c0eee08a5ddd874837968ea9c66cd8206aa9272ef11eb2fb60c6ce6f",
           "Title": "[Double free after allocation failure in regcomp and regexec]",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "UNKNOWN",
@@ -10694,7 +10694,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7f1dcdc3239516ac42dc125491dd066b88d2185517942238c33965e9c3c71c0f",
+          "Fingerprint": "sha256:646461a309635651fd7c0ed7b45e2c2e4f2c42d090a012aefd3d78ee57068f70",
           "Title": "[catopen: Directory traversal via the LANG environment variable]",
           "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
           "Severity": "UNKNOWN",
@@ -10728,7 +10728,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:13d380d393fe50220d65d6dbd480f03886d4cb06bcfa21ad1cbf285dba803078",
+          "Fingerprint": "sha256:5ce24b93132148b1655c950a5d715212a06c6b346de1e3e84e6157f77f267782",
           "Title": "[Potential buffer overflow in wcrtomb and wcsrtombs with the CP1255 charset]",
           "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
           "Severity": "UNKNOWN",
@@ -10763,7 +10763,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3c250842adb3bb4c9cd9ba2f0d244c90c490fd63eccddf1d32947c0aeee674e8",
+          "Fingerprint": "sha256:c3ed71aa1743c71706498285133974a3fae9dc23d9c1df2432ff950c0f221e09",
           "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
           "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
           "Severity": "LOW",
@@ -10820,7 +10820,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4cc0016ed9d1a664b767064e33e7cef40e9d0dfb3853b2e759e648adcb329d7e",
+          "Fingerprint": "sha256:6841a348e1ba7278ed86f502c59c0e6a0daf1c7fc07833d06e26e0447e2c9cd5",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
           "Severity": "LOW",
@@ -10884,7 +10884,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ce48b2a2ec3329e6ba7ee41644cd5e6fe54bddb1910855470410f3c3e5617b71",
+          "Fingerprint": "sha256:d085e01ad21b2ceba137df821524917c7198f4002b38ee54da3b718c88ef0e79",
           "Title": "glibc: stack guard protection bypass",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -10937,7 +10937,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3b8e11a89bd365a4509c4495f401199352010576f7d3be629bc70e499a199c4d",
+          "Fingerprint": "sha256:b2bb457192702f214cb7238dd70e8799ccb17ab63c59f0ff3e68161479d55a62",
           "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
           "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -10993,7 +10993,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5b71705baa36fde3b55e864a350c09e75959ef9782de630a663997c85bc617e6",
+          "Fingerprint": "sha256:af77d7fc9b82d71a9792781a0d1c11c5ff9fdb16b0ebf366c372b54ef04f700c",
           "Title": "glibc: ASLR bypass using cache of thread stack and heap",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -11053,7 +11053,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9f5880176ab8a51d32ea8ae7f914b78535b55d1f92523eca7583ae445dbdc2df",
+          "Fingerprint": "sha256:35cf41ccc7c836dea0f736b301ba6135697d0014443d156ad2d053eb0377ec96",
           "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
           "Severity": "LOW",
@@ -11112,7 +11112,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7879c22cdeb2f94b4cd25536d58a7ec9d2b6c9d42467a8c1494cd7009589e06a",
+          "Fingerprint": "sha256:f2b7e09dc01a8643b748e78ecf70bce5383f056eb64a590d363db0d8f1bb5f22",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
           "Severity": "LOW",
@@ -11167,7 +11167,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c51ebef447aea64bd7da575ea6f7ac3d1f568404e4bb5b113a17db1ce3450c9e",
+          "Fingerprint": "sha256:bc3298b62955c01e7b7ce0166d367cc67f3c953ba200d570cfde8ab11a271c67",
           "Title": "[Double free after allocation failure in regcomp and regexec]",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "UNKNOWN",
@@ -11201,7 +11201,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6eb554ef7b68b7dd02803c3128cb51d7c07a0c582ba86647ad22628af5b9664f",
+          "Fingerprint": "sha256:eecdebfa1f82fe1ec30d0417e87b1042fc58a9557b6f08a03ea05edb203aebda",
           "Title": "[catopen: Directory traversal via the LANG environment variable]",
           "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
           "Severity": "UNKNOWN",
@@ -11235,7 +11235,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5ae79fb254fb16d5ad364ec6c235ca01fd677c5bd5d78e5b2e6840f082c639b1",
+          "Fingerprint": "sha256:d6ba6de24d40e74fbf93afdd6cefdc244d14ef841bec8e01022a65dd532b50d9",
           "Title": "[Potential buffer overflow in wcrtomb and wcsrtombs with the CP1255 charset]",
           "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
           "Severity": "UNKNOWN",
@@ -11269,7 +11269,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:35d9a64fdc8ae1ff7a467899b48a919640522bf88d2120a9cbd23792ff70b024",
+          "Fingerprint": "sha256:3d650ca03b5433c4573d5d72cc0f30b91016a4a9dd27e5012dde0292aa3d46ff",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -11346,7 +11346,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b0c923768a64dd12fc5c5001a1dcb17846e527d899ee9404c72bbcf94e9f5dc6",
+          "Fingerprint": "sha256:0e73b68c8d9c957db087db120cb9adc26a1dbaa3874fda12333a690948b539e3",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -11421,7 +11421,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:fe067c78d6a5b0ab1f00045b13e4b1a7bb45cb5e7fc4053fd324feea67cb5e67",
+          "Fingerprint": "sha256:7fa951ed064d2373a752ef40f4e0638e45b97e4e581f1c70bba34d80bb894e45",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -11496,7 +11496,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1d9ea7a92c8f2987c17189eb176eee6cee1f4f6a7f6a83d0921129e1737487cb",
+          "Fingerprint": "sha256:fe059ac4b0491ab96106c30611cfc9648279b091353f5f1b67484640bf7e29ef",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -11570,7 +11570,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2eeddd6938947bbe31ab473ec44d89e4733deb6fe4b7ab59434cb4480802c845",
+          "Fingerprint": "sha256:4e4bead42dc0edc978c193a5404a5954d46f40020effe329156752d842246139",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -11618,7 +11618,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5f3d110032292d091c5dbf80995b53e49ca265b2e935c07104bd5e7b1d2759e0",
+          "Fingerprint": "sha256:c0ec53b2dc134b462b01b39f815cb76ca3c1852637df523de0c7d0f090d19a88",
           "Title": "gcc: libstdc++ integer overflow in `new` operator",
           "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
           "Severity": "MEDIUM",
@@ -11687,7 +11687,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:680a856eb157bf1b610c911ff0a36763b2ea5c49b42dbc52947eb580931cde14",
+          "Fingerprint": "sha256:bec8f91254af3ad59615fb1ad79a177414dc4448e93a2a9e521ae266aa079e2b",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "LOW",
@@ -11762,7 +11762,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:861d140f9a240d066d054a57c0ec19fd76f7501b41ab741cd324c46d8e64a3d0",
+          "Fingerprint": "sha256:9b236b6d3f86b788861eed6eabd0e1d22a78bba0b65c0976f20df38bd9a621e9",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -11857,7 +11857,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8a2164a063801c189939d544752bb05cf35ac4e495e0f2e9bf66992e99318901",
+          "Fingerprint": "sha256:295a5d5d0c19d49489504b2f90e455d2ce942bf30ef523c38a814f4349c6028c",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -11949,7 +11949,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:88a45fb3d328c0574f28c99bdf952f74442462692adde63213d0ad4daea7b3f2",
+          "Fingerprint": "sha256:202c73989ed8d3e863f696f885e6c17d0dfe445d92d382cb7667a121cad3243e",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -12000,7 +12000,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a8e971be60f49a2920e00671ccaac1d0f6c30ee70fa8f7de396fa77998782298",
+          "Fingerprint": "sha256:2616f3ed2b639d6b4b6b3acb047184ad463144bcdfece3a445f5602c3d727564",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -12091,7 +12091,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:742a8aaf14032bd5bba5a0f5f412bfb23870cafd9360287495e533c831515d58",
+          "Fingerprint": "sha256:9b4ce5fffbb2e63a8038de3645465e011bd9bc66f33bc7f6698d6f90e78f792b",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -12147,7 +12147,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9963a778d281be54f90d3aa86e85299d4d1f2fcf520adc2fbe6425efe03311a0",
+          "Fingerprint": "sha256:37355e43b44e922827d449ab2a5c9709f3e6c01ae872f3b693f736daf11ed5ce",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -12215,7 +12215,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:69792fb3389a25ffa285607961d2753711594ac38f7d2cb235284ef36cc31ff0",
+          "Fingerprint": "sha256:ca2befb8c406fb072d89858161c4bc0cbb6f3cebaf273794ec3f9746c66261f2",
           "Title": "[GHSA-vhhh-g38j-pr8q: LZMA2 encoder data corruption]",
           "Severity": "UNKNOWN"
         },
@@ -12239,7 +12239,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:59257726d0c6850485e042a764fba925bd1b77cd226f809e34dcd2da1969bc02",
+          "Fingerprint": "sha256:5ad427833b6823975d3b5009b75409667408edc05a5cd33914eaee8a9e5098d4",
           "Title": "[GHSA-6237-3fq8-r2hg: x86 filter deadlock and data corruption]",
           "Severity": "UNKNOWN"
         },
@@ -12263,7 +12263,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f0a0e133b3488349fc587850986221380c72dfcf65cafeff7a2ed3f72c96f986",
+          "Fingerprint": "sha256:ffe5785d43e608734d24ac00382dba86ba8ea9c933fd572c1adba093040381b0",
           "Title": "[GHSA-jvh7-x64f-69mg: Threaded encoder reinitialization bugs]",
           "Severity": "UNKNOWN"
         },
@@ -12287,7 +12287,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e5b752bb548c8d4569d9e9e9fd64a0208d0753281b68c004d0dc25a67a20c43a",
+          "Fingerprint": "sha256:bebbfb0ca69e66ed8cd5821dcaf475571deab6e9cdde4fad9082081f67b2bcb5",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -12382,7 +12382,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d06e794a5dbb746035d3cbfde84d89611cb7b68efb0575f25b241a3330fb621c",
+          "Fingerprint": "sha256:94cfe27506ef059f9020487d586ce72e5c5037219f959ca6bbdc10e5f983862e",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -12474,7 +12474,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1a66b7b54e87ecc1abfd681f10599b1c32924ab4c751dfddaa9e2d5fff9cafb8",
+          "Fingerprint": "sha256:548c7b26cda1265fa157b81162f00d178c6fabbb7a2e13c23843774fccd5b2f4",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -12525,7 +12525,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:df6a30bd42ec83f939c4bdffcbb6a89a375fc52c7f98459770792ef37b38d1eb",
+          "Fingerprint": "sha256:c26a94c8e41ba9602b9ba45f44952d0a52c0edf619acede15dfbce7ffc7ac13a",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -12616,7 +12616,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9522e5965d6409d4a4fa491feb6e73ea60db45ef936b09dc23fea3037f5cbbcf",
+          "Fingerprint": "sha256:5a1226462234dd9aa6b220a78e826adc7cb4f39682c8f72520cb910472218231",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -12672,7 +12672,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ea421ea0d4cec0f2fca62472ad4a780e629aa5a75817919e8472a3b845ee9e6e",
+          "Fingerprint": "sha256:b53bf9e21ec6961e4d7c28a799fd31b00006d981233b4410142d711ddcc4cd3f",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -12740,7 +12740,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d7319c751d173982bd1a4df5ea68309ca63b511df94db23dd41cb1b7545d8b20",
+          "Fingerprint": "sha256:8572a511a5e6f62fb2b80045ab06e99427ba407cd696ed1fe8271851e5ad3f3e",
           "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
           "Description": "Linux-PAM through 1.7.2 contains an observable timing discrepancy (CWE-208) in the pam_userdb module's plaintext-password comparison path in modules/pam_userdb/pam_userdb.c that allows a local or network-adjacent attacker able to repeatedly drive authentication through a calling service to recover the plaintext password of a target account by measuring response-timing differences.",
           "Severity": "MEDIUM",
@@ -12803,7 +12803,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8a8b62a7042513517cbd6b6e570cb2ae55f2166b808f72c0cd36900f7426eeae",
+          "Fingerprint": "sha256:af01633323dfe9598deff0c063f60fab7fa2791b424868e5b4b3e145df1902c9",
           "Title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
           "Description": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator executes a privileged command from that directory, the malicious variables are loaded into the privileged process, resulting in local privilege escalation.",
           "Severity": "LOW",
@@ -12851,7 +12851,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6a1dd85bffb7fff30cdb8eaee3633a89de591a980c5a1e6df6b9c3a66acf53a6",
+          "Fingerprint": "sha256:2d3631e18e358078cf3c85281c6e6881d2810d1bb19da47e366bfd1b58b52098",
           "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
           "Description": "Linux-PAM through 1.7.2 contains an observable timing discrepancy (CWE-208) in the pam_userdb module's plaintext-password comparison path in modules/pam_userdb/pam_userdb.c that allows a local or network-adjacent attacker able to repeatedly drive authentication through a calling service to recover the plaintext password of a target account by measuring response-timing differences.",
           "Severity": "MEDIUM",
@@ -12914,7 +12914,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a71b0e5de65fc1797ec5e79f61a8e02c0e63658756c205c9cf51ed66ce86a6b2",
+          "Fingerprint": "sha256:66e7601519e1bb6f94b7d454d344881980c4872ff97d602ad83656505c15b5df",
           "Title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
           "Description": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator executes a privileged command from that directory, the malicious variables are loaded into the privileged process, resulting in local privilege escalation.",
           "Severity": "LOW",
@@ -12962,7 +12962,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c5bea4bdcbdd2fa5b34aa30dfa029b9ab158726f15fff89225d060f6ccb3c290",
+          "Fingerprint": "sha256:d07326d2d2e55d3137afebc847d94512e55211871438f87717c294ef3dc985c8",
           "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
           "Description": "Linux-PAM through 1.7.2 contains an observable timing discrepancy (CWE-208) in the pam_userdb module's plaintext-password comparison path in modules/pam_userdb/pam_userdb.c that allows a local or network-adjacent attacker able to repeatedly drive authentication through a calling service to recover the plaintext password of a target account by measuring response-timing differences.",
           "Severity": "MEDIUM",
@@ -13025,7 +13025,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f48d5a3bcc9b283bc3d5e83d0900e402bd1d63d499b1024a27718b55274f2441",
+          "Fingerprint": "sha256:8bb132a2ee4979be617768e2fbd3bfbb46ae78d0e8404b462418ba6b21a60546",
           "Title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
           "Description": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator executes a privileged command from that directory, the malicious variables are loaded into the privileged process, resulting in local privilege escalation.",
           "Severity": "LOW",
@@ -13073,7 +13073,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7ddd2b7ddd1e9250898629f150e4ba46523d61735b841a81792e7f975b9a53c5",
+          "Fingerprint": "sha256:1e9877ace8579c0c422739717def1e009a57726c6e178e729e8a6283810df971",
           "Title": "linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
           "Description": "Linux-PAM through 1.7.2 contains an observable timing discrepancy (CWE-208) in the pam_userdb module's plaintext-password comparison path in modules/pam_userdb/pam_userdb.c that allows a local or network-adjacent attacker able to repeatedly drive authentication through a calling service to recover the plaintext password of a target account by measuring response-timing differences.",
           "Severity": "MEDIUM",
@@ -13136,7 +13136,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7a04125fb1f0e9d16456fae84d9bb1b2a504f00bb0e7f35ff32703aab6fa1ca4",
+          "Fingerprint": "sha256:344ab2947996d6492791fff124405da712053bcb1d0f9201367fcc152c07e0cf",
           "Title": "pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
           "Description": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator executes a privileged command from that directory, the malicious variables are loaded into the privileged process, resulting in local privilege escalation.",
           "Severity": "LOW",
@@ -13184,7 +13184,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5c4c926d932da6e5006996ad1b74dffd71c62a53fb01288c09097eadcd968cce",
+          "Fingerprint": "sha256:43e84bc0091d6274a1fed22da3a46c2c5995e5b5e5599f2b42643bce7b976a95",
           "Title": "[GHSA-4q85-33p6-j5g6: Incorrect 64-bit comparison merge in libseccomp can weaken seccomp filters]",
           "Severity": "UNKNOWN"
         },
@@ -13208,7 +13208,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:074ad19e3aab84e160e129b122acb3aa8409096fb331ca0bb8bbcdcd95fa0917",
+          "Fingerprint": "sha256:89999f117f6bd81568da233bacb3ae1c42f1b860f12c30447bde8b9ea5604eae",
           "Title": "[GHSA-35x7-vh54-jvqf: Incorrect accumulator reloads when comparing arguments can lead to erroneous actions]",
           "Severity": "UNKNOWN"
         },
@@ -13232,7 +13232,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:576adc354a2be6d4642050b8a9ad67e8a5f224cebb5caf1de19b0d4c1cd597ca",
+          "Fingerprint": "sha256:e938c5c36341c863dad9303328d155c27ccf4b732eba78dca28a5493e42da8b4",
           "Title": "[GHSA-2hqh-5c36-grrm: Oversized seccomp filters can trigger libseccomp heap corruption]",
           "Severity": "UNKNOWN"
         },
@@ -13256,7 +13256,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d2a4750535044be67bd4a06eed3baba934db1b8b4d7ae353dc039ec6320c5958",
+          "Fingerprint": "sha256:9bc8c180675eee162155d1ebd944fcc179413091be2bf3d06d7fce8d0d25df88",
           "Title": "[GHSA-84vx-jqqr-h4f2: Unmatched seccomp transaction rejections can result in a segmentation fault]",
           "Severity": "UNKNOWN"
         },
@@ -13280,7 +13280,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f590d0354f0cd72b288ddb33c97668c794d3ba2be28a8edd728152b55838c3b5",
+          "Fingerprint": "sha256:2b8a2f44953820fcbd0a20e10cb65542508a0213034e9ef69adc22d4d566db83",
           "Title": "[GHSA-q75f-27j4-2h7j: Missing syscall-number load in BPF filter can bypass seccomp restrictions]",
           "Severity": "UNKNOWN"
         },
@@ -13304,7 +13304,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e6b09650182354dba2737cd3af26fc4e1960b9b7bbae9306a838da521cae73eb",
+          "Fingerprint": "sha256:de8e94eca3dcda4ade908c5856650083df781c4a2d8f43442960925dae3c6cc7",
           "Title": "[GHSA-qxh5-4cq9-6mjx: Crafted seccomp rules can trigger an infinite loop in libseccomp]",
           "Severity": "UNKNOWN"
         },
@@ -13328,7 +13328,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b2d3877941921fa5238ba95edbedff982ee8fd352a9a865c5818fd4f9c16642b",
+          "Fingerprint": "sha256:0f926edf4fb6a45e4ea54d60fef924c40073f5e54747ff82f8a44c59656daded",
           "Title": "[GHSA-46fr-jh49-xvhx: Oversized seccomp filters can trigger libseccomp double free]",
           "Severity": "UNKNOWN"
         },
@@ -13352,7 +13352,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:69fec328ff39e321556420bf9b3aa0737fc5fd86d7b985138b81fa12ac107953",
+          "Fingerprint": "sha256:3f2b4e57ee5a190aa9ba0c502dd94e3c150469f834ea9d0d414267d7b24f3ab3",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -13447,7 +13447,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:650fba081c4ccbdeaf79592be9a63feeb28636e6f62b4ce4fae52cd927b72495",
+          "Fingerprint": "sha256:4569591da85682618fbe2f7fe0dca07454e311001807e43a9cc1f13b16a720c2",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -13539,7 +13539,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:bd174a4b45d98514ad3598a5a99a9c1ebe33732cbddd1f78c17b3e7534fa7dba",
+          "Fingerprint": "sha256:085ca01335dc269a4ed2f443288e90287142afd9501123fe46d16cf27066302b",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -13590,7 +13590,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:73d49ed24569363ba56ce911e704b6e34c45d4e9de8bed2c87fc89ff911a5336",
+          "Fingerprint": "sha256:5cedb0e40727e35154b314527ad1309029b1ded729a17f1ae1c14a787963857e",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -13681,7 +13681,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e093eb27ffc0f1d2a366bbc1ba8a14bee1ac53bfcc3584a1422dc695b56ba5df",
+          "Fingerprint": "sha256:21e733aa4043fc4576c156bd6145b213740a5359c953a01c2b64365af86e90e1",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -13737,7 +13737,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:260349bcfff06a024e53ba6e4bfa3c94ae00a3ca1f41571f5dd01ed17b194ff4",
+          "Fingerprint": "sha256:f0e246d1b9de6eb981c41bd479f397e45bd0ea57083c8da00a96ffb73df69619",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -13805,7 +13805,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1216ccf8bebf8621c0bb4fa19d7ed073988dd08de01aaac1a101f65eff689542",
+          "Fingerprint": "sha256:8d9cef83cc80ac43cac95c682005191cb76e8dae7442c198c0c54eaa4e4c56b4",
           "Title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
           "Severity": "HIGH",
@@ -13905,7 +13905,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3a1729b2c8acbd3c59932fc337da34600c989e70c4f5ad871e9fe3962864f3da",
+          "Fingerprint": "sha256:799e454904e846bf183af72fc8e978c50744d42a85c29e4e159a248ed3811088",
           "Title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
           "Description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
           "Severity": "HIGH",
@@ -14004,7 +14004,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:4eb11fe8cf47b2a4944560924b5d9658fd4b86ef9c163000159aee2fa8aa4134",
+          "Fingerprint": "sha256:6439ae6016cfc843008e9463542902c83f396c6acee48e5c02e73b0e5cea1baf",
           "Title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
           "Description": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
           "Severity": "HIGH",
@@ -14103,7 +14103,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:34970f64cbe556b148de6f77cce4959525f076e2b54cf19ed4cd7a9ad1fe614d",
+          "Fingerprint": "sha256:58680ea74ad224d4718d26d3de666399ec0a8f04b97974ea6504c2562a3e1ded",
           "Title": "sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
           "Description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit because common table expressions are not counted against it. Attackers can supply a WITH clause chaining tens of thousands of CTEs, via plain SQL or a view in an untrusted database file, causing unbounded selectExpander() recursion that crashes the process.",
           "Severity": "MEDIUM",
@@ -14203,7 +14203,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:614ed11af9f36a1334e4d74260836e2444f923a2a7f536c3e5eeeeb461768d06",
+          "Fingerprint": "sha256:145d564871bebdcc117600e807944fe8a9b1cbe32a871a0da520281542301089",
           "Title": "sqlite: sqlite: Denial of Service via use-after-free in full-text search",
           "Description": "SQLite before 3.54.0 built with FTS3/FTS4 and SQLITE_ENABLE_FTS3_PARENTHESIS contains a use-after-free vulnerability in fts3BestSnippet() caused by dangling cached position-list pointers. Attackers can run a full-text MATCH query combining OR and NEAR operators with snippet() to read freed heap memory and crash the process.",
           "Severity": "MEDIUM",
@@ -14303,7 +14303,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:697acd6737bca1d371a7c04478a411a7c9b7ed58608614178afffd0674189829",
+          "Fingerprint": "sha256:8200a7c391dfd002defec7eae7bcba18eb482cfbb6d2458b6ced5d6d6fed702d",
           "Title": "sqlite: sqlite: Information disclosure via undersized WAL page size",
           "Description": "SQLite before 3.54.0 contains an information disclosure vulnerability that allows attackers to read uninitialized page-cache memory by supplying a WAL file with an undersized page size. Attackers can craft a database and WAL file whose oversized record payload makes queries like substr() return stale bytes, disclosing other table rows and internal pointers.",
           "Severity": "MEDIUM",
@@ -14403,7 +14403,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a8ce251f41c0965c4fcebc032bd16c97f53301c09e41a530be7cffdd819f1d72",
+          "Fingerprint": "sha256:566b69db670d9b076dd5f3c1c688a45e3e2dc9d08f0fca237669001bbfbee246",
           "Title": "sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
           "Description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH limit by chaining COLLATE postfix operators. Attackers can supply roughly 175,000 chained COLLATE operators in SQL or an untrusted database view to trigger unbounded recursion in sqlite3WalkExprNN() and crash the process.",
           "Severity": "MEDIUM",
@@ -14503,7 +14503,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:994de97e329c820466725d7abe08732c8220ef71ef3fe84c0738a45c68c2c37c",
+          "Fingerprint": "sha256:18ff3064029389eb22da41ee2b10c0bd491a742460ec18102f597a6437c69b6b",
           "Title": "sqlite: sqlite: Denial of Service via use-after-free in R-Tree extension",
           "Description": "SQLite before 3.54.0 contains a use-after-free vulnerability in the R-Tree extension that allows attackers to make applications use freed heap memory by manipulating the %_node shadow table. Attackers can supply a database declaring %_node WITHOUT ROWID or with a RAISE(IGNORE) trigger so nodeWrite() hashes nodes as 0, crashing the process after node splits.",
           "Severity": "MEDIUM",
@@ -14602,7 +14602,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f33ac8204c13e3caf5a77ac5e2e8209ed4881e6e906474fbbcd3b6f77a6806c7",
+          "Fingerprint": "sha256:9322c577f9e211cb71f090c682dc3d7ec8b7a766b4aaec6f2160870194652e41",
           "Title": "sqlite: sqlite: Denial of Service via stack exhaustion in countOfViewOptimization()",
           "Description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability in countOfViewOptimization() that allows attackers to crash the host process via count(*) over a large multi-row VALUES clause. Attackers supplying SQL or a database file with a crafted view can trigger deeply nested TK_PLUS expressions whose recursive freeing in sqlite3ExprDeleteNN() exhausts the C stack, causing denial of service.",
           "Severity": "MEDIUM",
@@ -14702,7 +14702,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:be76ca6d9e72c2696fef97e7f685c4d21d0d72bf46277b5f7eef0e44b8098ecb",
+          "Fingerprint": "sha256:eb0483418e7d07f7bfdfa80eec0047d4bd6d50c123a5463ff963c6c6286de48d",
           "Title": "sqlite: SQLite: Denial of Service via malformed changeset in Session Extension",
           "Description": "A NULL pointer dereference in the SQLite Session Extension in SQLite 3.53.1 and SQLite trunk builds before check-in e807d4e3798efd53 allows an attacker who can supply a malformed changeset blob to cause a denial of service. The issue occurs when sqlite3changeset_apply_v3() applies a corrupt changeset and reaches sqlite3_value_type() with a NULL sqlite3_value pointer.",
           "Severity": "MEDIUM",
@@ -14752,7 +14752,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:451abfb99ca9ed4f6374a1d80ac6ec5315be802453555d07c210b9cdbac1bd9b",
+          "Fingerprint": "sha256:58ee078d08daa664f8d6e5769005dfda7e6574453bcebff4445b027eab5411c9",
           "Title": "sqlite: SQLite: Information disclosure via Session Extension changeset merge path",
           "Description": "An issue in SQLite before Fossil check-in 869a51ae84df allows a local attacker to obtain sensitive information via the Session Extension changeset concat/changegroup merge path",
           "Severity": "MEDIUM",
@@ -14802,7 +14802,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a34c57b80baf6e44a1dc93e21ca7b272ffd9fda74fb3a617b5532c1a824cdac6",
+          "Fingerprint": "sha256:9238cde80a970379ad0aeb3d56cabaadc72d6bfc8fadc560452a1ba90a66245c",
           "Title": "sqlite: crafted SQL query allows a malicious user to obtain sensitive information",
           "Description": "A Memory Leak vulnerability exists in SQLite Project SQLite3 3.35.1 and 3.37.0 via maliciously crafted SQL Queries (made via editing the Database File), it is possible to query a record, and leak subsequent bytes of memory that extend beyond the record, which could let a malicious user obtain sensitive information. NOTE: The developer disputes this as a vulnerability stating that If you give SQLite a corrupted database file and submit a query against the database, it might read parts of the database that you did not intend or expect.",
           "Severity": "LOW",
@@ -14865,7 +14865,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:71958f673b2b8f6c6464826503beb43ab399b1f674907feb354aa8e906b691a8",
+          "Fingerprint": "sha256:1697f940342579d8b6598cfba61b9852ce1a900e7b07170da4b8441f9e0a163c",
           "Title": "sqlite: SQLite: Information Disclosure via Crafted ZIP File",
           "Description": "An information disclosure issue in the zipfileInflate function in the zipfile extension in SQLite v3.51.1 and earlier allows attackers to obtain heap memory via supplying a crafted ZIP file.",
           "Severity": "LOW",
@@ -14922,7 +14922,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6905c497a62d3899b46cbe4e0ff7d925a4e9fbe903eb2063e2fcd7a207cb7a5c",
+          "Fingerprint": "sha256:3b2d1df201558941cb2d5b6b468d4f2f25e64149499df38f8c8f1dc919b7fe37",
           "Title": "sqlite: sqlite: Authorization bypass via USING clause in JOIN queries",
           "Description": "SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.",
           "Severity": "LOW",
@@ -15034,7 +15034,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b46e24d3210377dd297fea61fe7ea0ddb69b633f28bf011ef0c081e8f01e1457",
+          "Fingerprint": "sha256:db68e49a9ec89e2301a77068b210ec3cd9401e556ecadb9abb6147b87c9121ae",
           "Title": "SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read vulnerabi ...",
           "Description": "SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read vulnerability in the zipfile extension that allows attackers to leak heap memory via embedded NUL bytes in ZIP entry filenames. Attackers can supply a crafted ZIP archive that, when modified and committed through the zipfile virtual table, causes zipfileSerializeCDS() to copy up to 64 KiB of adjacent heap memory into the rewritten archive.",
           "Severity": "UNKNOWN",
@@ -15075,7 +15075,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f6db6a5961cebafd7b1f3a953d2362f6d6ee347aac640f5d9950f265758dfa41",
+          "Fingerprint": "sha256:b256720c14445f8871207673f7a428fb18f8211c7ba277dbbe8390ee0b168afa",
           "Title": "SQLite before 3.54.0 contains an authorizer bypass vulnerability in xf ...",
           "Description": "SQLite before 3.54.0 contains an authorizer bypass vulnerability in xferOptimization() that allows attackers to read protected tables by skipping SQLITE_SELECT and SQLITE_READ authorizer checks. Attackers submitting untrusted SQL can run INSERT INTO dst SELECT * FROM src into a schema-compatible table to copy rows the authorizer denies and read them.",
           "Severity": "UNKNOWN",
@@ -15114,7 +15114,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:887a8263a8fc1a5700687f5a22ea94e52c738e5bf206bafb8b202d0bd1e2c294",
+          "Fingerprint": "sha256:78600768d93bd6304906ccc36f262e7dbb6a6235fa5efcedb6481ee92d1eb7e2",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -15170,7 +15170,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6ba4d665efee03b20d0a2a55596a91ec4fbaec3aa044f192b0fadb0aaab56463",
+          "Fingerprint": "sha256:5d29541f16d8d09bda151715acd6b7e5340c3082116b830df615185bf8602f03",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "LOW",
@@ -15219,7 +15219,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:77cd1195500b648644b84ba9bc3946920b3ed1b6c1b80019fd2278f78d9c7bfe",
+          "Fingerprint": "sha256:2cb716e6300b3e7472b7a295f83cd9587b6877f0008446db8f412e35298766a8",
           "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
           "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
           "Severity": "MEDIUM",
@@ -15296,7 +15296,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6c9e7de7f376e8969fbdb8e2e590d6a0722bca6db93f9ae148576791aa3fea41",
+          "Fingerprint": "sha256:c7b817ebf304a1a8bdd0df515869e9c6a87992c79654eab80ca60e6f0e5095c1",
           "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
           "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
           "Severity": "MEDIUM",
@@ -15371,7 +15371,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c04d3292208bcec8a0af874942a84270d36c7205649831bf8ebb1618f7ae1d2c",
+          "Fingerprint": "sha256:64dc876405c0f393aa302d8c20db018cd1ff925dbcb6193eb2f6a81196fa61c7",
           "Title": "gcc: Integer wrap in `std",
           "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
           "Severity": "MEDIUM",
@@ -15446,7 +15446,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:20af9fbb372fb1e8befdf19c40936e1eed9a386a687a0acff51e53c4d1e55b4a",
+          "Fingerprint": "sha256:b13cb5901d1fa3abcdc43430ece899acad6759e2d192d3dca096bae4975f06b3",
           "Title": "gcc: Stack overflow in std::bitset on libstdc++",
           "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
           "Severity": "MEDIUM",
@@ -15520,7 +15520,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:017dcbf0a7078f0f6bf723f92a0eeeeaa5fdcbaefb0a8a2e3cf8a492d69c11b0",
+          "Fingerprint": "sha256:9d3194e77ee12d3f19a4a0e2e5b39dd1df51963e2d799b1a110591d5cbbe6751",
           "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
           "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
           "Severity": "MEDIUM",
@@ -15568,7 +15568,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:484511c2176604b5b2a998c6e4daea7bc4085b5a60e8773d531f5fd0a3d80b28",
+          "Fingerprint": "sha256:9229c7d965492329241bddabff31715af3edc00ed7a288db0bc4225825437c24",
           "Title": "gcc: libstdc++ integer overflow in `new` operator",
           "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
           "Severity": "MEDIUM",
@@ -15637,7 +15637,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:895607b40590c88d09b6b37bea1aae4bca0de41fec10da636e3c26f2dd80f892",
+          "Fingerprint": "sha256:c3bef9c923d52043453135ca5987ae6352f53ea1f251a2bd7c818a1b1801f488",
           "Title": "gcc: Out-of-bounds read in std::from_chars",
           "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
           "Severity": "LOW",
@@ -15712,7 +15712,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:329a1b7ee342560bbd8471a8a7a0e6ca7939f281a05230ce896a05bf28c43fa9",
+          "Fingerprint": "sha256:a85ec8725f10ecfbda7f57bc02746a8ff954c7a63b3f407bbf7a846e2f028d40",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -15762,7 +15762,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5c1332b04927743dc39e00a7e8642948fa5044d5ac0aee545cde4fec257ccc4c",
+          "Fingerprint": "sha256:4199228215b62d189eaeb71384884b52521e03e7f5cf69d49b33bbe4e9d546fb",
           "Title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
           "Description": "Local unprivileged users can terminate arbitrary local processes via a systemd-oomd IPC API due to a missing path traversal validation.",
           "Severity": "MEDIUM",
@@ -15813,7 +15813,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a844b6e335ffbb4d2c184329168d898479a5484c85bc2b3ff573db314536df12",
+          "Fingerprint": "sha256:f0a0adf16eb5692e642451cacb438f1b07a981ce3b51a7c87eb9ed121e9705e4",
           "Title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
           "Description": "systemd, when updating file permissions, allows local users to change the permissions and SELinux security contexts for arbitrary files via a symlink attack on unspecified files.",
           "Severity": "LOW",
@@ -15867,7 +15867,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d07164772adb91c27b3452dbbd6745af9293f39f8c1852aa16d3ad4bd4e0e78f",
+          "Fingerprint": "sha256:16460be0e7e234532594e488a8351a80f7af72eef988703c0fe0ada136457510",
           "Title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
           "Description": "An issue was discovered in systemd 253. An attacker can modify a sealed log file such that, in some views, not all existing and sealed log messages are displayed. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -15913,7 +15913,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a2c4cc7d0414cb3bb752df5206fbe33b15757a876fb8ec5ff4e2d7a2daa1fc82",
+          "Fingerprint": "sha256:e3d2aaf04d9613aafc2d2a5f76f564fd0508bc50394e4a5965d35a8bce058836",
           "Title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
           "Description": "An issue was discovered in systemd 253. An attacker can truncate a sealed log file and then resume log sealing such that checking the integrity shows no error, despite modifications. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -15960,7 +15960,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:769e5d378bda7c61423c02484e9e42d7a836c747ca1826de502a026e7762d6fd",
+          "Fingerprint": "sha256:09c329d96b468ed77ab393962f0af8e2664c0738917e6e4858dc82db31d950f4",
           "Title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
           "Description": "An issue was discovered in systemd 253. An attacker can modify the contents of past events in a sealed log file and then adjust the file such that checking the integrity shows no error, despite modifications. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -16011,7 +16011,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a10a7ad92305f4d5c25c0bd02f1042cd800ea2df584ff4f7aaa5648588a6a31c",
+          "Fingerprint": "sha256:b2b724dad3dfacef053b108796695117ad80024cc050ffc6684843405e4e27cb",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -16093,7 +16093,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:365be167ce13aae7b1e6b82c1931ee2a2d152fadb169c4f549b914d2eb099977",
+          "Fingerprint": "sha256:e33a888ba28f30cdb03d69362c8986fda3addea060b47729cd95a20bd226649f",
           "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
           "Description": "A vulnerability has been found in GNU ncurses up to 6.5-20250322 and classified as problematic. This vulnerability affects the function postprocess_termcap of the file tinfo/parse_entry.c. The manipulation leads to stack-based buffer overflow. The attack needs to be approached locally. Upgrading to version 6.5-20250329 is able to address this issue. It is recommended to upgrade the affected component.",
           "Severity": "LOW",
@@ -16161,7 +16161,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e9cf0c1566f61cd87e3e3e157b88d9b4dec9c2b5013a12c8a50cbe818d3ac7bd",
+          "Fingerprint": "sha256:abd41785e2f517498cb00697d6d800092741d5e9e363f81980fba21bae5e8969",
           "Title": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
           "Description": "systemd-homed contains a local privilege escalation bug via arbitrary system group addition to a local, logged in, homed-managed user",
           "Severity": "HIGH",
@@ -16211,7 +16211,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ecf054b3bf73aa3081659854a5b00c75d8241a1414d3eef5f43ffde80da338b5",
+          "Fingerprint": "sha256:3e2275566126ae726b3b7b5b1a98dfd4f636a8d5386a2be5f4fed37069dec36c",
           "Title": "systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
           "Description": "Local unprivileged users can terminate arbitrary local processes via a systemd-oomd IPC API due to a missing path traversal validation.",
           "Severity": "MEDIUM",
@@ -16262,7 +16262,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:948354baa42f79ac3f3f50f7159ddb64d94b0782b097f562c7d3938e7b0ef114",
+          "Fingerprint": "sha256:37bf47c35ba5a8515cff48e3938002359b8b23003176e0eef05a9b12ed39eb9b",
           "Title": "systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
           "Description": "systemd, when updating file permissions, allows local users to change the permissions and SELinux security contexts for arbitrary files via a symlink attack on unspecified files.",
           "Severity": "LOW",
@@ -16316,7 +16316,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e4c7e74a527d7c119b1078296b09b13b1403dc7e51149f711f3b4698c8db8f24",
+          "Fingerprint": "sha256:8930673c29db1e4e8c306a4b85f2e1b1f0f2660c65a735d948d99699a001adcf",
           "Title": "An issue was discovered in systemd 253. An attacker can modify a seale ...",
           "Description": "An issue was discovered in systemd 253. An attacker can modify a sealed log file such that, in some views, not all existing and sealed log messages are displayed. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -16362,7 +16362,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:86fe8d2ffca1613789138f62693a06390dc03f3e0a1069119ebf418ceb03426c",
+          "Fingerprint": "sha256:2a2b455b3b169ab125c2eb63861341ba010d12140bc6f7e6d26a3d022588170a",
           "Title": "An issue was discovered in systemd 253. An attacker can truncate a sea ...",
           "Description": "An issue was discovered in systemd 253. An attacker can truncate a sealed log file and then resume log sealing such that checking the integrity shows no error, despite modifications. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -16409,7 +16409,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2328354b78d49371687bbad6751898beeed6f81c532b41fe569a873390423408",
+          "Fingerprint": "sha256:ee4e8833935c2c77c904529bb86710ed0037e663a50d2c0b2965e56adcba508b",
           "Title": "An issue was discovered in systemd 253. An attacker can modify the con ...",
           "Description": "An issue was discovered in systemd 253. An attacker can modify the contents of past events in a sealed log file and then adjust the file such that checking the integrity shows no error, despite modifications. NOTE: the vendor reportedly sent \"a reply denying that any of the finding was a security vulnerability.\"",
           "Severity": "LOW",
@@ -16459,7 +16459,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:52bd22f0863d615ab0cd5f1664673907aabf7dd6631bf33766d1139db2c7515b",
+          "Fingerprint": "sha256:3c8d93e5e80c659ae1fa0c3594a6ba43f50d8ebf617ea830ff5df5e69a4a9e8a",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -16554,7 +16554,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:55948f9e61bf8cf7cd9bf519dabc7b20943e8a8bb76523dc325dc6e53445641b",
+          "Fingerprint": "sha256:4544eab9a16531f8fb29739b5561ab9e5aab7fe7694f07253ec6805c5a4c3df5",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -16646,7 +16646,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ff653e30a7a9d209c4853372af0cc32c6b08227f1ace558a65668815fd4960d1",
+          "Fingerprint": "sha256:4d8df88f856d55eaf79729d024ecc5d7ea0e0165aba6e93b1de90f67123a74c6",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -16697,7 +16697,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:305da087ebdcc8be4e5a5bbd09a69ef58d4d67785641edf12c75687b7ed916cc",
+          "Fingerprint": "sha256:77edfd87bf2a39d58b45df77557a72b088c86d94bababa1d049956217993b6ac",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -16788,7 +16788,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6193fb389b24e1d99c0f3af70f1dd87ded380046b54f2949f355cf29ebb25bd5",
+          "Fingerprint": "sha256:fe9307b2841e693baeb2f8178e193d3eb89cac181e9f6f94f6341bb56100e871",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -16844,7 +16844,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0993aa14c501e6be87114611ad9b78c6b5e21a0c538afed28abfd41492a71c6d",
+          "Fingerprint": "sha256:e4e09b06f5922d66aaefcd783d857f313ea7ff35159b7d8f1e20fa9935a359b3",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -16912,7 +16912,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:fe2f2e4cf700a6ba437359a7399e038ce9bafe44c92303a6074ca13898f85843",
+          "Fingerprint": "sha256:96710af93b986011f7766c81a769362e0bd88ded4e3d4353104f98faea4443ed",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -17007,7 +17007,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:55405d62732d0a475f401e4088f3ecf379215b58067aa239bbdcbf19e22f5627",
+          "Fingerprint": "sha256:fc5c5004993bed9f43d3432f79288b2eec706fcea3d3423cfeff29ce5a6ec1e3",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -17099,7 +17099,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f20f4099e9a188679fd84f932c7b9af4444779f1a1984e21c35deca885be7d2f",
+          "Fingerprint": "sha256:c0338fbddd147465cb0b9e8e14edc0612ccc372db327c41ad597e68771f19be0",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -17150,7 +17150,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5bd01a556b9e74c4b0215e8f8f4140e7706a7c834cc29d6e70c54768e046f2e9",
+          "Fingerprint": "sha256:67f792289770d3c3df53a2f2e7100ad59f253722dbe98c99fd035e833feabf70",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -17241,7 +17241,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8a848dac1f7e6c955ad634b4416a6d056873a1eddaab5d9da7477970e15b37df",
+          "Fingerprint": "sha256:6c4dc3d01712103b296f523d8d8c4378ce5201f3b177387461625bf6f957e322",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -17297,7 +17297,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f97a2e91467a84bbb35bbe4c57d4c03e46d4041fd2bfc2d532dc11c008220a85",
+          "Fingerprint": "sha256:57d35e60926c68cbf1f049f19ecd67f72431ace73d2ede45d0309289dfe579c6",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -17366,7 +17366,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:29386f2c8acb9eec335ac51324cd1cde708febedd568757803541dde626c91b1",
+          "Fingerprint": "sha256:0ca54e7d37239e34cd9e3d04f37dc1d35202cc9e00f9f90c60d4fd62a03afae7",
           "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
           "Description": "initscripts in rPath Linux 1 sets insecure permissions for the /var/log/btmp file, which allows local users to obtain sensitive information regarding authentication attempts.  NOTE: because sshd detects the insecure permissions and does not log certain events, this also prevents sshd from logging failed authentication attempts by remote attackers.",
           "Severity": "LOW",
@@ -17414,7 +17414,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ee1e921c27a91442e87e250ad9e545717a0bde9b3fce0f622a978c03d5e88d7c",
+          "Fingerprint": "sha256:1c6444e48b9f8b55df545ca979019d8b5b4eb6910b1b6c6f0f81d5438a3efbd2",
           "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
           "Description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
           "Severity": "LOW",
@@ -17477,7 +17477,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:37cfa18cbac46d501811fab6f6c3a3de774cac3a97e2b61467ce851a8c19190a",
+          "Fingerprint": "sha256:25f7cdabe29cb9eda128cfa65b4eff97f65bca60133cd59590b60dce49a6197d",
           "Title": "[more related to CVE-2005-4890]",
           "Severity": "LOW",
           "VendorSeverity": {
@@ -17504,7 +17504,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:cf6d74725ecefaaba40c0d05ebbc57c98e85669e71cfdcda473b895c98a2ceca",
+          "Fingerprint": "sha256:e2dc6cba08c4417dd2f5c1319937f5e631d0b8b814c8baf85587a4da7c0c72c2",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -17599,7 +17599,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:945debf30dd9618d94fea1a3ab1f8a61a65758eecaeab95eba3aa1f79dc16567",
+          "Fingerprint": "sha256:b215cdce1789983c3c16af3f6654eef2a396ad2788fd7d83098c29b8d84a719b",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -17691,7 +17691,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:9dd24aa8645bae85d8ad338d1eea4620d1deee0820fae30b767410402f8daff2",
+          "Fingerprint": "sha256:49fa825a31d4691b6d4235f51a90f5ab4d4bd99819f951d0796fc82735022f94",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -17742,7 +17742,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:bbf3156c3c0d0321377fd6e7479faf71b05ca618f718c7e819799baaec11791d",
+          "Fingerprint": "sha256:9989c049c02c42f612fa27420e7d141f70bcc8485bb481090e2ec0f94840fcf9",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -17833,7 +17833,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:585f2e9f4dd0fad76030d6f021d0e296704d6518737fdbb2995d744330c02439",
+          "Fingerprint": "sha256:01c65d97494941406bf66df565085031c70fc4890ac14d7179a67e88ff9539db",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -17889,7 +17889,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a049045702eee66ef34d2b2afca8e2f8fc13f98ac44ac0d01552a45c69d885f5",
+          "Fingerprint": "sha256:4b474c277335704045dc454f501d1a9a335428a553ebe0489dc6cf8857be3816",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",
@@ -17958,7 +17958,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5d590c55e91945dbef2af2f2a67dba290aafeeb3ce5fdefbc3705356f57cd5ac",
+          "Fingerprint": "sha256:9a2c6be0c66ac984f378e40a2c75367d43133ac743e3f26659241328a1d45b5b",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -18040,7 +18040,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6cf07fae7d59f6ac492e204fe1733809fb7ed2f57200ac098c6e9246358959d0",
+          "Fingerprint": "sha256:aefedfc6a21ae408ccf47c7b0c5a2622bb453e6d4c128bdb8be35f08e05ff27e",
           "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
           "Description": "A vulnerability has been found in GNU ncurses up to 6.5-20250322 and classified as problematic. This vulnerability affects the function postprocess_termcap of the file tinfo/parse_entry.c. The manipulation leads to stack-based buffer overflow. The attack needs to be approached locally. Upgrading to version 6.5-20250329 is able to address this issue. It is recommended to upgrade the affected component.",
           "Severity": "LOW",
@@ -18109,7 +18109,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5794d8247d74630facdf028526ba4667fc912f7bb0989b5db3dba92390a78757",
+          "Fingerprint": "sha256:a57c79cc415c650d59c7afdae178c6c240ff58e7f782d2feed9824ebe54579d9",
           "Title": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
           "Description": "The infocmp command-line tool in ncurses before 6.5-20251213 has a stack-based buffer overflow in analyze_string in progs/infocmp.c.",
           "Severity": "HIGH",
@@ -18191,7 +18191,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2496fe5c74a8812b63eeaecfd75f33239383ad1350cb3172c2cd2bb84279023f",
+          "Fingerprint": "sha256:bab2da4fe25ad8a53ebbd8a69f346c29c0a07f9ad2ed97e4a11daf5e1207051f",
           "Title": "gnu-ncurses: ncurses Stack Buffer Overflow",
           "Description": "A vulnerability has been found in GNU ncurses up to 6.5-20250322 and classified as problematic. This vulnerability affects the function postprocess_termcap of the file tinfo/parse_entry.c. The manipulation leads to stack-based buffer overflow. The attack needs to be approached locally. Upgrading to version 6.5-20250329 is able to address this issue. It is recommended to upgrade the affected component.",
           "Severity": "LOW",
@@ -18259,7 +18259,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:24b93e408d51b4eb1e6dd1aecc961a8b588ba410912668e78512146d19314cb8",
+          "Fingerprint": "sha256:ca148d9f827e65c7d71567e7eab2fb571ac39e11dd90041acf74442907f4fbbd",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -18315,7 +18315,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8a204f7199eb01c343448fe096e5f7ffa93f2046ee6ebb916205ec5612572515",
+          "Fingerprint": "sha256:3ab80766a4d1e59ac5a302bf286e4db3645b60ee87e9ffd38da11a6e3fca66fd",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "LOW",
@@ -18364,7 +18364,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e2c9b3e004b8f5f5fa0c7f48d8d49199aa57081b6b2f1fd7e75f270fcdc49a34",
+          "Fingerprint": "sha256:3cc5d3fc4c35654d3d9cf23268c683ed13e17e805ea32e66036ab21d008a291f",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -18420,7 +18420,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e24377f9f40d9c1c06f668aa30ab4c23764a18a7a5ba143b7827a9924272296c",
+          "Fingerprint": "sha256:284bd077b2be647e9ae7c6569e8b371406b532d07ae5826eb23a2781c4a728b5",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "LOW",
@@ -18470,7 +18470,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c95cbad0dc00669ab88771144df7019a85509f496729b46bb078bbe83ef53883",
+          "Fingerprint": "sha256:a4fe72bf94c3d295e01eccda16f1b0f09648b57dde9f5c94f317e6b40184597c",
           "Title": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
           "Description": "initscripts in rPath Linux 1 sets insecure permissions for the /var/log/btmp file, which allows local users to obtain sensitive information regarding authentication attempts.  NOTE: because sshd detects the insecure permissions and does not log certain events, this also prevents sshd from logging failed authentication attempts by remote attackers.",
           "Severity": "LOW",
@@ -18518,7 +18518,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:94cfb94f8694f349658192f314b621b2adfef874541debbb26532d0272157046",
+          "Fingerprint": "sha256:33b6af269f1ed76e9ef026b202a5615be42d85e827c4cf9d4258630093699dea",
           "Title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
           "Description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
           "Severity": "LOW",
@@ -18581,7 +18581,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d4eb3cef8e628769632ebea262b0dc1cef0159104c2569f4160b60289571f029",
+          "Fingerprint": "sha256:d7332e297b159d7d5759a60f483b3d1fb878d5801383651293427e5faf26f9d8",
           "Title": "[more related to CVE-2005-4890]",
           "Severity": "LOW",
           "VendorSeverity": {
@@ -18609,7 +18609,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:fa6c0e619d7b0d33c027da4d210af81893914478bf50e8652c5e0efe474df1d1",
+          "Fingerprint": "sha256:4be2f6d0d3f3fae77797c09c77f803189cc458beb88b14962d21f92fb7b2374e",
           "Title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
           "Description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle-\u003eread($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
           "Severity": "HIGH",
@@ -18678,7 +18678,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d8d52eaa165f2ad787b8ef347522e3db38ed11ead597abb557a1454504d85247",
+          "Fingerprint": "sha256:0aa607f89ead392cf259be9d7fd8cbdac4971e2d477c2ac493ea948c1ca168b3",
           "Title": "perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine.",
           "Description": "Perl versions through 5.45.1 have out-of-bounds heap reads and writes during regular expression matching via an undersized superlinear cache in S_regmatch.\n\nThe regex engine's superlinear cache holds one bit per subject position for each participating WHILEM node, so the bit count is the subject length plus one times the number of nodes. Nothing checks that product for positive overflow of the signed 32-bit count: a 286331153 byte subject matched against a pattern with 15 participating nodes stores the count as 14, leaving a two byte cache. The cache is then indexed from the real match position and node number, so reads go past the end of the allocation, and on failure CACHEsayNO sets a bit past it.\n\nA caller that matches an attacker controlled subject of this size against a pattern of this shape can crash the process or corrupt heap memory.",
           "Severity": "MEDIUM",
@@ -18734,7 +18734,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:eaf368376dc254f0d79d93084b998d8aa38624ed3bd2d2ed2f118c1b89630479",
+          "Fingerprint": "sha256:44b213e1a30d1dca49d7d69b2743b41d00a6ce9960837a272980629a497ec699",
           "Title": "Net::FTP versions before 3.17 for Perl connect the passive data channe ...",
           "Description": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client.",
           "Severity": "MEDIUM",
@@ -18776,7 +18776,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:cb0a4d5365c9f98ce7fcc403f61ca2b38c0a0dffc2a5c34bdaf08a175b012558",
+          "Fingerprint": "sha256:5c3c4d726663e4ef1ea5615d92afa0213bb062497d8416521e76e60751cc16eb",
           "Title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
           "Description": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhaustion formatting a POD document whose =over nesting drives the margin to the output width.\n\nEach =over adds its indent to the margin, which wrap() subtracts from the output width to get the space available for text. When that space reaches zero, the line-splitting substitution matches the empty string, and the loop consumes no input while appending the margin padding on every pass.\n\nFormatting an attacker-supplied POD document never returns, and the output grows until memory is exhausted.",
           "Severity": "MEDIUM",
@@ -18822,7 +18822,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:0f20ab46f6d520bc63d2caf87d4cb1db3730e956efc41bb7034f9cf71ec58ec1",
+          "Fingerprint": "sha256:d0175fb1d0607c30c9669ec91a8a0bae20c74a17d9d9ea1b95988288e4fe561f",
           "Title": "perl: File:: Temp insecure temporary file handling",
           "Description": "_is_safe in the File::Temp module for Perl does not properly handle symlinks.",
           "Severity": "LOW",
@@ -18880,7 +18880,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:11fef928fda29451c4b8441d3a33e7194d418bf3937f6d7b0c35048997a19874",
+          "Fingerprint": "sha256:7968d325cc5ff8f6afbcafad7d1055444a9395cb6b23c4d69ac1fda549dcf513",
           "Title": "[sysvinit: no-root option in expert installer exposes locally exploitable security flaw]",
           "Severity": "LOW",
           "VendorSeverity": {
@@ -18907,7 +18907,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:78c3050f158350aa8a3c305bc6a3d6058487aec36f6b76eda02aa7de7b68d18f",
+          "Fingerprint": "sha256:4d11e27bd8ce8751db69c9b1a9842456e9f424a27608b7bf6057c42e2a396447",
           "Title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
           "Description": "A TOCTOU (Time-of-Check Time-of-Use) vulnerability in GNU tar's incremental dumpdir 'X' rename handling allows a local attacker with write access to a directory being backed up to influence the restore process if the attacker has access to the system where the restore is being performed. During restoration, files or directories may be created, renamed or overwritten outside the intended extraction directory. This could lead to unauthorized file modification or, in some cases, privilege escalation. Exploitation does not require the attacker to modify or craft the archive, and standard backup and restore workflows—including extracting into a newly created directory without using the -P option do not mitigate the issue.",
           "Severity": "MEDIUM",
@@ -18980,7 +18980,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1acf2038d1d5c840ddf3341b2c1dd553cf982849243dcc1466c7a53e5d0b98a3",
+          "Fingerprint": "sha256:d54f063c2874e2f6d8c76390bc1e3ae18af36dbd2a1ed609d89a276a8a18d84f",
           "Title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
           "Description": "A flaw was found in GNU tar. When extracting an archive with the --one-top-level option, hardlink targets are not confined to the designated top-level directory and may resolve relative to the extraction working directory. A crafted archive can create hardlinks that escape the intended boundary and, when combined with a preexisting symbolic link under the working directory, may allow writing outside that boundary during a single extraction.",
           "Severity": "MEDIUM",
@@ -19054,7 +19054,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3560f07759b54c06de2bb672084c4a271fe659d5176a509d06089602ded0ccb2",
+          "Fingerprint": "sha256:50722fee513f5632ceca06bd54072daf7a75ae7bba7cffaffecf5aadaf3e613b",
           "Title": "tar: tar: Hidden file injection via crafted archives",
           "Description": "A flaw was found in tar. A remote attacker could exploit this vulnerability by crafting a malicious archive, leading to hidden file injection with fully attacker-controlled content. This bypasses pre-extraction inspection mechanisms, potentially allowing an attacker to introduce malicious files onto a system without detection.",
           "Severity": "MEDIUM",
@@ -19134,7 +19134,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a3c20ed160c773b41b6458c49f2039663bc06b5a99e09fc17c2b3aa73f9510a8",
+          "Fingerprint": "sha256:c8dcd4d665c899fb5410d6cad48e0937c759c8ba4e0a91647fede598fe4f5708",
           "Title": "tar: does not properly warn the user when extracting setuid or setgid files",
           "Description": "Tar 1.15.1 does not properly warn the user when extracting setuid or setgid files, which may allow local users or remote attackers to gain privileges.",
           "Severity": "LOW",
@@ -19184,7 +19184,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:de93b00971fc38280c1a658ab7983539e3e9cf9144c89c9ef4d0475c38565781",
+          "Fingerprint": "sha256:4aa8be90bdb325d4539bc3468e05d81b9b3203328ce880e89c2c33949ed7ee14",
           "Title": "[tar's rmt command may have undesired side effects]",
           "Severity": "LOW",
           "VendorSeverity": {
@@ -19211,7 +19211,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:98d1d1bc1e273aaa265381205dbe1340392e8150ba97bc0c8f6971b781d13a0d",
+          "Fingerprint": "sha256:a5785e59cb19ea5735ccd2ca16a9ba52057b569af0403ad286b498007f2f44ba",
           "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
           "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
           "Severity": "HIGH",
@@ -19306,7 +19306,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:80d172daf4dd6abbaf617291aa8c53276ba05928fd95b34add9bea8dd6e51b85",
+          "Fingerprint": "sha256:fb0b2583bcb8442bd4e5856416ee329015ea356263f5f0f1a463773743872b15",
           "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
           "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
           "Severity": "HIGH",
@@ -19398,7 +19398,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:b98a94a80a0134d1d9b81449d9b3dbc5b54d6d6b5d6d2bfb4e2d0a703d78da9a",
+          "Fingerprint": "sha256:c35ac6b4065abe4b2d07a0daae2f1705e73ff7d75b7453a02142c674b51e22e7",
           "Title": "util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
           "Description": "The X-mount.subdir option uses a detached-tree fast path on Linux 6.15 and later and passes the configured subdirectory to open_tree() with AT_SYMLINK_NOFOLLOW. That flag does not stop intermediate symlink traversal or keep resolution inside the newly mounted filesystem. A local unprivileged user with an fstab-authorized X-mount.subdir entry can attach a host path at the intended mountpoint.",
           "Severity": "HIGH",
@@ -19449,7 +19449,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:89843cb8ee00a150fd69a2910d46d786a4c8157bd06b7510567fa63d4ea76cd2",
+          "Fingerprint": "sha256:6c3a1ddbed489694947f95f02cc03718661027b4904c03f5e9e86a898e6c328e",
           "Title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
           "Description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
           "Severity": "HIGH",
@@ -19540,7 +19540,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:2bab66c4bdd48280eaf8705dbe5fb8eb9b4d1d4b436f5bf88aca2406786ebe5c",
+          "Fingerprint": "sha256:e08e5e3ead70bbc7f4bad45e15426e44e129e51b7f4b6b8f5bc5508faab1c8ae",
           "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
           "Description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
           "Severity": "MEDIUM",
@@ -19596,7 +19596,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:7d90ba0fa149dcca195cdeb2415c16198d08df096ac42cffd28cab74256058e3",
+          "Fingerprint": "sha256:f0bd47aae7805b08f70fb35349859e416d48bb3ebc4b89391aad6f4c527bd92a",
           "Title": "util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
           "Description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
           "Severity": "LOW",

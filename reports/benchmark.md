@@ -6,18 +6,18 @@ Linux, локальная Docker-сеть, 0.5 CPU на gateway и backend. Эт
 
 | Профиль | Группа | Режим | Параллельность | req/s | p50 HTTP, мс | p95 HTTP, мс | p95 TLS, мс |
 |---|---|---|---:|---:|---:|---:|---:|
-| compat | X25519 | keepalive | 1 | 584.4 | 1.32 | 1.71 | — |
-| compat | X25519 | keepalive | 8 | 645.3 | 6.87 | 54.56 | — |
-| compat | X25519 | new | 1 | 309.0 | 2.92 | 4.17 | 1.23 |
-| compat | X25519 | new | 8 | 406.6 | 10.34 | 60.60 | 39.45 |
-| compat | X25519MLKEM768 | keepalive | 1 | 532.6 | 1.45 | 2.00 | — |
-| compat | X25519MLKEM768 | keepalive | 8 | 700.1 | 5.89 | 56.37 | — |
-| compat | X25519MLKEM768 | new | 1 | 306.1 | 3.13 | 4.22 | 1.38 |
-| compat | X25519MLKEM768 | new | 8 | 407.2 | 11.85 | 59.61 | 48.49 |
-| strict | X25519MLKEM768 | keepalive | 1 | 534.6 | 1.44 | 2.13 | — |
-| strict | X25519MLKEM768 | keepalive | 8 | 675.9 | 6.49 | 54.38 | — |
-| strict | X25519MLKEM768 | new | 1 | 301.9 | 3.12 | 4.21 | 1.39 |
-| strict | X25519MLKEM768 | new | 8 | 376.2 | 12.96 | 59.69 | 48.05 |
+| compat | X25519 | keepalive | 1 | 522.0 | 1.51 | 2.27 | — |
+| compat | X25519 | keepalive | 8 | 616.4 | 7.60 | 54.11 | — |
+| compat | X25519 | new | 1 | 331.6 | 2.90 | 3.94 | 1.13 |
+| compat | X25519 | new | 8 | 389.5 | 12.12 | 56.27 | 13.93 |
+| compat | X25519MLKEM768 | keepalive | 1 | 544.4 | 1.36 | 2.02 | — |
+| compat | X25519MLKEM768 | keepalive | 8 | 586.0 | 8.43 | 48.80 | — |
+| compat | X25519MLKEM768 | new | 1 | 269.1 | 3.52 | 5.01 | 1.71 |
+| compat | X25519MLKEM768 | new | 8 | 386.9 | 12.33 | 58.59 | 41.47 |
+| strict | X25519MLKEM768 | keepalive | 1 | 536.4 | 1.45 | 2.01 | — |
+| strict | X25519MLKEM768 | keepalive | 8 | 642.7 | 6.80 | 54.05 | — |
+| strict | X25519MLKEM768 | new | 1 | 300.1 | 3.15 | 4.20 | 1.44 |
+| strict | X25519MLKEM768 | new | 8 | 372.4 | 12.64 | 60.25 | 43.04 |
 
 Каждый запрос создаёт новое PQ TLS-соединение gateway → backend. Keep-alive относится только к клиент → gateway.
 TLS tickets/resumption отключены; keep-alive не является возобновлением TLS-сессии.

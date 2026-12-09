@@ -1,7 +1,7 @@
 {
   "checked_at": "2026-12-09",
-  "runtime_image": "pq-tls:0.3.0",
-  "inspected_image_id": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99",
+  "runtime_image": "pq-tls:0.3.1",
+  "inspected_image_id": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386",
   "tools": {
     "syft": "1.57.2",
     "trivy": "0.77.0"
@@ -35,9 +35,9 @@
     "CVE-2026-9538"
   ],
   "files": {
-    "os-vulnerabilities.json": "f62b44f1ad7a4250167a16c475bc20c965511192f55778a7534f62464b743e56",
-    "sbom.cdx.json": "8e30f6a7a5d2e6d20066d2a3fad7d16f5f90e628eebc0ccbaffbb8cce91f23b7"
+    "os-vulnerabilities.json": "e986a09f7e6bd3f45bd01cb7afcff4ab3abaae766db38630b73ac3cb20547d74",
+    "sbom.cdx.json": "643d91827af90aa5fd436f2be2ee4fe9922f1a13cc2aa798a381f3ddc78c3a87"
   },
   "production_approval": false,
-  "scanned_image_id": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99"
+  "scanned_image_id": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386"
 }

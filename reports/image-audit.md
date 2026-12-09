@@ -1,7 +1,7 @@
 # Reference image dependency audit
 
-Date: 2026-12-09. Runtime: `pq-tls:0.3.0`, Linux/amd64.
-Image ID: `sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99`.
+Date: 2026-12-09. Runtime: `pq-tls:0.3.1`, Linux/amd64.
+Image ID: `sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386`.
 
 ## Method
 
@@ -15,9 +15,9 @@ no findings were ignored. Raw data and file hashes are in
 Reproduce with the named tool versions installed:
 
 ```bash
-syft scan docker:pq-tls:0.3.0 --output cyclonedx-json=reports/sbom.cdx.json
+syft scan docker:pq-tls:0.3.1 --output cyclonedx-json=reports/sbom.cdx.json
 trivy image --pkg-types os --scanners vuln --format json \
-  --output reports/os-vulnerabilities.json pq-tls:0.3.0
+  --output reports/os-vulnerabilities.json pq-tls:0.3.1
 ```
 
 The OS scan does not establish coverage of arbitrary source-built libraries.

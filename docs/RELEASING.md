@@ -44,7 +44,7 @@ Packaging requires successful lab, browser, and at least 36 load runs with
 and the measured load binary. It includes an explicit file list plus notices;
 temporary keys and runtime state are excluded.
 
-The output is `dist/pq-tls-0.3.0-prototype.tar.gz` and an adjacent SHA-256 file.
+The output is `dist/pq-tls-0.3.1-prototype.tar.gz` and an adjacent SHA-256 file.
 Verify SHA256SUMS after extraction and check the archive for unexpected files.
 The generated bundle is unsigned; a checksum from the same untrusted channel
 does not authenticate its publisher. Do not label it a signed or audited release.
