@@ -1,0 +1,41 @@
+# Roadmap
+
+Items below are planned work, not implemented guarantees. The current public
+milestone is a reproducible engineering preview of a PQ TLS migration toolkit.
+
+## 0.3 — Public engineering preview
+
+- [x] Apache-2.0 licensing and upstream notices.
+- [x] English and Russian onboarding, deployment boundaries, contribution policy.
+- [x] Pinned runtime source metadata and patched benchmark toolchain minimum.
+- [x] Source publication checks and least-privilege GitHub CI definitions.
+- [x] Authenticated frontend/backend TLS lab and browser/load experiment tooling.
+- [x] Reference CycloneDX inventory and direct OS-package scan with published findings.
+- [ ] Observe the initial GitHub Actions run on the public repository.
+- [ ] Enable the repository's private vulnerability reporting.
+
+## Next — Pilot readiness
+
+- Positive browser certificate validation without verification exceptions;
+  Safari/macOS/iOS and managed application clients.
+- TLS resumption with explicit evidence of original key exchange, lifetime,
+  key rotation, and performance tradeoffs; keep 0-RTT disabled until reviewed.
+- Certificate renewal and rotation, health checks, graceful reload, and rollback.
+- WAN/MTU/packet-loss tests and realistic application responses.
+- Documented fronting-proxy trust policies and application compatibility.
+- Measured operational limits and acceptance criteria for a real deployment.
+
+## Release supply chain
+
+- Maintain OS/application SBOM coverage and complete disposition of the reference
+  image's remaining findings; evaluate a smaller runtime.
+- Signed images/bundles, provenance, source-to-artifact traceability, and verification instructions.
+- Scheduled dependency update process and separately tested architectures.
+- Independent security review before a production-ready claim.
+
+## Research track
+
+Post-quantum certificate authentication and alternative standardized groups need
+separate interoperability work. Research into a new cryptographic algorithm
+requires a public specification, test vectors, attack analysis, and independent
+cryptanalysis before any proposal to deploy it.

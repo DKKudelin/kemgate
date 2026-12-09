@@ -1,0 +1,25 @@
+# Changelog
+
+## 0.3.0 — Public engineering preview
+
+- Adopt KEMGate branding and Apache-2.0 licensing, with upstream license notices.
+- Add public onboarding, architecture/operations/dependency guides, contribution
+  and security policies, and a prioritized roadmap.
+- Add commit-pinned, read-only GitHub CI and checks for publishable source files.
+- Require patched Go 1.26.12 or newer for the optional load client.
+- Apply available distribution updates during the runtime build and remove
+  unused curl/XML/XSLT/njs/image-filter components and their orphan dependencies.
+- Anchor parsed OpenSSL diagnostic fields to their own lines and reject IPv6
+  zone identifiers; add regression tests.
+- Pin the lab to the image ID inspected at startup and include Go module metadata
+  in recorded experiment source hashes.
+
+## 0.2.0 — Local prototype
+
+Added bounded Go load generation, frontend/backend evidence, browser
+compatibility experiments, resource accounting, and offline packaging guards.
+
+## 0.1.0 — Local prototype
+
+Introduced the gateway renderer, authenticated PQ TLS probe, pinned
+Nginx/OpenSSL runtime, compatibility profiles, and disposable integration lab.

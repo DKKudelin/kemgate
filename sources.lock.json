@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-09",
+  "base_image": "nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+  "nginx_version": "1.30.8",
+  "openssl_version": "3.5.10",
+  "openssl_source": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+  "openssl_sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+  "reproducibility_limit": "Base image and OpenSSL source are pinned. Builder/runtime apt packages come from signed repositories and are not snapshot-pinned; runtime upgrades are applied during build. Byte-for-byte reproducible builds are not claimed.",
+  "go_minimum_version": "1.26.12",
+  "go_reference_toolchain": {
+    "version": "1.26.12",
+    "source": "https://go.dev/dl/go1.26.12.linux-amd64.tar.gz",
+    "sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
+    "scope": "Optional benchmark client; not the Nginx runtime"
+  },
+  "playwright_cli": "@playwright/cli@0.1.25",
+  "runtime_package_policy": {
+    "distribution_updates": "apt-get upgrade during build; installed versions are recorded by the reference image SBOM",
+    "removed": [
+      "curl",
+      "libxml2",
+      "libxslt1.1",
+      "nginx-module-image-filter",
+      "nginx-module-njs",
+      "nginx-module-xslt"
+    ],
+    "orphan_dependencies": "apt-get autoremove --purge"
+  }
+}

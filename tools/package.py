@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Create an allowlisted offline prototype bundle without test keys or runtime state."""
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import pqtls  # noqa: E402
+
+FILES = [
+    "README.md", "README.ru.md", "SPEC.md", "Dockerfile", ".dockerignore", ".gitignore", "Makefile",
+    "LICENSE", "NOTICE", "THIRD_PARTY.md", "SECURITY.md", "CONTRIBUTING.md", "ROADMAP.md", "CHANGELOG.md",
+    ".go-version", "tools/loadclient/go.mod", "tools/check_publication.py",
+    "docs/ARCHITECTURE.md", "docs/OPERATIONS.md", "docs/DEPENDENCIES.md", "docs/RELEASING.md",
+    "reports/reference/README.md", "reports/reference/lab.json", "reports/reference/benchmark.json",
+    "reports/reference/browsers.json",
+    "reports/image-audit.md", "reports/reference/sbom.cdx.json",
+    "reports/reference/os-vulnerabilities.json", "reports/reference/audit.json",
+    "sources.lock.json", "pqtls.py", "tools/lab.py", "tools/package.py",
+    "tests/test_security.py", "examples/compat.conf", "examples/strict.conf",
+    "tests/test_experiments.py", "tests/test_publication.py", "tools/fixture.py", "tools/experiments.py",
+    "tools/browser-check.js", "tools/loadclient/main.go", "tools/loadclient/main_test.go",
+    "bin/pqtls-loadclient", "reports/lab.json", "reports/benchmark.json", "reports/benchmark.md",
+    "reports/browsers.json", "reports/browsers.md", "third_party/GO-LICENSE", "third_party/GO-PATENTS",
+    "third_party/OPENSSL-LICENSE", "third_party/NGINX-LICENSE",
+]
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--image", default="pq-tls:" + pqtls.VERSION)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument("--include-image", action="store_true")
+    args = parser.parse_args()
+    evidence_path = ROOT / "reports/lab.json"
+    evidence = json.loads(evidence_path.read_text())
+    if not evidence.get("passed") or not evidence.get("cleanup_ok"):
+        raise SystemExit("A successful lab report is required before packaging")
+    tested_sources = evidence.get("tested_sources", {})
+    required = {"pqtls.py", "tools/lab.py", "tests/test_security.py", "Dockerfile", "sources.lock.json"}
+    if set(tested_sources) != required or any(sha256(ROOT / name) != digest
+                                              for name, digest in tested_sources.items()):
+        raise SystemExit("The implementation changed since the lab report; rerun the lab")
+    image = json.loads(subprocess.check_output(["docker", "image", "inspect", args.image], text=True))[0]
+    if image["Id"] != evidence.get("image_id"):
+        raise SystemExit("The current image differs from the image tested in the lab")
+    audit = json.loads((ROOT / "reports/reference/audit.json").read_text())
+    if (audit.get("inspected_image_id") != image["Id"]
+            or set(audit.get("files", {})) != {"sbom.cdx.json", "os-vulnerabilities.json"}):
+        raise SystemExit("The image audit is for a different runtime; regenerate it")
+    if any(sha256(ROOT / "reports/reference" / name) != digest
+           for name, digest in audit.get("files", {}).items()):
+        raise SystemExit("The image audit files changed after the recorded scan")
+    experiment_sources = {"pqtls.py", "Dockerfile", "sources.lock.json", "tools/lab.py", "tools/fixture.py",
+                          "tools/experiments.py", "tools/browser-check.js", "tools/loadclient/main.go",
+                          "tools/loadclient/go.mod", ".go-version"}
+    for kind in ("benchmark", "browsers"):
+        measured = json.loads((ROOT / f"reports/{kind}.json").read_text())
+        if not measured.get("passed") or not measured.get("cleanup_ok") or measured.get("image_id") != image["Id"]:
+            raise SystemExit(f"A successful {kind} report for the same image is required")
+        sources = measured.get("tested_sources", {})
+        if set(sources) != experiment_sources or any(sha256(ROOT / name) != digest for name, digest in sources.items()):
+            raise SystemExit(f"Source changed since {kind}; rerun the experiment")
+        if kind == "benchmark":
+            if measured.get("driver_sha256") != sha256(ROOT / "bin/pqtls-loadclient"):
+                raise SystemExit("The benchmark executable changed since measurement")
+            cases = measured.get("cases", [])
+            if len(cases) < 36 or any(not case.get("passed") or case.get("successful_requests", 0) < 200 for case in cases):
+                raise SystemExit("Packaging requires at least 36 successful benchmark runs with 200+ requests each")
+    args.output.mkdir(parents=True, exist_ok=True)
+    archive = args.output.resolve() / f"pq-tls-{pqtls.VERSION}-prototype.tar.gz"
+    if archive.exists() or archive.with_name(archive.name + ".sha256").exists():
+        raise SystemExit("Refusing to overwrite an existing versioned bundle or checksum")
+    if archive.exists():
+        raise SystemExit(f"Refusing to overwrite {archive}; choose another output directory")
+    with tempfile.TemporaryDirectory(prefix="pqtls-package-", dir=args.output) as temp:
+        bundle = Path(temp) / f"pq-tls-{pqtls.VERSION}"
+        bundle.mkdir()
+        for name in FILES:
+            source = ROOT / name
+            if not source.is_file() or source.is_symlink():
+                raise SystemExit(f"Missing or unsafe source file: {name}")
+            target = bundle / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            target.chmod(0o755 if name.startswith("bin/") else 0o644)
+        if args.include_image:
+            subprocess.run(["docker", "image", "save", "--output", str(bundle / "image.tar"), args.image],
+                           check=True, timeout=180)
+        manifest = {
+            "version": pqtls.VERSION, "kind": "prototype", "signed": False,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "image": args.image, "image_id": image["Id"],
+            "platform": image["Os"] + "/" + image["Architecture"],
+            "offline_runtime_included": args.include_image,
+            "files": {str(path.relative_to(bundle)): sha256(path)
+                      for path in sorted(bundle.rglob("*")) if path.is_file()},
+        }
+        (bundle / "bundle-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        paths = sorted(path for path in bundle.rglob("*") if path.is_file())
+        (bundle / "SHA256SUMS").write_text("".join(
+            f"{sha256(path)}  {path.relative_to(bundle)}\n" for path in paths))
+        with tarfile.open(archive, "x:gz", compresslevel=3) as handle:
+            handle.add(bundle, arcname=bundle.name)
+    digest = sha256(archive)
+    archive.with_name(archive.name + ".sha256").write_text(f"{digest}  {archive.name}\n")
+    print(json.dumps({"archive": str(archive), "bytes": archive.stat().st_size,
+                      "sha256": digest, "signed": False}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

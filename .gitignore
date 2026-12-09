@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.runtime/
+dist/
+*.key
+*.pem
+*.srl
+reports/*.json
+reports/*.txt
+reports/*-smoke.*
+bin/
+output/

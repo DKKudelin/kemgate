@@ -1,0 +1,74 @@
+# Architecture and security boundaries
+
+KEMGate places a separately built OpenSSL runtime underneath an existing Nginx
+binary and supplies policy generation and verification tools around it.
+It uses standardized TLS key exchange and does not change the TLS wire protocol.
+
+```mermaid
+flowchart LR
+    C[Browser or API client] -->|TLS: independent frontend policy| G[KEMGate / Nginx + OpenSSL]
+    G -->|HTTPS: backend CA, name and group policy| R[Remote origin]
+    G -->|HTTP: numeric loopback only| L[Local application]
+    P[Authenticated probe] -->|Negotiated group and certificate verification| G
+```
+
+## Runtime
+
+The Dockerfile pins the official Nginx base by digest. It builds OpenSSL from
+a SHA-256-checked source archive into `/opt/pqtls`. `LD_LIBRARY_PATH` directs
+the Nginx binary and OpenSSL CLI to those libraries. Distribution libraries
+remain present; the base image's package database alone does not describe the
+separate OpenSSL installation. Updating the base and updating OpenSSL are
+distinct maintenance tasks.
+
+The reference containers use UID 10001, read-only root filesystems, no Linux
+capabilities, explicit CPU/memory/PID limits, and writable temporary storage.
+Private keys are individually mounted. No automatic production configuration
+or host-library replacement is performed.
+
+## Policy and trust
+
+`pqtls.py render` generates a complete Nginx configuration. Frontend `compat`
+allows classical fallback; `strict` allows only X25519MLKEM768 over TLS 1.3.
+Backend HTTPS independently defaults to strict PQ and requires explicit trust
+roots and the expected DNS certificate name. HTTP is accepted only for a
+numeric loopback origin. In a container, loopback means that container unless
+the operator deliberately uses host networking.
+
+The gateway terminates TLS and sees plaintext. It is trusted with application
+data and its private key. A remote backend is another TLS endpoint. A CDN or
+load balancer in front adds another independent endpoint. TLS protection must
+be evaluated per hop, with explicit trust in every terminator.
+
+Certificate signatures remain classical. Hybrid key exchange improves a
+different part of the handshake; it does not change the trust anchor or make
+RSA/ECDSA authentication post-quantum. Session tickets/resumption and early
+data are disabled in this preview.
+
+The generated gateway expects direct client connections. It replaces forwarded
+IP/protocol headers rather than trusting client-supplied values. Deployments
+behind another proxy need a reviewed trusted-proxy policy. Unrecognized SNI
+names are rejected during the handshake.
+
+## Evidence
+
+The probe requests a particular group and validates the certificate chain and
+hostname. It reads OpenSSL's diagnostic stream separately from the untrusted
+HTTP response; only standalone diagnostic fields are interpreted as TLS evidence.
+HTTP status and TLS success are reported separately. An observed frontend
+handshake does not prove the backend's algorithm or the application security.
+
+The disposable lab controls both endpoints and verifies both hops. Negative
+cases cover unsupported clients, wrong frontend/backend CA and hostname,
+unknown SNI, classical backend rejection, and recovery after configuration fixes.
+The runtime is pinned to the inspected image ID during each lab run.
+
+The load client uses Go's verified TLS connection state for frontend evidence.
+Controlled-origin JSON supplies backend evidence. The benchmark fixture forces
+fresh backend connections and checks their request count and session reuse.
+This temporary fixture behavior is separate from the normal gateway renderer.
+
+Browser experiments use temporary diagnostic headers from the controlled gateway,
+an exact-destination loopback CONNECT proxy, and isolated contexts. Transport
+checks temporarily ignore the test CA, with a separate negative trust check.
+Those checks do not establish positive browser trust or Safari compatibility.

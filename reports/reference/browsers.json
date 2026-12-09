@@ -1,0 +1,137 @@
+{
+  "kind": "browsers",
+  "version": "0.3.0",
+  "timestamp": "2026-12-09T12:07:44.839474+00:00",
+  "image": "pq-tls:0.3.0",
+  "platform": "Linux/x86_64",
+  "passed": true,
+  "tested_sources": {
+    "pqtls.py": "255069003897998f6687a56c3534bbe676997496a28f8e2dcf37123d5219cb2b",
+    "Dockerfile": "02e9c7e15414ccc219e1560a919cb30a371611766279be301406fca7c128b718",
+    "sources.lock.json": "e94724b6597461708e9c44d15b172ee6ce0042e338505bad07f0d95da45c6b1e",
+    "tools/lab.py": "5789f64e3cc81fcf938963f2c4f8e31c3130ec1fc60ea9be378cbdc85318642d",
+    "tools/fixture.py": "7149b7c41034add88a9db9ad488cfdc8cd9ad13a68f7f52f7d5b5f41ad2f527b",
+    "tools/experiments.py": "b61ab4ada306430408624857e6d802fd44bbc0ad61b8fbc81aaa20bfd901003a",
+    "tools/browser-check.js": "fe19358e8ad0f59d2d72c6acffd199df998c92c4b50523e073f40d798435a0b5",
+    "tools/loadclient/main.go": "309da208c68ae56c57a4e5daaf70f9f5dd3c2ae886a0b059e3f5841fd6234a58",
+    "tools/loadclient/go.mod": "1613d0d6a15dbf66d4d9d816af15cd0c103512730af09f8747c07ce8932ba026",
+    ".go-version": "46240ddea73b23b6d251d0dd329ec94193ace21ec29e4de47c99679f47067b3d"
+  },
+  "image_id": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99",
+  "browsers": [
+    {
+      "executed": true,
+      "version": "151.0.7922.108",
+      "cases": [
+        {
+          "profile": "compat",
+          "status": 200,
+          "group": "X25519MLKEM768",
+          "protocol": "TLSv1.3",
+          "securityDetails": {
+            "issuer": "PQ TLS disposable test CA",
+            "protocol": "TLS 1.3",
+            "subjectName": "pqtls.test",
+            "validFrom": 1796818064,
+            "validTo": 1796990864
+          },
+          "backendGroup": "X25519MLKEM768",
+          "backendProtocol": "TLSv1.3"
+        },
+        {
+          "profile": "strict",
+          "status": 200,
+          "group": "X25519MLKEM768",
+          "protocol": "TLSv1.3",
+          "securityDetails": {
+            "issuer": "PQ TLS disposable test CA",
+            "protocol": "TLS 1.3",
+            "subjectName": "pqtls.test",
+            "validFrom": 1796818064,
+            "validTo": 1796990864
+          },
+          "backendGroup": "X25519MLKEM768",
+          "backendProtocol": "TLSv1.3"
+        }
+      ],
+      "untrusted_rejected": true,
+      "trust_error": "page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://pqtls.test:8443/",
+      "evidence_consistent": true,
+      "browser": "chrome"
+    },
+    {
+      "executed": true,
+      "version": "159.0",
+      "cases": [
+        {
+          "profile": "compat",
+          "status": 200,
+          "group": "X25519MLKEM768",
+          "protocol": "TLSv1.3",
+          "securityDetails": {
+            "issuer": "PQ TLS disposable test CA",
+            "protocol": "TLS 1.3",
+            "subjectName": "pqtls.test",
+            "validFrom": 1796818064,
+            "validTo": 1796990864
+          },
+          "backendGroup": "X25519MLKEM768",
+          "backendProtocol": "TLSv1.3"
+        },
+        {
+          "profile": "strict",
+          "status": 200,
+          "group": "X25519MLKEM768",
+          "protocol": "TLSv1.3",
+          "securityDetails": {
+            "issuer": "PQ TLS disposable test CA",
+            "protocol": "TLS 1.3",
+            "subjectName": "pqtls.test",
+            "validFrom": 1796818064,
+            "validTo": 1796990864
+          },
+          "backendGroup": "X25519MLKEM768",
+          "backendProtocol": "TLSv1.3"
+        }
+      ],
+      "untrusted_rejected": true,
+      "trust_error": "page.goto: SEC_ERROR_UNKNOWN_ISSUER",
+      "evidence_consistent": true,
+      "browser": "firefox"
+    },
+    {
+      "executed": true,
+      "version": "27.2",
+      "cases": [
+        {
+          "profile": "compat",
+          "status": 200,
+          "group": "X25519",
+          "protocol": "TLSv1.3",
+          "securityDetails": {
+            "protocol": "TLS 1.3",
+            "subjectName": "pqtls.test",
+            "validFrom": 1796818064,
+            "validTo": 1796990864
+          },
+          "backendGroup": "X25519MLKEM768",
+          "backendProtocol": "TLSv1.3"
+        },
+        {
+          "profile": "strict",
+          "error": "page.goto: Peer sent fatal TLS alert: Handshake failed"
+        }
+      ],
+      "untrusted_rejected": true,
+      "trust_error": "page.goto: Unacceptable TLS certificate",
+      "evidence_consistent": true,
+      "browser": "webkit"
+    }
+  ],
+  "trust_mode": "Disposable context: ignoreHTTPSErrors=true for transport; separate negative trust check uses false",
+  "group_evidence": "Temporary gateway response headers generated from its own $ssl_curve; backend JSON from controlled origin",
+  "scope": "Installed Chrome plus Playwright Firefox/WebKit on Linux; not a Safari/iOS or full release-channel matrix",
+  "playwright_cli": "0.1.25",
+  "cleanup_ok": true,
+  "cleanup_errors": []
+}

@@ -1,0 +1,9 @@
+KEMGate
+Copyright 2026 KEMGate contributors
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+KEMGate integrates independently maintained software. The project license
+applies to KEMGate's original source and documentation. Upstream components
+retain their own copyright and license terms; see THIRD_PARTY.md and
+third_party/. No endorsement by upstream projects is implied.

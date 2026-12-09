@@ -1,0 +1,28 @@
+{
+  "display_name": "KEMGate",
+  "tagline": "Hybrid post-quantum TLS for existing web infrastructure.",
+  "description": "Hybrid post-quantum TLS gateway and verification toolkit for existing web infrastructure. Nginx + OpenSSL, X25519MLKEM768, compatibility profiles, benchmarks, and browser checks.",
+  "topics": [
+    "post-quantum-cryptography",
+    "post-quantum-tls",
+    "pqc-migration",
+    "tls",
+    "tls13",
+    "nginx",
+    "openssl",
+    "ml-kem",
+    "cryptography",
+    "security-tools",
+    "benchmarking",
+    "python",
+    "golang"
+  ],
+  "status": "engineering-prototype",
+  "version": "0.3.0",
+  "name_check_date": "2026-12-09",
+  "name_check": "No exact public repository-name matches returned by the GitHub repository search API at the time of the check. This does not reserve the name in any account or establish trademark availability.",
+  "license": "Apache-2.0",
+  "publication_state": "Public engineering preview source; runtime artifacts are not published by this repository.",
+  "name": "kemgate",
+  "repository": "https://github.com/DKKudelin/kemgate"
+}

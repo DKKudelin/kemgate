@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!LICENSE
+!NOTICE
+!third_party/
+!third_party/OPENSSL-LICENSE
+!third_party/NGINX-LICENSE

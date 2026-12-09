@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-09",
+  "runtime_image": "pq-tls:0.3.0",
+  "inspected_image_id": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99",
+  "tools": {
+    "syft": "1.57.2",
+    "trivy": "0.77.0"
+  },
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-10T07:28:19.76672439Z",
+    "UpdatedAt": "2026-12-09T07:28:19.76672458Z",
+    "DownloadedAt": "2026-12-09T12:04:17.903785241Z"
+  },
+  "scope": "Direct installed Debian OS-package scan; all severities, no ignore file; source-built OpenSSL tracked separately in SBOM and upstream review",
+  "findings_by_severity": {
+    "LOW": 67,
+    "HIGH": 46,
+    "MEDIUM": 54,
+    "UNKNOWN": 18
+  },
+  "finding_entries": 185,
+  "fixable_entries": 0,
+  "unique_high_or_critical_ids": [
+    "CVE-2025-69720",
+    "CVE-2026-119373",
+    "CVE-2026-119374",
+    "CVE-2026-119379",
+    "CVE-2026-16742",
+    "CVE-2026-54369",
+    "CVE-2026-76642",
+    "CVE-2026-78408",
+    "CVE-2026-78409",
+    "CVE-2026-78410",
+    "CVE-2026-9538"
+  ],
+  "files": {
+    "os-vulnerabilities.json": "f62b44f1ad7a4250167a16c475bc20c965511192f55778a7534f62464b743e56",
+    "sbom.cdx.json": "8e30f6a7a5d2e6d20066d2a3fad7d16f5f90e628eebc0ccbaffbb8cce91f23b7"
+  },
+  "production_approval": false,
+  "scanned_image_id": "sha256:95cd72824b87d3647428b68e537f517e65c4314f28444b774665fa46bd359e99"
+}
