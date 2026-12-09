@@ -1,10 +1,10 @@
 {
-  "version": "0.5.0",
-  "image": "pq-tls:0.5.0",
-  "image_id": "sha256:de6630ea2b184d482dc52a6d825764b625ac599d51b7793e4a92c4168bee9968",
+  "version": "0.6.0",
+  "image": "pq-tls:0.6.0",
+  "image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
   "passed": true,
   "tested_sources": {
-    "Dockerfile": "c0d628a4c436b85f67e3c118a4ead7c7429120b88cfebd27dd735fdfeb0e078f",
+    "Dockerfile": "7097bc86a17a58a5041294b5c9e7601c8a156d8ae68e88ec6f1499ae0460d126",
     "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
     "tools/build_rootfs.py": "63ecf15e000066725fde20802d065c78f2bbd0311be12259e6b5e1b0e28a0fef",
     "tools/runtime_check.py": "e1073c69b97349028998b91f56c4a65d0771d695eb98c3a4956bfdb1978741ef",

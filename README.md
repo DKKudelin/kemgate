@@ -10,7 +10,7 @@ post-quantum key exchange into existing HTTPS deployments. It combines Nginx
 and OpenSSL with configuration generation, authenticated TLS probes, isolated
 integration tests, bounded benchmarks, and browser compatibility checks.
 
-**Status: engineering prototype, v0.5.0.** Use it to evaluate a migration and
+**Status: engineering prototype, v0.6.0.** Use it to evaluate a migration and
 run a controlled pilot. Production acceptance and an independent security
 review remain open work.
 
@@ -23,6 +23,8 @@ review remain open work.
 - Positive and negative tests of both TLS hops, plus performance and browser tools.
 - Certificate/key validation, versioned directory stores, checked Nginx reload,
   automatic rollback on failure, and interrupted-transaction recovery.
+- Import externally issued PEM/DER, PKCS#7 chains and password-protected PFX/P12;
+  inspect provider requirements through an extensible credential/runtime adapter contract.
 - A runtime pinned to Nginx 1.30.8 and OpenSSL 3.5.10; see [dependency inventory](docs/DEPENDENCIES.md).
 
 Cryptographic primitives and TLS are implemented by upstream OpenSSL.
@@ -81,7 +83,7 @@ The gateway can read the application traffic; this is hop-by-hop TLS.
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.5.0
+  --client-image pq-tls:0.6.0
 ```
 
 For a private CA, add `--ca-file /absolute/path/ca.pem`. The probe requests
@@ -146,6 +148,9 @@ Chrome/WebKit trust checks remain open work.
 - Frontend certificate rotation supports one reference Nginx container per dedicated
   directory store. See [certificate operations](docs/CERTIFICATES.md) for permissions,
   the required mount topology, health checks, and recovery limits.
+- [External/departmental credentials](docs/CREDENTIALS.md) separate supported import
+  formats from provider integrations. GOST/CryptoPro, HSM/PKCS#11 and OS stores
+  have extension contracts; vendor drivers and their TLS interoperability remain open work.
 - Independent security review, complete vulnerability disposition, signed distribution, WAN/packet-loss tests,
   and production acceptance remain on the [roadmap](ROADMAP.md).
 - The final image uses scratch plus a file allowlist: Nginx, OpenSSL, their ELF

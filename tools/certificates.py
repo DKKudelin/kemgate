@@ -27,6 +27,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pqtls  # noqa: E402
+import credential_adapters as credentials  # noqa: E402
 
 RELEASE = re.compile(r"releases/[a-f0-9]{32}")
 CERTIFICATE = re.compile(rb"-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+/=\r\n]+-----END CERTIFICATE-----")
@@ -36,7 +37,8 @@ MAX_PEM_BYTES = 1024 * 1024
 SOURCE_FILES = ("tools/certificates.py", "tools/rotation_lab.py", "tests/test_certificates.py",
                 "tools/loadclient/cmd/healthcheck/main.go",
                 "tools/loadclient/cmd/healthcheck/main_test.go", "tools/loadclient/go.mod",
-                ".go-version", "pqtls.py", "tools/lab.py", "Dockerfile", "sources.lock.json", "Makefile")
+                ".go-version", "pqtls.py", "tools/lab.py", "Dockerfile", "sources.lock.json", "Makefile",
+                "tools/credential_adapters.py", "tests/test_credentials.py", "tools/authority_fixture.py")
 
 
 def sha256(data):
@@ -97,7 +99,7 @@ def validate_pair(cert, key, *, name, ca=None, min_valid_seconds=7 * 86400):
     with tempfile.TemporaryDirectory(prefix="kemgate-validate-") as temp:
         directory = Path(temp)
         (directory / "leaf.pem").write_bytes(leaf)
-        args = ["verify", "-purpose", "sslserver", "-verify_hostname", name]
+        args = ["verify", "-auth_level", "2", "-purpose", "sslserver", "-verify_hostname", name]
         if ca is not None:
             (directory / "ca.pem").write_bytes(ca)
             args += ["-CAfile", directory / "ca.pem", "-no-CApath", "-no-CAstore"]
@@ -242,7 +244,9 @@ class Store:
         sync_directory(self.path)
 
 
-class Nginx:
+class Nginx(credentials.RuntimeAdapter):
+    identifier = "reference-nginx"
+
     def __init__(self, store, *, container, connect, server_name, ca_file=None,
                  network="host", client=ROOT / "bin/pqtls-healthcheck", path="/", status=200,
                  timeout=15):
@@ -294,7 +298,7 @@ class Nginx:
             if (certificates not in [['"/certs/current/fullchain.pem"'], ["/certs/current/fullchain.pem"]]
                     or keys not in [['"/certs/current/privkey.pem"'], ["/certs/current/privkey.pem"]]):
                 raise ValueError("Adapter requires exactly one static /certs/current certificate/key pair")
-        return {"container_id": self.container, "image_id": self.image, "connect": self.connect,
+        return {"runtime_adapter": self.identifier, "container_id": self.container, "image_id": self.image, "connect": self.connect,
                 "server_name": self.name, "network": self.network, "path": self.path, "status": self.status,
                 "ca_sha256": sha256(read_pem(self.ca_file)) if self.ca_file else "system"}
 
@@ -354,11 +358,17 @@ class RotationError(RuntimeError):
         self.cause = cause
 
 
+RUNTIME_ADAPTERS = {Nginx.identifier: Nginx}
+
+
 def recover(store, adapter, context):
     journal = store.journal()
     if not journal:
         raise ValueError("No interrupted transaction to recover")
-    if journal["context"] != context or store.current() not in {journal["previous"], journal["candidate"]}:
+    recorded_context = dict(journal["context"])
+    if context.get("runtime_adapter") == "reference-nginx":
+        recorded_context.setdefault("runtime_adapter", "reference-nginx")
+    if recorded_context != context or store.current() not in {journal["previous"], journal["candidate"]}:
         raise ValueError("Recovery context differs from the interrupted transaction")
     previous = store.metadata(journal["previous"])
     store.select(journal["previous"])
@@ -398,14 +408,27 @@ def rotate(store, adapter, context, cert, key, metadata):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="operation", required=True)
+    commands.add_parser("providers", help="Show implemented adapters and explicit integration requirements")
+    inspect = commands.add_parser("inspect", help="Inspect public certificates without installing or trusting them")
+    inspect.add_argument("--cert", type=Path, required=True)
+    inspect.add_argument("--cert-format", default="auto", choices=("auto", "pem", "der", "pkcs7"))
     for operation in ("check", "init", "rotate", "recover", "status"):
         command = commands.add_parser(operation)
         if operation != "check":
             command.add_argument("--store", type=Path, required=True)
             command.add_argument("--reader-gid", type=int, default=10001)
         if operation in {"check", "init", "rotate"}:
-            command.add_argument("--cert", type=Path, required=True)
-            command.add_argument("--key", type=Path, required=True)
+            source = command.add_mutually_exclusive_group(required=True)
+            source.add_argument("--cert", type=Path)
+            source.add_argument("--pkcs12", type=Path)
+            key_source = command.add_mutually_exclusive_group()
+            key_source.add_argument("--key", type=Path)
+            key_source.add_argument("--key-ref", help="Provider key handle; requires an installed matching adapter")
+            command.add_argument("--cert-format", default="auto", choices=("auto", "pem", "der", "pkcs7"))
+            command.add_argument("--chain", type=Path, action="append", default=[])
+            command.add_argument("--password-file", type=Path)
+            command.add_argument("--allow-legacy-pkcs12", action="store_true")
+            command.add_argument("--adapter", default="reference-openssl")
             command.add_argument("--min-valid-seconds", type=int, default=7 * 86400)
         if operation != "status":
             command.add_argument("--server-name", required=True)
@@ -420,9 +443,22 @@ def main(argv=None):
             command.add_argument("--timeout", type=int, default=15)
     args = parser.parse_args(argv)
     try:
+        if args.operation == "providers":
+            print(json.dumps({"adapters": [a.capabilities() for a in credentials.REGISTRY.adapters.values()],
+                              "integration_contracts": credentials.INTEGRATIONS}, indent=2))
+            return 0
+        if args.operation == "inspect":
+            certs = credentials.decode_certificates(credentials.read_input(args.cert), args.cert_format)
+            infos = [credentials.inspect_certificate(cert) for cert in certs]
+            allowed = credentials.REGISTRY.get("reference-openssl").capabilities()["public_key_algorithms"]
+            print(json.dumps({"inspected": True, "trusted": False, "installed": False, "certificates": infos,
+                              "reference_algorithm_compatible": all(i["family"] in allowed for i in infos),
+                              "note": "Parsing is not chain validation or TLS interoperability evidence"}, indent=2))
+            return 0
         # Freeze trust input for the whole operation, including rollback.
         with tempfile.TemporaryDirectory(prefix="kemgate-operation-") as temp:
-            ca = read_pem(args.ca_file) if getattr(args, "ca_file", None) else None
+            ca = (credentials.trust_input(credentials.read_input(args.ca_file))
+                  if getattr(args, "ca_file", None) else None)
             if ca is not None:
                 certificate_bundle(ca, 512)
             ca_file = None
@@ -431,9 +467,23 @@ def main(argv=None):
                 ca_file.write_bytes(ca)
                 ca_file.chmod(0o444)
             if args.operation in {"check", "init", "rotate"}:
-                cert, key = read_pem(args.cert), read_pem(args.key)
-                metadata = validate_pair(cert, key, name=args.server_name, ca=ca,
-                                         min_valid_seconds=args.min_valid_seconds)
+                adapter = credentials.REGISTRY.get(args.adapter)
+                password = credentials.read_input(args.password_file, secret=True) if args.password_file else b""
+                prepared = adapter.prepare(
+                    credentials.read_input(args.pkcs12 or args.cert),
+                    (credentials.KeyReference.parse(args.key_ref) if args.key_ref
+                     else credentials.read_input(args.key) if args.key else None),
+                    form="pkcs12" if args.pkcs12 else args.cert_format,
+                    chain=[(credentials.read_input(path), "auto") for path in args.chain], password=password,
+                    legacy_pkcs12=args.allow_legacy_pkcs12,
+                )
+                cert, key = prepared.fullchain, prepared.private_key
+                if key is None or prepared.key_reference is not None or prepared.runtime_adapter not in RUNTIME_ADAPTERS:
+                    raise ValueError("Credential recognized; installation requires its provider-specific store/runtime driver")
+                metadata = adapter.validate(prepared, name=args.server_name, ca=ca,
+                                            min_valid_seconds=args.min_valid_seconds)
+                metadata.update(credential_adapter=adapter.identifier, source_format=prepared.source_format,
+                                public_key_algorithm=prepared.certificates[0]["public_key_algorithm"])
             if args.operation == "check":
                 result = {"passed": True, **metadata}
             else:
@@ -450,7 +500,8 @@ def main(argv=None):
                         result = {"release": selected, "pending_recovery": bool(store.journal()),
                                   **store.metadata(selected)}
                     else:
-                        adapter = Nginx(store, container=args.container, connect=args.connect,
+                        driver = RUNTIME_ADAPTERS[prepared.runtime_adapter] if args.operation == "rotate" else Nginx
+                        adapter = driver(store, container=args.container, connect=args.connect,
                                         server_name=args.server_name, ca_file=ca_file,
                                         network=args.network, client=args.client, path=args.path,
                                         status=args.status, timeout=args.timeout)

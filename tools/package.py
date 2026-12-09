@@ -28,6 +28,7 @@ FILES = [
     "tools/certificates.py", "tools/rotation_lab.py", "tests/test_certificates.py",
     "tools/loadclient/cmd/healthcheck/main.go", "tools/loadclient/cmd/healthcheck/main_test.go",
     "bin/pqtls-healthcheck", "docs/CERTIFICATES.md", "reports/rotation.json", "reports/reference/rotation.json",
+    "tools/credential_adapters.py", "tools/authority_fixture.py", "tests/test_credentials.py", "docs/CREDENTIALS.md",
     "docs/IMAGE-MINIMIZATION.md",
     "docs/ARCHITECTURE.md", "docs/OPERATIONS.md", "docs/DEPENDENCIES.md", "docs/RELEASING.md",
     "reports/reference/README.md", "reports/reference/lab.json", "reports/reference/benchmark.json",

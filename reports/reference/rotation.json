@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
-  "timestamp": "2026-12-09T15:10:33.155744+00:00",
-  "image": "pq-tls:0.5.0",
+  "version": "0.6.0",
+  "timestamp": "2026-12-09T16:32:24.658747+00:00",
+  "image": "pq-tls:0.6.0",
   "checks": [
     {
       "name": "validated initial pair installed with restricted private-key permissions",
@@ -15,7 +15,7 @@
       "name": "new certificate and key activate after authenticated health confirmation",
       "passed": true,
       "health": {
-        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee",
         "certificate_verified": true,
         "go_version": "go1.26.12",
         "group": "X25519MLKEM768",
@@ -49,377 +49,462 @@
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         },
         {
           "passed": true,
           "http_status": 200,
-          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee"
         }
       ],
       "note": "Native host TLS compatibility sampler; not a PQ or zero-downtime guarantee"
@@ -452,7 +537,7 @@
       "name": "automatic rollback after Nginx validation failure",
       "passed": true,
       "restored_health": {
-        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee",
         "certificate_verified": true,
         "go_version": "go1.26.12",
         "group": "X25519MLKEM768",
@@ -466,7 +551,7 @@
       "name": "automatic rollback after real HTTP 503 after reload",
       "passed": true,
       "restored_health": {
-        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee",
         "certificate_verified": true,
         "go_version": "go1.26.12",
         "group": "X25519MLKEM768",
@@ -481,7 +566,7 @@
       "passed": true,
       "writer_exit_code": -9,
       "health": {
-        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_sha256": "0e38214b3cdd26d5362fdd1b381d89e982f568daf6cdaa7ed05a683a671b49ee",
         "certificate_verified": true,
         "go_version": "go1.26.12",
         "group": "X25519MLKEM768",
@@ -496,7 +581,7 @@
       "name": "strict frontend rotates with the same verified hybrid health policy",
       "passed": true,
       "health": {
-        "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7",
+        "certificate_sha256": "95773ec21bb76e06bd07aa69c9ee490a57584519d3709df00f2329a03194c245",
         "certificate_verified": true,
         "go_version": "go1.26.12",
         "group": "X25519MLKEM768",
@@ -508,26 +593,52 @@
       }
     },
     {
+      "name": "incorrect PFX password leaves the active release unchanged",
+      "passed": true
+    },
+    {
+      "name": "external RSA PFX installs a complete chain verified using the root only",
+      "passed": true,
+      "health": {
+        "certificate_sha256": "19d27201955f74e0237b8d39b7b3d5e4be79df6ecc65cce1e9b7d90c550b5ac9",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false
+      },
+      "source": "disposable external root -> issuing CA -> RSA server"
+    },
+    {
+      "name": "missing intermediate rejects import before changing files",
+      "passed": true
+    },
+    {
       "name": "adapter rejects individual certificate/key bind mounts",
       "passed": true
     }
   ],
   "client_sha256": "8e6f1c09029f81bf32c4d2b419a42c1416df24d61e8626705668ab989127fca2",
   "tested_sources": {
-    "tools/certificates.py": "34321f03801f51e1e816982e20ec76b8bcb084f8742dc4a5ea3a8057aa9c6975",
-    "tools/rotation_lab.py": "2845fc2cd7db4bb2dbcc8803f8c9ba2ce182ba8a9ce86707208f6bbca3287944",
-    "tests/test_certificates.py": "52a3de6a3079c44bad839055a08fcee9d58e74eed553057904078df37dae2e1f",
+    "tools/certificates.py": "0ddf20f7e77cf7b26bf5b38492b002af65e134e8aae56163908c8ade6f9efab7",
+    "tools/rotation_lab.py": "2a76436bfee3b915caeb8dd27e212705c87ef3b654f584c393118717a0e0ae61",
+    "tests/test_certificates.py": "c213ccb77cf2df1ec1fa7aaf02a64245c17ed770cd372adb62bbe5b002382eab",
     "tools/loadclient/cmd/healthcheck/main.go": "0e3864a8271aa8228381fddd9ab056fc7af6151ea4a62e0d305e6474bb3ad69b",
     "tools/loadclient/cmd/healthcheck/main_test.go": "a04627cce69eae522997f29b29360d5f7f657a3396e8b8bd335ad558eb6e68d6",
     "tools/loadclient/go.mod": "1613d0d6a15dbf66d4d9d816af15cd0c103512730af09f8747c07ce8932ba026",
     ".go-version": "46240ddea73b23b6d251d0dd329ec94193ace21ec29e4de47c99679f47067b3d",
-    "pqtls.py": "8a8b7f016a3a33ad3943a45c5a262949583cec11dd41291f828df316005bccd8",
+    "pqtls.py": "cc95ba2555b66cda47311ef18386a0e075cd5d934f4fdf2b92f8cff1dcfc30cd",
     "tools/lab.py": "6590f4c4f4aa4610fcd933f6895dd32e51e438cfe306a8e8631a9d38211f7e03",
-    "Dockerfile": "c0d628a4c436b85f67e3c118a4ead7c7429120b88cfebd27dd735fdfeb0e078f",
+    "Dockerfile": "7097bc86a17a58a5041294b5c9e7601c8a156d8ae68e88ec6f1499ae0460d126",
     "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
-    "Makefile": "d7d6c28881e18e2c2a9003795cc8916b79172e65400b31c3501b849775ba5689"
+    "Makefile": "43df1b25fb7a6dc91c50a77546a40a4ab7b01992ea3cc50830ca766afb3e0a4f",
+    "tools/credential_adapters.py": "6f93e5e4b6df1fa45cb75a93ab69fc7514c9217a8e23248be672ba571524c695",
+    "tests/test_credentials.py": "1fb8d138415d6857223227fd382289e5d44f4cddac20931d4b3eabb10a2f1c47",
+    "tools/authority_fixture.py": "075db6012c7e29dd298d5f7df2f87b9d60ff660d6ef58fcf5e9bb3a30de80dc9"
   },
-  "image_id": "sha256:de6630ea2b184d482dc52a6d825764b625ac599d51b7793e4a92c4168bee9968",
+  "image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
   "cleanup_ok": true,
   "cleanup_errors": [],
   "passed": true

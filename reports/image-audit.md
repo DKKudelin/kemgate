@@ -1,7 +1,7 @@
 # Reference image dependency audit
 
-Date: 2026-12-09. Runtime: `pq-tls:0.5.0`, Linux/amd64.
-Image ID: `sha256:de6630ea2b184d482dc52a6d825764b625ac599d51b7793e4a92c4168bee9968`.
+Date: 2026-12-09. Runtime: `pq-tls:0.6.0`, Linux/amd64.
+Image ID: `sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b`.
 
 ## Method and coverage
 
@@ -27,7 +27,7 @@ advisories and application-specific reachability still require review.
 
 ```bash
 python3 tools/install_audit_tools.py
-python3 tools/audit_image.py --image pq-tls:0.5.0 \
+python3 tools/audit_image.py --image pq-tls:0.6.0 \
   --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
   --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```
@@ -42,7 +42,7 @@ OpenSSL, their resolved ELF dependency closure, CA/configuration data, and
 license/provenance metadata into scratch. Shell, package manager, interpreters,
 optional Nginx modules, and unused OS libraries are absent.
 
-| OS scan severity | 0.3.1 entries | 0.5.0 entries |
+| OS scan severity | 0.3.1 entries | 0.6.0 entries |
 |---|---:|---:|
 | Critical | 0 | 0 |
 | High | 46 | 0 |
@@ -51,7 +51,7 @@ optional Nginx modules, and unused OS libraries are absent.
 | Unknown | 18 | 6 |
 
 The 0.3.1 baseline used the earlier 07:28 UTC database snapshot on the same
-date. The 0.5 refresh leaves the 0.4 finding counts unchanged; its runtime
+date. The 0.6 refresh leaves the 0.4 finding counts unchanged; its runtime
 filesystem is unchanged and the image version label is updated. Certificate
 operations and the health binary remain host-side tooling, outside the image.
 

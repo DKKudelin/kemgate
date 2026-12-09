@@ -37,7 +37,7 @@ docker run --rm --network host --read-only \
   --mount type=bind,src=/tmp/kemgate-review.conf,dst=/etc/nginx/nginx.conf,readonly \
   --mount type=bind,src=/etc/pqtls/tls/fullchain.pem,dst=/etc/pqtls/tls/fullchain.pem,readonly \
   --mount type=bind,src=/etc/pqtls/tls/key.pem,dst=/etc/pqtls/tls/key.pem,readonly \
-  pq-tls:0.5.0 -t
+  pq-tls:0.6.0 -t
 ```
 
 Then use the same arguments with `--name kemgate-pilot` and replace `-t` with
@@ -51,7 +51,7 @@ Test the running endpoint:
 ```bash
 python3 pqtls.py probe \
   --connect 127.0.0.1:8443 --server-name example.com \
-  --client-image pq-tls:0.5.0
+  --client-image pq-tls:0.6.0
 ```
 
 Use the real domain for SNI and certificate name verification even when connecting

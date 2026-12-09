@@ -9,6 +9,7 @@ continuing claim that no vulnerabilities exist.
 | OpenSSL | 3.5.10, archive SHA-256 | [Release](https://github.com/openssl/openssl/releases/tag/openssl-3.5.10), [3.5 advisories](https://www.openssl-library.org/news/vulnerabilities-3.5/) |
 | Go clients | Minimum 1.26.12; CI also checks 1.27.5 | [Release history](https://go.dev/doc/devel/release), [downloads](https://go.dev/dl/) |
 | Python | 3.11+; CI 3.11/3.14 | Host/CI standard library only |
+| Host OpenSSL | Maintained OpenSSL 3.x | Credential conversion/validation; optional legacy PFX decoding needs the host legacy provider |
 | Browser tooling | @playwright/cli@0.1.25 | [Upstream](https://github.com/microsoft/playwright-cli); engine packages installed separately |
 | GitHub Actions | Full commit SHAs in .github/workflows/ci.yml | Official actions repositories; Dependabot proposes updates |
 
@@ -69,7 +70,7 @@ They are host/CI audit tools, outside the gateway runtime and offline bundle:
 
 ```bash
 python3 tools/install_audit_tools.py
-python3 tools/audit_image.py --image pq-tls:0.5.0 \
+python3 tools/audit_image.py --image pq-tls:0.6.0 \
   --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
   --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```

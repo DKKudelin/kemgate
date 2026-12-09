@@ -2,7 +2,7 @@
 
 [English](README.md) · [Архитектура](docs/ARCHITECTURE.md) · [Эксплуатация](docs/OPERATIONS.md) · [План](ROADMAP.md)
 
-Версия 0.5.0 — инженерный прототип. Собственный код управляет настройкой,
+Версия 0.6.0 — инженерный прототип. Собственный код управляет настройкой,
 проверкой и поставкой; криптографические примитивы реализованы upstream OpenSSL.
 Новый криптоалгоритм в этой версии не заявляется.
 
@@ -24,6 +24,8 @@
 - Генератор самостоятельной конфигурации шлюза; существующие конфиги не меняет.
 - Проверка и ротация frontend-сертификатов одного Nginx-контейнера: версии пар,
   плавный reload, проверка фактического отпечатка и откат при ошибке.
+- Импорт сертификатов внешних/ведомственных УЦ: PEM/DER, P7B/PKCS#7, PFX/P12,
+  зашифрованные ключи, сборка цепочки и явно заданный доверенный корень.
 - Серверонезависимая проверка фактически согласованной группы и сертификата.
 - Два профиля: `compat` и `strict`.
 - Стенд с временным УЦ, отдельными сертификатами gateway/backend и реальными
@@ -139,11 +141,11 @@ CLI находятся в `output/playwright/` и не входят в пере�
 ## Проверка своего HTTPS-сервера
 
 ```bash
-python3 pqtls.py doctor --client-image pq-tls:0.5.0
+python3 pqtls.py doctor --client-image pq-tls:0.6.0
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.5.0
+  --client-image pq-tls:0.6.0
 ```
 
 Для частного УЦ добавьте `--ca-file /absolute/path/ca.pem`. Проверка имени
@@ -203,7 +205,7 @@ WebSocket, gRPC, HTTP/3, mTLS, ACME и многодоменное управле
 
 ```bash
 make bin/pqtls-healthcheck
-sudo python3 tools/rotation_lab.py --image pq-tls:0.5.0
+sudo python3 tools/rotation_lab.py --image pq-tls:0.6.0
 ```
 
 Для рабочего пилота нужен read-only mount всего каталога, а не отдельных файлов.
@@ -213,14 +215,41 @@ sudo python3 tools/rotation_lab.py --image pq-tls:0.5.0
 применения уже выданных сертификатов, без ACME-выпуска, фонового планировщика,
 ротации backend CA или координации нескольких экземпляров.
 
+## Свои и ведомственные сертификаты
+
+Оболочка разделяет формат, источник ключа, криптопровайдер и TLS-драйвер.
+Существующие сертификаты не нужно перевыпускать только ради KEMGate, если они
+подходят для TLS-сервера и поддерживаются выбранным runtime.
+
+```bash
+python3 tools/certificates.py providers
+python3 tools/certificates.py inspect --cert /secure/department/server.cer
+sudo python3 tools/certificates.py init \
+  --store /etc/kemgate/pilot-certs --server-name example.com \
+  --pkcs12 /secure/department/server.pfx \
+  --password-file /secure/secrets/import-password \
+  --ca-file /secure/approved/root.cer
+```
+
+Для раздельных файлов используются `--cert`, `--key`, повторяемый `--chain`.
+Родитель каталога должен существовать; парольный файл принадлежит оператору и
+доступен только ему. Корень из PFX/P7B не становится доверенным автоматически.
+Доверие браузеров и приложений распространяется отдельной принятой политикой.
+
+Для ГОСТ/КриптоПро, PKCS#11/HSM, неэкспортируемых ключей и системных хранилищ
+заложены контракты адаптеров и ссылки на ключи. Реальное подключение требует
+соответствующих SDK/провайдера, TLS-драйвера и проверяющего клиента; работающая
+интеграция этих поставщиков в текущей сборке не заявляется. Матрица возможностей,
+входные форматы и архитектура расширения — [в отдельной инструкции](docs/CREDENTIALS.md).
+
 ## Перенос без сети
 
 ```bash
 make package
 cd dist
-sha256sum -c pq-tls-0.5.0-prototype.tar.gz.sha256
-tar -xzf pq-tls-0.5.0-prototype.tar.gz
-cd pq-tls-0.5.0
+sha256sum -c pq-tls-0.6.0-prototype.tar.gz.sha256
+tar -xzf pq-tls-0.6.0-prototype.tar.gz
+cd pq-tls-0.6.0
 sha256sum -c SHA256SUMS
 docker load -i image.tar
 make test

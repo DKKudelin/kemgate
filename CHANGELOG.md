@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 — External credentials and crypto-adapter contracts
+
+- Import externally issued PEM/DER certificates and keys, unordered PKCS#7 chains,
+  encrypted keys and MAC-verified PKCS#12/PFX without putting passwords in argv/env.
+- Assemble one verified issuer path, preserve explicit trust boundaries and remove
+  a bundled self-signed root from the served chain without trusting it implicitly.
+- Add public-only inspection, capability reporting, credential/runtime interfaces
+  and non-exportable key references. Vendor GOST/CryptoPro/HSM/OS-store drivers
+  remain explicit integrations, not implemented compatibility claims.
+- Require explicit legacy-PFX decoding, reject missing MAC/extra keys/trailing DER,
+  and retain recovery compatibility with reference 0.5 journals and PEM trust bytes.
+- Test an external root/issuing CA/RSA PFX through real hybrid TLS with root-only
+  client trust, plus wrong-password and missing-intermediate controls.
+
 ## 0.5.0 — Certificate rotation and recovery
 
 - Validate frontend certificate/key matching, DNS identity, chain, server purpose,

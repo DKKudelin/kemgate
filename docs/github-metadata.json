@@ -18,7 +18,7 @@
     "golang"
   ],
   "status": "engineering-prototype",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "name_check_date": "2026-12-09",
   "name_check": "No exact public repository-name matches returned by the GitHub repository search API at the time of the check. This does not reserve the name in any account or establish trademark availability.",
   "license": "Apache-2.0",

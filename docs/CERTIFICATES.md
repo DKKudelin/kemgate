@@ -1,8 +1,9 @@
 # Frontend certificate operations
 
-KEMGate 0.5 adds an operator-run Linux host tool for one reference Nginx container.
-It accepts an existing certificate chain and unencrypted PEM key from your CA or
-renewal client. Certificate issuance, ACME scheduling, backend trust rotation,
+KEMGate provides an operator-run Linux host tool for one reference Nginx container.
+It accepts an existing certificate/key from your CA or renewal client. Version 0.6
+adds [external credential formats and provider contracts](CREDENTIALS.md), including
+DER, PKCS#7, PFX and password-protected inputs. Certificate issuance, ACME scheduling, backend trust rotation,
 multi-container rollout and unattended recovery are separate work.
 
 ## Layout and permissions
@@ -59,8 +60,10 @@ certificate/key public-key equality, private-key consistency, DNS SAN presence,
 server purpose, issuer chain, hostname, current time validity and a minimum
 remaining lifetime. The default window is seven days; `--min-valid-seconds`
 changes it. Every certificate supplied in the chain must meet that window.
-Encrypted keys, CA certificates as server leaves, mixed PEM content, and
-multiple keys are rejected. Revocation/OCSP/CRL checking is not implemented.
+The store contains normalized unencrypted PEM keys; encrypted inputs are decrypted
+by the import adapter using an explicit password file. CA certificates as server
+leaves, mixed certificate/key content, and multiple keys are rejected.
+Revocation/OCSP/CRL checking is not implemented.
 See [OpenSSL verify](https://docs.openssl.org/3.5/man1/openssl-verify/) and
 [OpenSSL x509](https://docs.openssl.org/3.5/man1/openssl-x509/).
 
@@ -97,7 +100,7 @@ docker run --rm --network host --read-only \
   --tmpfs /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001,mode=1777 \
   --mount type=bind,src=/tmp/kemgate-rotation.conf,dst=/etc/nginx/nginx.conf,readonly \
   --mount type=bind,src=/etc/kemgate/pilot-certs,dst=/certs,readonly \
-  pq-tls:0.5.0 -t
+  pq-tls:0.6.0 -t
 ```
 
 To start the pilot, use the same arguments with `--name kemgate-pilot` and
@@ -176,7 +179,7 @@ recovery operation.
 
 ```bash
 make bin/pqtls-healthcheck
-sudo python3 tools/rotation_lab.py --image pq-tls:0.5.0
+sudo python3 tools/rotation_lab.py --image pq-tls:0.6.0
 ```
 
 The lab uses disposable private CAs, private-key copies restricted to group 10001,

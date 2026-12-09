@@ -21,6 +21,7 @@ from pathlib import Path
 
 import certificates as certificates
 from lab import issue_certificates, origin_config, run
+from authority_fixture import create as external_authority
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -358,6 +359,49 @@ with store.locked():
                strict_rotation["passed"] and strict_rotation["health"]["group"] == pqtls.PQ_GROUP
                and strict_rotation["health"]["consecutive_confirmations"] == 3,
                health=strict_rotation["health"])
+
+        external = directory / "external"
+        external_authority(external)
+        trust = directory / "combined-roots.pem"
+        trust.write_bytes((directory / "ca.pem").read_bytes() + (external / "root.pem").read_bytes())
+        trust.chmod(0o444)
+        (external / "root.pem").chmod(0o444)
+        import_command = [sys.executable, str(ROOT / "tools/certificates.py"), "rotate",
+                          "--store", str(store.path), "--container", prefix + "-gateway",
+                          "--connect", prefix + "-gateway:8443", "--server-name", "pqtls.test",
+                          "--network", network, "--client", str(args.client), "--min-valid-seconds", "3600",
+                          "--ca-file", str(trust), "--pkcs12", str(external / "server.pfx")]
+        def import_cli(extra, expected):
+            result = subprocess.run(import_command + extra, capture_output=True, text=True, timeout=60)
+            if result.returncode != expected:
+                raise RuntimeError("External authority CLI import failed: " + result.stdout[-1600:])
+            return json.loads(result.stdout)
+        wrong_password = external / "wrong-password.txt"
+        wrong_password.write_bytes(b"incorrect-disposable-password\n")
+        wrong_password.chmod(0o600)
+        rejected = import_cli(["--password-file", str(wrong_password)], 2)
+        record("incorrect PFX password leaves the active release unchanged",
+               not rejected["passed"] and store.current() == current and store.journal() is None)
+        imported = import_cli(["--password-file", str(external / "password.txt")], 0)
+        current = store.current()
+        external_probe = certificates.Nginx(store, container=prefix + "-gateway", connect=prefix + "-gateway:8443",
+                                             server_name="pqtls.test", ca_file=external / "root.pem",
+                                             network=network, client=args.client)
+        external_probe.preflight()
+        health = external_probe.health(store.metadata(current)["certificate_sha256"])
+        record("external RSA PFX installs a complete chain verified using the root only",
+               imported["passed"] and health["passed"] and store.metadata(current)["chain_certificates"] == 2,
+               health=health, source="disposable external root -> issuing CA -> RSA server")
+        missing_chain = [sys.executable, str(ROOT / "tools/certificates.py"), "rotate",
+                         "--store", str(store.path), "--container", prefix + "-gateway",
+                         "--connect", prefix + "-gateway:8443", "--server-name", "pqtls.test",
+                         "--network", network, "--client", str(args.client), "--min-valid-seconds", "3600",
+                         "--cert", str(external / "server.cer"), "--key", str(external / "server.der.key"),
+                         "--ca-file", str(external / "root.cer")]
+        rejected = subprocess.run(missing_chain, capture_output=True, text=True, timeout=30)
+        record("missing intermediate rejects import before changing files",
+               rejected.returncode == 2 and not json.loads(rejected.stdout)["passed"]
+               and store.current() == current and store.journal() is None)
 
         # A separate service demonstrates rejection of the old individual-file mount topology.
         legacy = prefix + "-legacy"

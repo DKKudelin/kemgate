@@ -103,3 +103,12 @@ Failed activation restores and verifies the previous pair; unresolved or
 interrupted transactions require explicit recovery. ACME issuance, multi-node
 coordination and backend trust rotation are outside this adapter.
 See [certificate operations](CERTIFICATES.md) for the complete scope and limits.
+
+Credential import is a separate adapter layer: public certificate format,
+private-key source, crypto provider and TLS runtime are independent. The reference
+adapter normalizes PEM/DER/PKCS#7/PFX, assembles one signature-verified issuer path
+and leaves trust roots explicit. Passwords travel over a descriptor; private keys
+never enter metadata. `PreparedCredential` can represent a provider key handle;
+the file runtime refuses such handles until a matching driver is integrated.
+The provider registry distinguishes implemented functionality from vendor
+integration contracts. See [credential/provider architecture](CREDENTIALS.md).

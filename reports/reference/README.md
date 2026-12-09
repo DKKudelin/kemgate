@@ -16,7 +16,7 @@ copies are kept here so public measurement claims can be examined.
 - [Direct image OS-package scan](os-vulnerabilities.json) and [audit metadata](audit.json)
 - [Exported filesystem and provenance verification](runtime.json)
 - [Host CPU contention sample during the benchmark](host-environment.json)
-- [Earlier incomplete load attempt](benchmark-interruption.json), excluded from release measurements
+- [Historical incomplete 0.5 load attempt](benchmark-interruption.json), excluded from release measurements
 
 See the [image audit summary](../image-audit.md) for unresolved findings and scope.
 

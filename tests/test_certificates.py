@@ -172,6 +172,14 @@ class TransactionTests(CertificateFixture):
         certificates.recover(self.store, self.adapter, self.context)
         self.assertEqual(self.store.current(), self.previous)
 
+    def test_legacy_reference_journal_can_be_recovered_after_adapter_upgrade(self):
+        candidate = self.store.stage(self.next_cert, self.next_key, self.next_metadata)
+        self.store.journal({"previous": self.previous, "candidate": candidate, "context": self.context})
+        self.store.select(candidate)
+        context = {**self.context, "runtime_adapter": "reference-nginx"}
+        certificates.recover(self.store, self.adapter, context)
+        self.assertEqual(self.store.current(), self.previous)
+
     def test_unhealthy_baseline_never_switches(self):
         with patch.object(self.adapter, "health", side_effect=RuntimeError("baseline failed")):
             with self.assertRaises(RuntimeError):

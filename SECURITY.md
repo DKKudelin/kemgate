@@ -2,7 +2,7 @@
 
 ## Project status
 
-KEMGate 0.5.x is an engineering preview. There is no production support SLA or
+KEMGate 0.6.x is an engineering preview. There is no production support SLA or
 independent security audit. Security fixes are developed on `main`; earlier
 prototype archives are historical and are not maintained release branches.
 
