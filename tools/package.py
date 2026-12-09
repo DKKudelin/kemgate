@@ -15,8 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pqtls  # noqa: E402
-from runtime_check import SOURCE_FILES as RUNTIME_SOURCE_FILES
+from runtime_check import SOURCE_FILES as RUNTIME_SOURCE_FILES, OPTIONAL_SOURCE_FILES
 from certificates import SOURCE_FILES as ROTATION_SOURCE_FILES
+from pilot_lab import SOURCES as PILOT_SOURCE_FILES
 
 FILES = [
     "README.md", "README.ru.md", "SPEC.md", "Dockerfile", ".dockerignore", ".gitignore", "Makefile",
@@ -29,6 +30,12 @@ FILES = [
     "tools/loadclient/cmd/healthcheck/main.go", "tools/loadclient/cmd/healthcheck/main_test.go",
     "bin/pqtls-healthcheck", "docs/CERTIFICATES.md", "reports/rotation.json", "reports/reference/rotation.json",
     "tools/credential_adapters.py", "tools/authority_fixture.py", "tests/test_credentials.py", "docs/CREDENTIALS.md",
+    "tools/pkcs11.py", "tools/pkcs11_rootfs.py", "tools/cryptopro.py", "tools/operations.py", "tools/pilot_lab.py",
+    "tests/test_pkcs11.py", "tests/test_pilot.py", "integrations/pkcs11/Dockerfile",
+    "examples/pilot.json", "examples/pkcs11-profile.json", "integrations/prometheus/kemgate.rules.yml",
+    "docs/PKCS11.md", "docs/CRYPTOPRO.md", "docs/PILOT.md", "docs/RENEWAL.md", "reports/reference/pilot.json",
+    "reports/reference/pkcs11/audit.json", "reports/reference/pkcs11/runtime.json",
+    "reports/reference/pkcs11/sbom.cdx.json", "reports/reference/pkcs11/os-vulnerabilities.json",
     "docs/IMAGE-MINIMIZATION.md",
     "docs/ARCHITECTURE.md", "docs/OPERATIONS.md", "docs/DEPENDENCIES.md", "docs/RELEASING.md",
     "reports/reference/README.md", "reports/reference/lab.json", "reports/reference/benchmark.json",
@@ -60,6 +67,8 @@ def main():
     parser.add_argument("--image", default="pq-tls:" + pqtls.VERSION)
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     parser.add_argument("--include-image", action="store_true")
+    parser.add_argument("--include-pkcs11-image", action="store_true")
+    parser.add_argument("--pkcs11-image", default="pq-tls:" + pqtls.VERSION + "-pkcs11")
     args = parser.parse_args()
     evidence_path = ROOT / "reports/lab.json"
     evidence = json.loads(evidence_path.read_text())
@@ -74,6 +83,24 @@ def main():
     image = json.loads(subprocess.check_output(["docker", "image", "inspect", args.image], text=True))[0]
     if image["Id"] != evidence.get("image_id"):
         raise SystemExit("The current image differs from the image tested in the lab")
+    pilot = json.loads((ROOT / "reports/reference/pilot.json").read_text())
+    if (not pilot.get("passed") or not pilot.get("cleanup_ok") or pilot.get("scope") != "all"
+            or pilot.get("images", {}).get("reference") != image["Id"]
+            or pilot.get("health_client_sha256") != sha256(ROOT / "bin/pqtls-healthcheck")
+            or set(pilot.get("tested_sources", {})) != set(PILOT_SOURCE_FILES)
+            or any(sha256(ROOT / name) != digest for name, digest in pilot.get("tested_sources", {}).items())):
+        raise SystemExit("A successful current provider/pilot lab is required")
+    provider_id = pilot["images"]["pkcs11"]
+    provider_audit = json.loads((ROOT / "reports/reference/pkcs11/audit.json").read_text())
+    provider_runtime = json.loads((ROOT / "reports/reference/pkcs11/runtime.json").read_text())
+    if (provider_audit.get("inspected_image_id") != provider_id or provider_runtime.get("image_id") != provider_id
+            or not provider_runtime.get("passed") or not provider_runtime.get("cleanup_ok")
+            or set(provider_runtime.get("tested_sources", {})) != set(RUNTIME_SOURCE_FILES + OPTIONAL_SOURCE_FILES)
+            or any(sha256(ROOT / name) != digest for name, digest in provider_runtime.get("tested_sources", {}).items())
+            or set(provider_audit.get("files", {})) != {"sbom.cdx.json", "os-vulnerabilities.json", "runtime.json"}
+            or any(sha256(ROOT / "reports/reference/pkcs11" / name) != digest
+                   for name, digest in provider_audit.get("files", {}).items())):
+        raise SystemExit("A successful current optional provider image audit is required")
     rotation = json.loads((ROOT / "reports/rotation.json").read_text())
     if (not rotation.get("passed") or not rotation.get("cleanup_ok")
             or rotation.get("image_id") != image["Id"]
@@ -134,12 +161,21 @@ def main():
         if args.include_image:
             subprocess.run(["docker", "image", "save", "--output", str(bundle / "image.tar"), args.image],
                            check=True, timeout=180)
+        if args.include_pkcs11_image:
+            actual_provider = json.loads(subprocess.check_output(["docker", "image", "inspect", args.pkcs11_image], text=True))[0]
+            if actual_provider["Id"] != provider_id:
+                raise SystemExit("The named optional provider image differs from tested evidence")
+            subprocess.run(["docker", "image", "save", "--output", str(bundle / "pkcs11-image.tar"), args.pkcs11_image],
+                           check=True, timeout=180)
         manifest = {
             "version": pqtls.VERSION, "kind": "prototype", "signed": False,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "image": args.image, "image_id": image["Id"],
             "platform": image["Os"] + "/" + image["Architecture"],
             "offline_runtime_included": args.include_image,
+            "offline_pkcs11_runtime_included": args.include_pkcs11_image,
+            "pkcs11_image_id": provider_id,
+            "pkcs11_image": args.pkcs11_image,
             "files": {str(path.relative_to(bundle)): sha256(path)
                       for path in sorted(bundle.rglob("*")) if path.is_file()},
         }

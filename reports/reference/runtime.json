@@ -1,14 +1,14 @@
 {
-  "version": "0.6.0",
-  "image": "pq-tls:0.6.0",
-  "image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
+  "version": "0.7.0",
+  "image": "pq-tls:0.7.0",
+  "image_id": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
   "passed": true,
   "tested_sources": {
-    "Dockerfile": "7097bc86a17a58a5041294b5c9e7601c8a156d8ae68e88ec6f1499ae0460d126",
-    "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
+    "Dockerfile": "8e5b25ef77a88fb88316809e860f501a23d522a2c602919a6d0aa6fa77c02c89",
+    "sources.lock.json": "a7b8f86e78a28c1cc6ce737cdd34654e1ccf865fcd50c116f8d36f19f9bd801d",
     "tools/build_rootfs.py": "63ecf15e000066725fde20802d065c78f2bbd0311be12259e6b5e1b0e28a0fef",
-    "tools/runtime_check.py": "e1073c69b97349028998b91f56c4a65d0771d695eb98c3a4956bfdb1978741ef",
-    "tools/audit_image.py": "8a36e5ac0b5455e9de06e3b4d9a329364e45860029829482ac03f39013b93ca0",
+    "tools/runtime_check.py": "6e8ffe83b1fad2c68ce61326ade517ed9dfec701f93d7a1d2c7b670f3c0b37bd",
+    "tools/audit_image.py": "109b3b20995289211cc1fa519c186408445bcffb5d7577346b21fbc541172184",
     "tools/install_audit_tools.py": "b8f4db2341b041f1f45e84abfebd7c756679311cda71ba2b3c9f132da4de3030"
   },
   "errors": [],

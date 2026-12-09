@@ -1,5 +1,10 @@
 # Controlled pilot operations
 
+For the managed installer, lifecycle controller and checked runtime updates, use
+[the pilot guide](PILOT.md). The commands below remain the lower-level static
+configuration path. [Renewal/monitoring](RENEWAL.md) and [PKCS#11](PKCS11.md)
+are separate optional workflows.
+
 Start with `make build`, `make check`, `make doctor`, and `make lab` on a
 development host. Use a test domain and a separately assigned listener before
 routing live traffic. This guide describes a Linux pilot, not production acceptance.
@@ -37,7 +42,7 @@ docker run --rm --network host --read-only \
   --mount type=bind,src=/tmp/kemgate-review.conf,dst=/etc/nginx/nginx.conf,readonly \
   --mount type=bind,src=/etc/pqtls/tls/fullchain.pem,dst=/etc/pqtls/tls/fullchain.pem,readonly \
   --mount type=bind,src=/etc/pqtls/tls/key.pem,dst=/etc/pqtls/tls/key.pem,readonly \
-  pq-tls:0.6.0 -t
+  pq-tls:0.7.0 -t
 ```
 
 Then use the same arguments with `--name kemgate-pilot` and replace `-t` with
@@ -51,7 +56,7 @@ Test the running endpoint:
 ```bash
 python3 pqtls.py probe \
   --connect 127.0.0.1:8443 --server-name example.com \
-  --client-image pq-tls:0.6.0
+  --client-image pq-tls:0.7.0
 ```
 
 Use the real domain for SNI and certificate name verification even when connecting
@@ -87,13 +92,15 @@ Validate configuration changes with `nginx -t` in the same container/runtime
 and then perform a controlled reload. The individual-file mounts above are a
 static pilot example. For rotation, migrate to the dedicated directory store
 and checked reload/rollback process in [certificate operations](CERTIFICATES.md).
-The host tool accepts renewed certificates; it does not issue them or schedule ACME.
+The host certificate tool accepts renewed certificates. The optional pilot
+controller delegates ACME renewal to Certbot and renders systemd timers.
 
 Rollback means restoring the previous route and validated configuration/image.
 Retain an approved image by digest. Do not silently relax a managed `strict`
 policy in response to handshake failures; decide the policy change explicitly.
 The tool does not install firewall rules, enable port 80 redirects, manage HSTS,
-or provide a service supervisor.
+or install a host service supervisor. The managed pilot uses Docker restart
+policy and explicit operator-installed timer templates.
 
 ## Minimal runtime
 

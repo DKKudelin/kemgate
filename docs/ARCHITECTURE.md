@@ -112,3 +112,24 @@ never enter metadata. `PreparedCredential` can represent a provider key handle;
 the file runtime refuses such handles until a matching driver is integrated.
 The provider registry distinguishes implemented functionality from vendor
 integration contracts. See [credential/provider architecture](CREDENTIALS.md).
+
+## Optional provider and lifecycle paths in 0.7
+
+The file adapter and the optional PKCS#11 adapter share credential/runtime
+contracts and the rotation journal. The PKCS#11 path keeps a certificate plus a
+key selector, proves possession with a challenge (RSA uses PSS), and verifies
+actual TLS after fork/reload. An operator profile selects reviewed modules and
+mounts, with a PIN file outside the version store. Hardware/vendor acceptance
+is distinct from software-token evidence.
+
+The host pilot controller owns one explicitly labelled container and dedicated
+state directory. Its deployment journal binds immutable configuration snapshots
+and image IDs, verifies a replacement runtime, and restores a previous deployment
+on failure. It does not own application traffic routes or other containers.
+Certbot remains responsible for ACME issuance; KEMGate validates and activates
+that lineage's result. Monitoring exports local metrics for existing infrastructure.
+
+CryptoPro's serial/container-based runtime and its verifier are a separate
+integration. The bring-up tools do not register an untested SDK/store driver or
+infer GOST/PQ interoperability from a certificate format. See [the pilot](PILOT.md),
+[PKCS#11](PKCS11.md), [renewal](RENEWAL.md) and [CryptoPro](CRYPTOPRO.md) guides.

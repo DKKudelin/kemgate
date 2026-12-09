@@ -1,0 +1,2660 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a25bd9-3a36-720c-aaa2-2d6b2cb2e739",
+  "CreatedAt": "2026-12-09T18:28:12.598167477+01:00",
+  "ArtifactID": "sha256:f5ae8f27a3a78890c7f225c47d165d688eb352271e4816f13b568188a511c1e6",
+  "ArtifactName": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 31275008,
+    "OS": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "ImageID": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+    "DiffIDs": [
+      "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024",
+      "sha256:62df15a30e4a04d7f24744a9ddef78d20388615d2b235ed3d39e2f10111d1325",
+      "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+    ],
+    "RepoTags": [
+      "pq-tls:0.7.0-pkcs11"
+    ],
+    "RepoDigests": [
+      "pq-tls@sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519"
+    ],
+    "Reference": "pq-tls:0.7.0-pkcs11",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-09T18:27:03.258040866+01:00",
+      "history": [
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "COPY /runtime-rootfs/ / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "COPY LICENSE NOTICE third_party/OPENSSL-LICENSE third_party/NGINX-LICENSE /usr/share/licenses/kemgate/ # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "ENV PATH=/opt/pqtls/bin:/usr/sbin LD_LIBRARY_PATH=/opt/pqtls/lib SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "LABEL org.opencontainers.image.title=KEMGate org.opencontainers.image.version=0.7.0 org.opencontainers.image.source=https://github.com/DKKudelin/kemgate org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.description=Hybrid post-quantum TLS gateway and verification toolkit",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "USER 10001:10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "EXPOSE [8443/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "ENTRYPOINT [\"nginx\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T14:13:11Z",
+          "created_by": "CMD [\"-g\" \"daemon off;\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T17:27:03Z",
+          "created_by": "COPY /overlay/ / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-09T17:27:03Z",
+          "created_by": "ENV OPENSSL_CONF=/etc/kemgate/openssl.cnf SOFTHSM2_CONF=/etc/kemgate/softhsm2.conf",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-09T17:27:03Z",
+          "created_by": "LABEL org.opencontainers.image.title=KEMGate PKCS11 engineering preview org.opencontainers.image.description=Optional pkcs11-provider 1.3.0 and SoftHSM test driver; hardware acceptance required",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024",
+          "sha256:62df15a30e4a04d7f24744a9ddef78d20388615d2b235ed3d39e2f10111d1325",
+          "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "-g",
+          "daemon off;"
+        ],
+        "Entrypoint": [
+          "nginx"
+        ],
+        "Env": [
+          "PATH=/opt/pqtls/bin:/usr/sbin",
+          "LD_LIBRARY_PATH=/opt/pqtls/lib",
+          "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt",
+          "OPENSSL_CONF=/etc/kemgate/openssl.cnf",
+          "SOFTHSM2_CONF=/etc/kemgate/softhsm2.conf"
+        ],
+        "Labels": {
+          "org.opencontainers.image.description": "Optional pkcs11-provider 1.3.0 and SoftHSM test driver; hardware acceptance required",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/DKKudelin/kemgate",
+          "org.opencontainers.image.title": "KEMGate PKCS11 engineering preview",
+          "org.opencontainers.image.version": "0.7.0"
+        },
+        "User": "10001:10001",
+        "WorkingDir": "/",
+        "ExposedPorts": {
+          "8443/tcp": {}
+        },
+        "ArgsEscaped": true
+      }
+    },
+    "Layers": [
+      {
+        "Size": 15591936,
+        "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+        "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+      },
+      {
+        "Size": 29184,
+        "Digest": "sha256:6a8b45faa27ac7d4c05f50d28d0ce776a652860b0686e7c776525a5188b0b164",
+        "DiffID": "sha256:62df15a30e4a04d7f24744a9ddef78d20388615d2b235ed3d39e2f10111d1325"
+      },
+      {
+        "Size": 15653888,
+        "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+        "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519 (debian 13.8)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Packages": [
+        {
+          "ID": "base-files@13.8+deb13u8",
+          "Name": "base-files",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/base-files@13.8%2Bdeb13u8?arch=amd64\u0026distro=debian-13.8",
+            "UID": "e30947e018195b46"
+          },
+          "Version": "13.8+deb13u8",
+          "Arch": "amd64",
+          "SrcName": "base-files",
+          "SrcVersion": "13.8+deb13u8",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-2.0-only",
+            "verbatim"
+          ],
+          "Maintainer": "Santiago Vila \u003csanvila@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "ca-certificates@20250419+deb13u1",
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1?arch=all\u0026distro=debian-13.8",
+            "UID": "1747ce9b89a313c6"
+          },
+          "Version": "20250419+deb13u1",
+          "Arch": "all",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20250419+deb13u1",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-2.0-only",
+            "MPL-2.0"
+          ],
+          "Maintainer": "Julien Cristau \u003cjcristau@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libc-bin@2.41-12+deb13u6",
+          "Name": "libc-bin",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "Version": "2.41",
+          "Release": "12+deb13u6",
+          "Arch": "amd64",
+          "SrcName": "glibc",
+          "SrcVersion": "2.41",
+          "SrcRelease": "12+deb13u6",
+          "Licenses": [
+            "LGPL-2.1-or-later",
+            "LGPL-2.0-or-later",
+            "LGPL-2.1+-with-link-exception",
+            "LGPL-3.0-or-later",
+            "GPL-2.0-or-later",
+            "GPL-2+-with-link-exception",
+            "GPL-2.0-only",
+            "GPL-3.0-or-later",
+            "FSFAP",
+            "Carnegie",
+            "Inner-Net",
+            "MIT-like-Lord",
+            "BSD-like-Spencer",
+            "PCRE",
+            "BSD-3-clause-Carnegie",
+            "Unicode-DFS-2016",
+            "BSL-1.0",
+            "SunPro",
+            "CORE-MATH",
+            "BSD-3-clause-Berkeley",
+            "BSD-3-clause-WIDE",
+            "BSD-2-Clause",
+            "BSD-3-clause-Oracle",
+            "DEC",
+            "IBM",
+            "ISC",
+            "Univ-Coimbra",
+            "public-domain",
+            "GPL-3.0-only",
+            "LGPL-2.0-only",
+            "LGPL-2.1-only",
+            "LGPL-3.0-only"
+          ],
+          "Maintainer": "GNU Libc Maintainers \u003cdebian-glibc@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libc6@2.41-12+deb13u6",
+          "Name": "libc6",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "Version": "2.41",
+          "Release": "12+deb13u6",
+          "Arch": "amd64",
+          "SrcName": "glibc",
+          "SrcVersion": "2.41",
+          "SrcRelease": "12+deb13u6",
+          "Licenses": [
+            "LGPL-2.1-or-later",
+            "LGPL-2.0-or-later",
+            "LGPL-2.1+-with-link-exception",
+            "LGPL-3.0-or-later",
+            "GPL-2.0-or-later",
+            "GPL-2+-with-link-exception",
+            "GPL-2.0-only",
+            "GPL-3.0-or-later",
+            "FSFAP",
+            "Carnegie",
+            "Inner-Net",
+            "MIT-like-Lord",
+            "BSD-like-Spencer",
+            "PCRE",
+            "BSD-3-clause-Carnegie",
+            "Unicode-DFS-2016",
+            "BSL-1.0",
+            "SunPro",
+            "CORE-MATH",
+            "BSD-3-clause-Berkeley",
+            "BSD-3-clause-WIDE",
+            "BSD-2-Clause",
+            "BSD-3-clause-Oracle",
+            "DEC",
+            "IBM",
+            "ISC",
+            "Univ-Coimbra",
+            "public-domain",
+            "GPL-3.0-only",
+            "LGPL-2.0-only",
+            "LGPL-2.1-only",
+            "LGPL-3.0-only"
+          ],
+          "Maintainer": "GNU Libc Maintainers \u003cdebian-glibc@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libcrypt1@1:4.4.38-1",
+          "Name": "libcrypt1",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libcrypt1@4.4.38-1?arch=amd64\u0026distro=debian-13.8\u0026epoch=1",
+            "UID": "4eed5ecb466a9409"
+          },
+          "Version": "4.4.38",
+          "Release": "1",
+          "Epoch": 1,
+          "Arch": "amd64",
+          "SrcName": "libxcrypt",
+          "SrcVersion": "4.4.38",
+          "SrcRelease": "1",
+          "SrcEpoch": 1,
+          "Maintainer": "Marco d'Itri \u003cmd@linux.it\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libgcc-s1@14.2.0-19",
+          "Name": "libgcc-s1",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "Version": "14.2.0",
+          "Release": "19",
+          "Arch": "amd64",
+          "SrcName": "gcc-14",
+          "SrcVersion": "14.2.0",
+          "SrcRelease": "19",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-3.0-only",
+            "GFDL-1.2-only",
+            "Artistic-2.0",
+            "LGPL-2.0-or-later"
+          ],
+          "Maintainer": "Debian GCC Maintainers \u003cdebian-gcc@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libpcre2-8-0@10.46-1~deb13u3",
+          "Name": "libpcre2-8-0",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libpcre2-8-0@10.46-1~deb13u3?arch=amd64\u0026distro=debian-13.8",
+            "UID": "11bb62ba4fc9ddc6"
+          },
+          "Version": "10.46",
+          "Release": "1~deb13u3",
+          "Arch": "amd64",
+          "SrcName": "pcre2",
+          "SrcVersion": "10.46",
+          "SrcRelease": "1~deb13u3",
+          "Licenses": [
+            "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception",
+            "BSD-3-Clause",
+            "X11",
+            "BSD-2-Clause",
+            "public-domain"
+          ],
+          "Maintainer": "Matthew Vernon \u003cmatthew@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libsofthsm2@2.6.1-3",
+          "Name": "libsofthsm2",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libsofthsm2@2.6.1-3?arch=amd64\u0026distro=debian-13.8",
+            "UID": "1f710669950e6b19"
+          },
+          "Version": "2.6.1",
+          "Release": "3",
+          "Arch": "amd64",
+          "SrcName": "softhsm2",
+          "SrcVersion": "2.6.1",
+          "SrcRelease": "3",
+          "Licenses": [
+            "BSD-2-Clause",
+            "MIT",
+            "permissive",
+            "ISC",
+            "IBM",
+            "public-domain",
+            "BSD-4-Clause"
+          ],
+          "Maintainer": "Debian DNS Team \u003cteam+dns@tracker.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libstdc++6@14.2.0-19",
+          "Name": "libstdc++6",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "Version": "14.2.0",
+          "Release": "19",
+          "Arch": "amd64",
+          "SrcName": "gcc-14",
+          "SrcVersion": "14.2.0",
+          "SrcRelease": "19",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-3.0-only",
+            "GFDL-1.2-only",
+            "Artistic-2.0",
+            "LGPL-2.0-or-later"
+          ],
+          "Maintainer": "Debian GCC Maintainers \u003cdebian-gcc@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "nginx@1.30.8-1~trixie",
+          "Name": "nginx",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/nginx@1.30.8-1~trixie?arch=amd64\u0026distro=debian-13.8",
+            "UID": "2a1b9825a37cae93"
+          },
+          "Version": "1.30.8",
+          "Release": "1~trixie",
+          "Arch": "amd64",
+          "SrcName": "nginx",
+          "SrcVersion": "1.30.8",
+          "SrcRelease": "1~trixie",
+          "Maintainer": "NGINX Packaging \u003cnginx-packaging@f5.com\u003e",
+          "Repository": {
+            "Class": "third-party"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "openssl@3.5.10-1~deb13u1",
+          "Name": "openssl",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "e79ecd71bd039f5"
+          },
+          "Version": "3.5.10",
+          "Release": "1~deb13u1",
+          "Arch": "amd64",
+          "SrcName": "openssl",
+          "SrcVersion": "3.5.10",
+          "SrcRelease": "1~deb13u1",
+          "Licenses": [
+            "Apache-2.0",
+            "Artistic-2.0",
+            "GPL-1.0-or-later",
+            "GPL-1.0-only"
+          ],
+          "Maintainer": "Debian OpenSSL Team \u003cpkg-openssl-devel@alioth-lists.debian.net\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "zlib1g@1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "Name": "zlib1g",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/zlib1g@1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1?arch=amd64\u0026distro=debian-13.8\u0026epoch=1",
+            "UID": "9663c2a42dcc6cb5"
+          },
+          "Version": "1.3.dfsg+really1.3.1",
+          "Release": "1+deb13u1",
+          "Epoch": 1,
+          "Arch": "amd64",
+          "SrcName": "zlib",
+          "SrcVersion": "1.3.dfsg+really1.3.1",
+          "SrcRelease": "1+deb13u1",
+          "SrcEpoch": 1,
+          "Licenses": [
+            "Zlib"
+          ],
+          "Maintainer": "Mark Brown \u003cbroonie@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "AnalyzedBy": "dpkg"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2010-4756",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:166ae3fa3d590dde46cf3f34c24cba10185c25a462c72084a0cb074162cf0666",
+          "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+          "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-399"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P",
+              "V2Score": 4
+            },
+            "redhat": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V2Score": 5
+            }
+          },
+          "References": [
+            "http://cxib.net/stuff/glob-0day.c",
+            "http://securityreason.com/achievement_securityalert/89",
+            "http://securityreason.com/exploitalert/9223",
+            "https://access.redhat.com/security/cve/CVE-2010-4756",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=681681",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2010-4756",
+            "https://nvd.nist.gov/vuln/detail/CVE-2010-4756",
+            "https://security.netapp.com/advisory/ntap-20241108-0002/",
+            "https://www.cve.org/CVERecord?id=CVE-2010-4756"
+          ],
+          "PublishedDate": "2011-03-02T20:00:01.037Z",
+          "LastModifiedDate": "2026-04-29T01:13:23.04Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2018-20796",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:cf1821d6fb4a756ce1dd9d9916c01d86f9bd7cef5477e481c276d776132d89a7",
+          "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+          "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "cbl-mariner": 3,
+            "debian": 1,
+            "julia": 3,
+            "nvd": 3,
+            "redhat": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/107160",
+            "https://access.redhat.com/security/cve/CVE-2018-20796",
+            "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=34141",
+            "https://lists.gnu.org/archive/html/bug-gnulib/2019-01/msg00108.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2018-20796",
+            "https://security.netapp.com/advisory/ntap-20190315-0002/",
+            "https://support.f5.com/csp/article/K26346590?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://www.cve.org/CVERecord?id=CVE-2018-20796"
+          ],
+          "PublishedDate": "2019-02-26T02:29:00.45Z",
+          "LastModifiedDate": "2026-06-17T01:53:29.553Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010022",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:15c7d3efcdf1b755c6602436f5eccb8d746052c6a28c7340961d55dd940d88ec",
+          "Title": "glibc: stack guard protection bypass",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-119"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 4
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-1010022",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010022",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010022",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22850",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22850#c3",
+            "https://ubuntu.com/security/CVE-2019-1010022",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010022"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.317Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.327Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010023",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:2bc175729e53bfa1158c69c04c321124e459123f31edc99be70db54972fe4f23",
+          "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+          "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 3,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V2Score": 6.8,
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/109167",
+            "https://access.redhat.com/security/cve/CVE-2019-1010023",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010023",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010023",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22851",
+            "https://support.f5.com/csp/article/K11932200?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010023",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010023"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.397Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.5Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010024",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:755133a1f669a95085f8db779ca20402a51dd5580dd9fa2b18704308c971b4c7",
+          "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-200"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 2
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/109162",
+            "https://access.redhat.com/security/cve/CVE-2019-1010024",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010024",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010024",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22852",
+            "https://support.f5.com/csp/article/K06046097",
+            "https://support.f5.com/csp/article/K06046097?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010024",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010024"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.473Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.72Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010025",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:756dbf41bb8e3be2e38fab57f304b54e184f2921511a25b466c0eddf550eaef0",
+          "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-330"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 2.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-1010025",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010025",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010025",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22853",
+            "https://support.f5.com/csp/article/K06046097",
+            "https://support.f5.com/csp/article/K06046097?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010025",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010025"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.537Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.88Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-9192",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:6b8db51f0d0ee4fac654b5a67ef6d454ed2ad11b6c35ac1c27130f2113cb643b",
+          "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+          "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "cbl-mariner": 3,
+            "debian": 1,
+            "nvd": 3,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L",
+              "V3Score": 2.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-9192",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-9192",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=24269",
+            "https://support.f5.com/csp/article/K26346590?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://www.cve.org/CVERecord?id=CVE-2019-9192"
+          ],
+          "PublishedDate": "2019-02-26T18:29:00.34Z",
+          "LastModifiedDate": "2026-06-17T02:43:19.643Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145112",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:7e4e9c733ed909c797536f8971388685614e5b79f13137a57800ad6d0497ff91",
+          "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.383Z",
+          "LastModifiedDate": "2026-12-08T22:19:36.383Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146837",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:be2ea7db2d57e7ca9afba992f64cbe1325d3da997d7f83cee9cde41a57f82868",
+          "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
+          "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-23"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.537Z",
+          "LastModifiedDate": "2026-12-08T22:19:36.537Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146838",
+          "PkgID": "libc-bin@2.41-12+deb13u6",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c9042bea0278feff"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:9d859084bf2eaf861517bf8264a35c4895db335ec27b770566ab9065677f9580",
+          "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
+          "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-122"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T23:18:29.59Z",
+          "LastModifiedDate": "2026-12-08T23:18:29.59Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2010-4756",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:485fa1f05c0d0d9fe2af71385ea7d22081b345bff5dd7c4ef910ff1f268c30d6",
+          "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+          "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-399"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P",
+              "V2Score": 4
+            },
+            "redhat": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V2Score": 5
+            }
+          },
+          "References": [
+            "http://cxib.net/stuff/glob-0day.c",
+            "http://securityreason.com/achievement_securityalert/89",
+            "http://securityreason.com/exploitalert/9223",
+            "https://access.redhat.com/security/cve/CVE-2010-4756",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=681681",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2010-4756",
+            "https://nvd.nist.gov/vuln/detail/CVE-2010-4756",
+            "https://security.netapp.com/advisory/ntap-20241108-0002/",
+            "https://www.cve.org/CVERecord?id=CVE-2010-4756"
+          ],
+          "PublishedDate": "2011-03-02T20:00:01.037Z",
+          "LastModifiedDate": "2026-04-29T01:13:23.04Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2018-20796",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:ba0c5bae8deb4311215e3fbd40a6e7f57c07f603eb47ac636c5073d3d480dd4d",
+          "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+          "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "cbl-mariner": 3,
+            "debian": 1,
+            "julia": 3,
+            "nvd": 3,
+            "redhat": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/107160",
+            "https://access.redhat.com/security/cve/CVE-2018-20796",
+            "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=34141",
+            "https://lists.gnu.org/archive/html/bug-gnulib/2019-01/msg00108.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2018-20796",
+            "https://security.netapp.com/advisory/ntap-20190315-0002/",
+            "https://support.f5.com/csp/article/K26346590?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://www.cve.org/CVERecord?id=CVE-2018-20796"
+          ],
+          "PublishedDate": "2019-02-26T02:29:00.45Z",
+          "LastModifiedDate": "2026-06-17T01:53:29.553Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010022",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:069e062f19598b63712aec67244429db542f5ad86d1a0ed802bc14ba69049019",
+          "Title": "glibc: stack guard protection bypass",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-119"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 4
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V2Score": 7.5,
+              "V3Score": 9.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-1010022",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010022",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010022",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22850",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22850#c3",
+            "https://ubuntu.com/security/CVE-2019-1010022",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010022"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.317Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.327Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010023",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:fb04e08b73e9974caaf72c2ec7bed3afeadf193b1d1d67c0cb77d12a7755d608",
+          "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+          "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 3,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V2Score": 6.8,
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/109167",
+            "https://access.redhat.com/security/cve/CVE-2019-1010023",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010023",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010023",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22851",
+            "https://support.f5.com/csp/article/K11932200?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010023",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010023"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.397Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.5Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010024",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:119bcd263ef0ccc4e4fddbcc49d4bf99048c0b9e851f8ee1b846a43008c80af5",
+          "Title": "glibc: ASLR bypass using cache of thread stack and heap",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-200"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 2
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://www.securityfocus.com/bid/109162",
+            "https://access.redhat.com/security/cve/CVE-2019-1010024",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010024",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010024",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22852",
+            "https://support.f5.com/csp/article/K06046097",
+            "https://support.f5.com/csp/article/K06046097?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010024",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010024"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.473Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.72Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-1010025",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:b87ed1d23ca9cc7c503a33a64971bac810801be7547168a2dd4d7a5315413973",
+          "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
+          "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-330"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 2,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V2Score": 5,
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 2.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-1010025",
+            "https://cert-portal.siemens.com/productcert/html/ssa-398330.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-1010025",
+            "https://security-tracker.debian.org/tracker/CVE-2019-1010025",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=22853",
+            "https://support.f5.com/csp/article/K06046097",
+            "https://support.f5.com/csp/article/K06046097?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://ubuntu.com/security/CVE-2019-1010025",
+            "https://www.cve.org/CVERecord?id=CVE-2019-1010025"
+          ],
+          "PublishedDate": "2019-07-15T04:15:13.537Z",
+          "LastModifiedDate": "2026-10-14T09:17:15.88Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2019-9192",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:b9edc4130d29588403f933a5f7c287b51196159540da3b4bb91b6872f61e8885",
+          "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+          "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-674"
+          ],
+          "VendorSeverity": {
+            "cbl-mariner": 3,
+            "debian": 1,
+            "nvd": 3,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V2Score": 5,
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:N/A:L",
+              "V3Score": 2.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2019-9192",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-9192",
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=24269",
+            "https://support.f5.com/csp/article/K26346590?utm_source=f5support\u0026amp%3Butm_medium=RSS",
+            "https://www.cve.org/CVERecord?id=CVE-2019-9192"
+          ],
+          "PublishedDate": "2019-02-26T18:29:00.34Z",
+          "LastModifiedDate": "2026-06-17T02:43:19.643Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-145112",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:629f48f60adebfde1b4b279630be2611c91ba7c69b2afa4b694a88d760ce1ff9",
+          "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
+          "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-415"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.383Z",
+          "LastModifiedDate": "2026-12-08T22:19:36.383Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146837",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:d95447f1a489573fe280f799761dfaf82a10549ee18b134a63a7392331285acc",
+          "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
+          "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-23"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T22:19:36.537Z",
+          "LastModifiedDate": "2026-12-08T22:19:36.537Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-146838",
+          "PkgID": "libc6@2.41-12+deb13u6",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u6?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d2e1187d5d21cb23"
+          },
+          "InstalledVersion": "2.41-12+deb13u6",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:d17e2ca16b6fbc0ef987bd7cc375f2d125f2f0e983b6e0b29a7accce723bb6f5",
+          "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
+          "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+          "Severity": "UNKNOWN",
+          "CweIDs": [
+            "CWE-122"
+          ],
+          "References": [
+            "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
+          ],
+          "PublishedDate": "2026-12-08T23:18:29.59Z",
+          "LastModifiedDate": "2026-12-08T23:18:29.59Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-102010",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102010",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:6adaedcf5cb077c9fe7c6370cd284d8463c54ee860cb9b9931ccd58b0b16c59b",
+          "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+          "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-825"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+              "V3Score": 7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102895",
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:73642",
+            "https://access.redhat.com/errata/RHSA-2026:74569",
+            "https://access.redhat.com/errata/RHSA-2026:89830",
+            "https://access.redhat.com/errata/RHSA-2026:89891",
+            "https://access.redhat.com/errata/RHSA-2026:90915",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:98474",
+            "https://access.redhat.com/errata/RHSA-2026:98475",
+            "https://access.redhat.com/errata/RHSA-2026:98483",
+            "https://access.redhat.com/errata/RHSA-2026:98576",
+            "https://access.redhat.com/errata/RHSA-2026:98577",
+            "https://access.redhat.com/errata/RHSA-2026:98580",
+            "https://access.redhat.com/errata/RHSA-2026:99032",
+            "https://access.redhat.com/errata/RHSA-2026:99041",
+            "https://access.redhat.com/errata/RHSA-2026:99089",
+            "https://access.redhat.com/security/cve/CVE-2026-102010",
+            "https://bugzilla.redhat.com/2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
+            "https://errata.almalinux.org/9/ALSA-2026-98483.html",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
+            "https://linux.oracle.com/cve/CVE-2026-102010.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98580.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+            "https://www.cve.org/CVERecord?id=CVE-2026-102010"
+          ],
+          "PublishedDate": "2026-09-28T19:16:48.83Z",
+          "LastModifiedDate": "2026-12-08T13:18:53.997Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114690",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114690",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:13a3779a03a84eaf56e9f6ed373ed847f0fed13473d8f91963d27bdb351c1ed0",
+          "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+          "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 6.2
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98115",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-114690",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
+            "https://linux.oracle.com/cve/CVE-2026-114690.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114690"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.047Z",
+          "LastModifiedDate": "2026-12-01T03:17:12.4Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114691",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114691",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:861314255fd461756f21c27aa29eb35cd99368ea5060fe84f801e976a97d1788",
+          "Title": "gcc: Integer wrap in `std",
+          "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-190"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98115",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-114691",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
+            "https://linux.oracle.com/cve/CVE-2026-114691.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114691"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.257Z",
+          "LastModifiedDate": "2026-12-01T03:17:12.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115455",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115455",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:7beb2638d3cb1004c3051ddf42c7cbc72e375644a2c4a1d0e67c64093928929e",
+          "Title": "gcc: Stack overflow in std::bitset on libstdc++",
+          "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+              "V3Score": 6.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:94989",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-115455",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
+            "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
+            "https://linux.oracle.com/cve/CVE-2026-115455.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115455",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115455"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.463Z",
+          "LastModifiedDate": "2026-11-24T10:17:45.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-125709",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-125709",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:85b8da4152cce483cf578e75bd6baf406d44546f868ce257e84af59de9936010",
+          "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+          "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
+              "V3Score": 4.2
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:100125",
+            "https://access.redhat.com/security/cve/CVE-2026-125709",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
+            "https://www.cve.org/CVERecord?id=CVE-2026-125709"
+          ],
+          "PublishedDate": "2026-11-10T12:17:18.407Z",
+          "LastModifiedDate": "2026-12-08T13:19:00.403Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95619",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95619",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:ee4eb4728b021e0ca1ae9170bb514f9213d313f13637cb8448387198901d6ef7",
+          "Title": "gcc: libstdc++ integer overflow in `new` operator",
+          "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-190"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:H",
+              "V3Score": 7.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102895",
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:58503",
+            "https://access.redhat.com/errata/RHSA-2026:67275",
+            "https://access.redhat.com/errata/RHSA-2026:89830",
+            "https://access.redhat.com/errata/RHSA-2026:98475",
+            "https://access.redhat.com/errata/RHSA-2026:99032",
+            "https://access.redhat.com/security/cve/CVE-2026-95619",
+            "https://bugzilla.redhat.com/2478395",
+            "https://bugzilla.redhat.com/2537811",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
+            "https://errata.almalinux.org/9/ALSA-2026-98475.html",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
+            "https://gcc.gnu.org/pipermail/gcc-patches/2026-September/732381.html",
+            "https://linux.oracle.com/cve/CVE-2026-95619.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98475.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-95619",
+            "https://www.cve.org/CVERecord?id=CVE-2026-95619"
+          ],
+          "PublishedDate": "2026-09-22T13:17:13.3Z",
+          "LastModifiedDate": "2026-12-08T13:21:00.173Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115456",
+          "PkgID": "libgcc-s1@14.2.0-19",
+          "PkgName": "libgcc-s1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libgcc-s1@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c957ed49bc518942"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115456",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:d6555c38762f5506c69c9126f8cfc753f188344952137aee3a92831d19ea2321",
+          "Title": "gcc: Out-of-bounds read in std::from_chars",
+          "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-125"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 1,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-115456",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
+            "https://linux.oracle.com/cve/CVE-2026-115456.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115456"
+          ],
+          "PublishedDate": "2026-10-30T09:17:14.413Z",
+          "LastModifiedDate": "2026-12-08T13:18:57.957Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-102010",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102010",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:8e4353ab10a48f364e0da3babce595081b53815e1fcf051396d77afa04313430",
+          "Title": "gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+          "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-825"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+              "V3Score": 7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102895",
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:73642",
+            "https://access.redhat.com/errata/RHSA-2026:74569",
+            "https://access.redhat.com/errata/RHSA-2026:89830",
+            "https://access.redhat.com/errata/RHSA-2026:89891",
+            "https://access.redhat.com/errata/RHSA-2026:90915",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:98474",
+            "https://access.redhat.com/errata/RHSA-2026:98475",
+            "https://access.redhat.com/errata/RHSA-2026:98483",
+            "https://access.redhat.com/errata/RHSA-2026:98576",
+            "https://access.redhat.com/errata/RHSA-2026:98577",
+            "https://access.redhat.com/errata/RHSA-2026:98580",
+            "https://access.redhat.com/errata/RHSA-2026:99032",
+            "https://access.redhat.com/errata/RHSA-2026:99041",
+            "https://access.redhat.com/errata/RHSA-2026:99089",
+            "https://access.redhat.com/security/cve/CVE-2026-102010",
+            "https://bugzilla.redhat.com/2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
+            "https://errata.almalinux.org/9/ALSA-2026-98483.html",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
+            "https://linux.oracle.com/cve/CVE-2026-102010.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98580.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+            "https://www.cve.org/CVERecord?id=CVE-2026-102010"
+          ],
+          "PublishedDate": "2026-09-28T19:16:48.83Z",
+          "LastModifiedDate": "2026-12-08T13:18:53.997Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114690",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114690",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:ef7237f234dd674dc167289c9edaf7b19b6d06cb224362f76e0b8ce7e4b4d51b",
+          "Title": "gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+          "Description": "A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 6.2
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98115",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-114690",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
+            "https://linux.oracle.com/cve/CVE-2026-114690.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114690"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.047Z",
+          "LastModifiedDate": "2026-12-01T03:17:12.4Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114691",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114691",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:762144f2075d357bebfe295c719e375c45501b1d7594b35271e07ee78ec820f7",
+          "Title": "gcc: Integer wrap in `std",
+          "Description": "A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector\u003cbool\u003e) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-190"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98115",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-114691",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:98115",
+            "https://linux.oracle.com/cve/CVE-2026-114691.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114691"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.257Z",
+          "LastModifiedDate": "2026-12-01T03:17:12.763Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115455",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115455",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:cad14de8173c29b73c405ee6089e1ad7e6e6795950f7a63692f8777b6435a175",
+          "Title": "gcc: Stack overflow in std::bitset on libstdc++",
+          "Description": "A flaw was found in GCC libstdc++. When an application extracts data into a bitset from a wide-character stream, internal stack memory allocation fails to properly account for character size and alignment. An attacker capable of supplying crafted input to an affected application could trigger a stack-based buffer overflow leading denial of service (DoS).",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+              "V3Score": 6.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:94989",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-115455",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
+            "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
+            "https://linux.oracle.com/cve/CVE-2026-115455.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115455",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115455"
+          ],
+          "PublishedDate": "2026-10-30T08:16:55.463Z",
+          "LastModifiedDate": "2026-11-24T10:17:45.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-125709",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-125709",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:998e0a1513318a29c80d810ca86d29031ae9d6cf72c9034368e59c053ba3a1e4",
+          "Title": "libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+          "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
+              "V3Score": 4.2
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:100125",
+            "https://access.redhat.com/security/cve/CVE-2026-125709",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
+            "https://www.cve.org/CVERecord?id=CVE-2026-125709"
+          ],
+          "PublishedDate": "2026-11-10T12:17:18.407Z",
+          "LastModifiedDate": "2026-12-08T13:19:00.403Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95619",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95619",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:a02549fc72733792933137f535dba4fb803a353a615af5a203f39c56c33fffb9",
+          "Title": "gcc: libstdc++ integer overflow in `new` operator",
+          "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-190"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:H",
+              "V3Score": 7.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102895",
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:58503",
+            "https://access.redhat.com/errata/RHSA-2026:67275",
+            "https://access.redhat.com/errata/RHSA-2026:89830",
+            "https://access.redhat.com/errata/RHSA-2026:98475",
+            "https://access.redhat.com/errata/RHSA-2026:99032",
+            "https://access.redhat.com/security/cve/CVE-2026-95619",
+            "https://bugzilla.redhat.com/2478395",
+            "https://bugzilla.redhat.com/2537811",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
+            "https://errata.almalinux.org/9/ALSA-2026-98475.html",
+            "https://errata.rockylinux.org/RLSA-2026:89830",
+            "https://gcc.gnu.org/pipermail/gcc-patches/2026-September/732381.html",
+            "https://linux.oracle.com/cve/CVE-2026-95619.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98475.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-95619",
+            "https://www.cve.org/CVERecord?id=CVE-2026-95619"
+          ],
+          "PublishedDate": "2026-09-22T13:17:13.3Z",
+          "LastModifiedDate": "2026-12-08T13:21:00.173Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-115456",
+          "PkgID": "libstdc++6@14.2.0-19",
+          "PkgName": "libstdc++6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libstdc%2B%2B6@14.2.0-19?arch=amd64\u0026distro=debian-13.8",
+            "UID": "d990d6f635f1c83b"
+          },
+          "InstalledVersion": "14.2.0-19",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:27d0e32448d537a69df4ed94013c82153e703ebda1e8b50e8c06447e2bc8219c",
+            "DiffID": "sha256:99ab622d12c5f16e17c4576e30f0dca92e6f0558db6629c3c9b7b1bcfbba0aac"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115456",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:e23f82c7f04503853877c79c57efb858ed463d63b5d4ca0ac92d7a901dc89199",
+          "Title": "gcc: Out-of-bounds read in std::from_chars",
+          "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-125"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "oracle-oval": 2,
+            "redhat": 1,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:102947",
+            "https://access.redhat.com/errata/RHSA-2026:104803",
+            "https://access.redhat.com/errata/RHSA-2026:95581",
+            "https://access.redhat.com/errata/RHSA-2026:95981",
+            "https://access.redhat.com/errata/RHSA-2026:98524",
+            "https://access.redhat.com/errata/RHSA-2026:98526",
+            "https://access.redhat.com/errata/RHSA-2026:98534",
+            "https://access.redhat.com/errata/RHSA-2026:98633",
+            "https://access.redhat.com/errata/RHSA-2026:98640",
+            "https://access.redhat.com/errata/RHSA-2026:98648",
+            "https://access.redhat.com/errata/RHSA-2026:99632",
+            "https://access.redhat.com/security/cve/CVE-2026-115456",
+            "https://bugzilla.redhat.com/2478508",
+            "https://bugzilla.redhat.com/2478652",
+            "https://bugzilla.redhat.com/2562933",
+            "https://bugzilla.redhat.com/2563044",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
+            "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+            "https://errata.rockylinux.org/RLSA-2026:99632",
+            "https://linux.oracle.com/cve/CVE-2026-115456.html",
+            "https://linux.oracle.com/errata/ELSA-2026-99632.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
+            "https://www.cve.org/CVERecord?id=CVE-2026-115456"
+          ],
+          "PublishedDate": "2026-10-30T09:17:14.413Z",
+          "LastModifiedDate": "2026-12-08T13:18:57.957Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-95690",
+          "PkgID": "openssl@3.5.10-1~deb13u1",
+          "PkgName": "openssl",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "e79ecd71bd039f5"
+          },
+          "InstalledVersion": "3.5.10-1~deb13u1",
+          "Status": "fix_deferred",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:45fec717eb79f5f5061956eb2749c4f2006ad8d62d0974024179aedb193b7b34",
+          "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
+          "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-770",
+            "CWE-400"
+          ],
+          "VendorSeverity": {
+            "julia": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-95690",
+            "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
+            "https://github.com/openssl/openssl/pull/33620",
+            "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
+            "https://github.com/openssl/openssl/pull/33729",
+            "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
+            "https://www.cve.org/CVERecord?id=CVE-2026-95690"
+          ],
+          "PublishedDate": "2026-11-18T12:17:24.037Z",
+          "LastModifiedDate": "2026-11-20T12:18:25.127Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-121481",
+          "PkgID": "openssl@3.5.10-1~deb13u1",
+          "PkgName": "openssl",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl@3.5.10-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "e79ecd71bd039f5"
+          },
+          "InstalledVersion": "3.5.10-1~deb13u1",
+          "Status": "fix_deferred",
+          "Layer": {
+            "Digest": "sha256:2c921d2cfccbd473968dd2b651b21970529b094c4ab341b5d2cacdcba7b39cd4",
+            "DiffID": "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121481",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:12c3a46fe7618fd0282ff4ba443622ac4e72c7f678b35d1b7d74937167a49ba1",
+          "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
+          "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-190"
+          ],
+          "VendorSeverity": {
+            "redhat": 1,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/24/18",
+            "http://www.openwall.com/lists/oss-security/2026/11/25/3",
+            "https://access.redhat.com/security/cve/CVE-2026-121481",
+            "https://github.com/openssl/openssl/pull/33652",
+            "https://news.ycombinator.com/item?id=50569226",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-121481",
+            "https://www.cve.org/CVERecord?id=CVE-2026-121481"
+          ],
+          "PublishedDate": "2026-11-18T12:17:04.313Z",
+          "LastModifiedDate": "2026-11-25T20:18:31.757Z"
+        }
+      ]
+    }
+  ]
+}

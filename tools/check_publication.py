@@ -52,6 +52,10 @@ def metadata_errors(root):
         errors.append("Go version differs from sources.lock.json")
     if f'go {lock["go_minimum_version"]}\n' not in (root / "tools/loadclient/go.mod").read_text():
         errors.append("Go module differs from sources.lock.json")
+    optional = lock.get("optional_pkcs11", {})
+    provider = (root / "integrations/pkcs11/Dockerfile").read_text()
+    if not optional or optional.get("source", "missing") not in provider or optional.get("sha256", "missing") not in provider:
+        errors.append("Optional PKCS#11 source differs from sources.lock.json")
     return errors
 
 

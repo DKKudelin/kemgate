@@ -15,6 +15,8 @@ make runtime-check
 make lab
 make bin/pqtls-healthcheck
 sudo python3 tools/rotation_lab.py
+make pkcs11-build
+sudo python3 tools/pilot_lab.py
 git diff --check
 ```
 
@@ -49,7 +51,13 @@ tool, tests, client binary and runtime image. External-import evidence covers a
 root-only client and an RSA PFX issuer chain. The bundle includes an explicit
 file list plus notices; temporary keys and runtime state are excluded.
 
-The output is `dist/pq-tls-0.6.0-prototype.tar.gz` and an adjacent SHA-256 file.
+Version 0.7 also requires a complete current provider/pilot lab and a separate
+optional-image audit with matching source/binary/image hashes. `make package`
+includes both named runtime images; the build/test fixture and proprietary SDKs
+are excluded. Loading `pkcs11-image.tar` supports a preprovisioned token pilot,
+not offline token initialization or hardware/vendor acceptance.
+
+The output is `dist/pq-tls-0.7.0-prototype.tar.gz` and an adjacent SHA-256 file.
 Verify SHA256SUMS after extraction and check the archive for unexpected files.
 The generated bundle is unsigned; a checksum from the same untrusted channel
 does not authenticate its publisher. Do not label it a signed or audited release.

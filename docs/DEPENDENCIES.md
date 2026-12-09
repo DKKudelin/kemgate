@@ -79,3 +79,23 @@ The report records the scanner DB timestamp and does not suppress findings.
 CI runs the same OS vulnerability gate after the actual TLS lab. This gate is
 not a complete analysis of source-built software or a substitute for reviewing
 OpenSSL/Nginx upstream advisories and application-specific reachability.
+
+## Optional pilot integrations in 0.7
+
+The optional PKCS#11 image adds source-pinned
+[pkcs11-provider 1.3.0](https://github.com/openssl-projects/pkcs11-provider/releases/tag/v1.3.0)
+and the signed Debian SoftHSM2 software-token package. Its combined runtime
+manifest records all added ELF files and package subsets; it has a separate
+inventory/OS audit. Custom provider source is identified by version/archive
+hash and ELF provenance; OS-package scanning does not assess that source-built
+component. The SoftHSM-only configuration uses the documented shutdown workaround.
+Upstream tests and actual hardware/vendor acceptance remain separate work.
+
+Certbot is installed/maintained by the operator. KEMGate uses its CLI renewal and
+deploy-hook interface, with no imported Certbot Python modules or embedded ACME
+library. A local isolated no-lineage argument check used Certbot 2.9.0; this is
+not a recommended version pin or a live-issuance test. Deploy a maintained client
+and validate the chosen CA/challenge on the actual pilot. Prometheus rule files
+and systemd units are templates for existing infrastructure, not bundled services.
+CryptoPro components remain proprietary operator-provided dependencies; no SDK
+or valid license was available for vendor interoperability testing.

@@ -32,8 +32,12 @@ def coverage(runtime, scan, sbom):
     if missing or not source_openssl:
         raise ValueError(f"Incomplete scanner inventory: missing packages={sorted(missing)}, "
                          f"source-built OpenSSL detected={source_openssl}")
-    return {"debian_package_subsets": sorted(expected), "source_built_openssl_detected": True,
-            "scope": "OS scan covers Debian file subsets; source-built OpenSSL recorded in SBOM and reviewed separately"}
+    result = {"debian_package_subsets": sorted(expected), "source_built_openssl_detected": True,
+              "scope": "OS scan covers Debian file subsets; source-built OpenSSL recorded in SBOM and reviewed separately"}
+    if runtime["manifest"].get("optional_provider"):
+        result["optional_provider"] = {**runtime["manifest"]["optional_provider"],
+                                      "scope": "Source pin and ELF provenance; OS scan does not assess this custom-built provider"}
+    return result
 
 
 def main():

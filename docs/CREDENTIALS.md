@@ -7,7 +7,7 @@ turn it into a PQ certificate, or make it trusted by another application.
 
 ## Current capability matrix
 
-| Input / integration | State in 0.6 | What it does |
+| Input / integration | State in 0.7 | What it does |
 |---|---|---|
 | PEM certificate/full chain + PEM key | Implemented | Validate and install an externally issued TLS certificate |
 | DER/CER certificate + PEM/DER key | Implemented | Normalize into the existing restricted version store |
@@ -17,7 +17,7 @@ turn it into a PQ certificate, or make it trusted by another application.
 | Legacy RC2/3DES PFX container | Explicit opt-in | Decode with host OpenSSL legacy provider; gateway crypto is unchanged |
 | RSA / ECDSA / Ed25519 file keys | Reference adapter | Uses existing OpenSSL/Nginx and Go TLS; live external-chain test covers RSA/ECDSA |
 | GOST / CryptoPro | Integration contract | Requires provider/SDK, matching runtime and authenticated verifier |
-| PKCS#11 / HSM / non-exportable key | Integration contract | Preserve a key handle; requires provider and runtime key-handle driver |
+| PKCS#11 / non-exportable key | Optional software-token pilot | [Provider, handle store, Nginx reload and authenticated TLS](PKCS11.md); hardware acceptance still required |
 | OS certificate store / Java JKS/JCEKS | Integration contract | Requires platform codec/SDK or an explicit supported export |
 | Unknown or future algorithms | Extension point | Inspect and add an adapter; default runtime rejects unsupported algorithms |
 
@@ -131,7 +131,7 @@ and `RuntimeAdapter`. `certificates.py` supplies the reference Nginx runtime.
   OpenSSL's parser or algorithms. The wrapper does not invent a new crypto algorithm.
 - `KeyReference` carries a locator such as a PKCS#11 URI, CryptoPro container or
   OS-store handle. A PIN/password belongs in a separate secret reference, never
-  in the locator. `--key-ref 'pkcs11:object=server-key;type=private'` routes the
+  in the locator. `--key-ref 'pkcs11:token=pilot;id=%01;type=private'` routes the
   opaque handle to the selected credential adapter; it never opens it as a file
   or exports a hardware key. The current file adapter rejects provider handles until the
   matching store/runtime implementation is integrated.
@@ -147,3 +147,9 @@ and `RuntimeAdapter`. `certificates.py` supplies the reference Nginx runtime.
 This keeps the wrapper extensible while distinguishing parsed inputs, an
 installed provider and verified TLS interoperability. The reference adapter
 remains one concrete implementation, with its capabilities reported separately.
+
+The optional [PKCS#11 driver](PKCS11.md) implements both contracts using an
+operator profile, a separate handle store and an actual Nginx provider runtime.
+Its stricter selector requires token/id/type; use its dedicated CLI rather than
+the file-only `certificates.py` installation path. [CryptoPro bring-up tools](CRYPTOPRO.md)
+remain separate from a complete licensed vendor driver.

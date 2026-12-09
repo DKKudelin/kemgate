@@ -1,0 +1,401 @@
+{
+  "version": "0.7.0",
+  "image": "pq-tls:0.7.0-pkcs11",
+  "image_id": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+  "passed": true,
+  "tested_sources": {
+    "Dockerfile": "8e5b25ef77a88fb88316809e860f501a23d522a2c602919a6d0aa6fa77c02c89",
+    "sources.lock.json": "a7b8f86e78a28c1cc6ce737cdd34654e1ccf865fcd50c116f8d36f19f9bd801d",
+    "tools/build_rootfs.py": "63ecf15e000066725fde20802d065c78f2bbd0311be12259e6b5e1b0e28a0fef",
+    "tools/runtime_check.py": "6e8ffe83b1fad2c68ce61326ade517ed9dfec701f93d7a1d2c7b670f3c0b37bd",
+    "tools/audit_image.py": "109b3b20995289211cc1fa519c186408445bcffb5d7577346b21fbc541172184",
+    "tools/install_audit_tools.py": "b8f4db2341b041f1f45e84abfebd7c756679311cda71ba2b3c9f132da4de3030",
+    "integrations/pkcs11/Dockerfile": "5b7826bfa4c552d449f8220fcc096ff253076a31f19986995a185cf04b0a8386",
+    "tools/pkcs11_rootfs.py": "74de62c73491c614cd01e7be2d085303976093a8431a00911c3f150a374732ab"
+  },
+  "errors": [],
+  "manifest": {
+    "format": 1,
+    "policy": "Nginx and OpenSSL ELF dependency closure plus CA/configuration data; no shell or package manager",
+    "debian_metadata_scope": "Package versions refer to the copied file subsets, not complete installed packages",
+    "packages": {
+      "base-files": {
+        "version": "13.8+deb13u8",
+        "source": "base-files",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "ca-certificates": {
+        "version": "20250419+deb13u1",
+        "source": "ca-certificates",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "libc-bin": {
+        "version": "2.41-12+deb13u6",
+        "source": "glibc",
+        "scope": "Only files in the manifest and copyright notices"
+      },
+      "libc6:amd64": {
+        "version": "2.41-12+deb13u6",
+        "source": "glibc",
+        "scope": "Only files in the manifest and copyright notices"
+      },
+      "libcrypt1:amd64": {
+        "version": "1:4.4.38-1",
+        "source": "libxcrypt",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "libpcre2-8-0:amd64": {
+        "version": "10.46-1~deb13u3",
+        "source": "pcre2",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "nginx": {
+        "version": "1.30.8-1~trixie",
+        "source": "nginx",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "openssl": {
+        "version": "3.5.10-1~deb13u1",
+        "source": "openssl",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "zlib1g:amd64": {
+        "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "source": "zlib",
+        "scope": "Only files listed in this manifest and their copyright notices"
+      },
+      "libgcc-s1:amd64": {
+        "version": "14.2.0-19",
+        "source": "gcc-14",
+        "scope": "Only files in the manifest and copyright notices"
+      },
+      "libsofthsm2": {
+        "version": "2.6.1-3",
+        "source": "softhsm2",
+        "scope": "Only files in the manifest and copyright notices"
+      },
+      "libstdc++6:amd64": {
+        "version": "14.2.0-19",
+        "source": "gcc-14",
+        "scope": "Only files in the manifest and copyright notices"
+      }
+    },
+    "files": {
+      "/lib/x86_64-linux-gnu/libc.so.6": {
+        "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "source_package": "libc6:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libcrypt.so.1": {
+        "sha256": "436788729ab71d794a66954d62e930c723e624587f39beb2f4f86ff1000b1d29",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libcrypt.so.1.1.0",
+        "source_package": "libcrypt1:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libpcre2-8.so.0": {
+        "sha256": "92e9b4167f9bbc237ca8f5526d82ee99ec9f8dbd0270ef1dd0ab24e2217f48e3",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.14.0",
+        "source_package": "libpcre2-8-0:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libz.so.1": {
+        "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "source_package": "zlib1g:amd64"
+      },
+      "/lib64/ld-linux-x86-64.so.2": {
+        "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+        "source_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "source_package": "libc-bin"
+      },
+      "/opt/pqtls/bin/openssl": {
+        "sha256": "4caaa02762156ee34c55a29b52670032e705951d2098aaad69564c0e0c10618e",
+        "source_path": "/opt/pqtls/bin/openssl",
+        "source_package": "openssl-source-3.5.10"
+      },
+      "/opt/pqtls/lib/libcrypto.so.3": {
+        "sha256": "cea16720ac0e68b9c91e6db28dab202ad31e7622076e264b2ffbf888d06980b0",
+        "source_path": "/opt/pqtls/lib/libcrypto.so.3",
+        "source_package": "openssl-source-3.5.10"
+      },
+      "/opt/pqtls/lib/libssl.so.3": {
+        "sha256": "43b1fd9ab5b33cd9177be986be61239286b44ac784c8db1b6a5fc09b1efdcab9",
+        "source_path": "/opt/pqtls/lib/libssl.so.3",
+        "source_package": "openssl-source-3.5.10"
+      },
+      "/usr/sbin/nginx": {
+        "sha256": "eca798058f59a528da87e7f7b705fcf5879fc176d5b2235d43a4793ed5c3cbeb",
+        "source_path": "/usr/sbin/nginx",
+        "source_package": "nginx"
+      },
+      "/etc/ssl/openssl.cnf": {
+        "sha256": "a65a2cb9f4ee8ffdc7ef4f0ac600c0bdafb95b7b1ab457188ac610a62f5ad6b3",
+        "source_path": "/etc/ssl/openssl.cnf",
+        "source_package": "openssl"
+      },
+      "/etc/ssl/certs/ca-certificates.crt": {
+        "sha256": "e9c7b63ee2623386e9b0a3ee32f499d01a8ea23dc83b8383ddff9f8e749543b7",
+        "source_path": "/etc/ssl/certs/ca-certificates.crt",
+        "source_package": "ca-certificates"
+      },
+      "/etc/nginx/mime.types": {
+        "sha256": "6f95d1d7d75e3c072907d845622a69d23110d1266c16ff122b3109b8b21f3ae9",
+        "source_path": "/etc/nginx/mime.types",
+        "source_package": "nginx"
+      },
+      "/usr/lib/os-release": {
+        "sha256": "dc9c3051d3ba0ff2fd430e1698fa4e223e4a20625fbc200975cb5c3ed56dff79",
+        "source_path": "/usr/lib/os-release",
+        "source_package": "base-files"
+      },
+      "/etc/debian_version": {
+        "sha256": "3bb928134ac9aa360aadc2ccefaf74fac5a5bf251b2e5e3aa25a92b85321e030",
+        "source_path": "/etc/debian_version",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/AGPL-3.0": {
+        "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "source_path": "/usr/share/common-licenses/AGPL-3.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/Apache-2.0": {
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "source_path": "/usr/share/common-licenses/Apache-2.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/Artistic": {
+        "sha256": "dd90d4f42e4dcadf5a7c09eea0189d93c7b37ae560c91f0f6d5233ed3b9292a2",
+        "source_path": "/usr/share/common-licenses/Artistic",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/Artistic-2.0": {
+        "sha256": "5c29658b80a9cbb016dfe238ece8b86b5e63761355df8b872126d35bebce4303",
+        "source_path": "/usr/share/common-licenses/Artistic-2.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/BSD": {
+        "sha256": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+        "source_path": "/usr/share/common-licenses/BSD",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/BSL-1.0": {
+        "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+        "source_path": "/usr/share/common-licenses/BSL-1.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/CC-BY-3.0": {
+        "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+        "source_path": "/usr/share/common-licenses/CC-BY-3.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/CC-BY-4.0": {
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+        "source_path": "/usr/share/common-licenses/CC-BY-4.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/CC-BY-SA-3.0": {
+        "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f",
+        "source_path": "/usr/share/common-licenses/CC-BY-SA-3.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/CC-BY-SA-4.0": {
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        "source_path": "/usr/share/common-licenses/CC-BY-SA-4.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/CC0-1.0": {
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "source_path": "/usr/share/common-licenses/CC0-1.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GFDL": {
+        "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+        "source_path": "/usr/share/common-licenses/GFDL-1.3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GFDL-1.1": {
+        "sha256": "1040f0fffcf5a73398512aaa3f7cf89b7e4bb8feb13c661ad71184e015c7fcb6",
+        "source_path": "/usr/share/common-licenses/GFDL-1.1",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GFDL-1.2": {
+        "sha256": "2652c22ba086f92e55ae4a9f9c890ad4766ffd7814a73d318e22a597edf857a4",
+        "source_path": "/usr/share/common-licenses/GFDL-1.2",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GFDL-1.3": {
+        "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+        "source_path": "/usr/share/common-licenses/GFDL-1.3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GPL": {
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source_path": "/usr/share/common-licenses/GPL-3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GPL-1": {
+        "sha256": "49c007bafb5ad6dd9f9d4dae4d3ac0461975498150c05d684c551f0914ab486c",
+        "source_path": "/usr/share/common-licenses/GPL-1",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GPL-2": {
+        "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+        "source_path": "/usr/share/common-licenses/GPL-2",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/GPL-3": {
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "source_path": "/usr/share/common-licenses/GPL-3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/LGPL": {
+        "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+        "source_path": "/usr/share/common-licenses/LGPL-3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/LGPL-2": {
+        "sha256": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24",
+        "source_path": "/usr/share/common-licenses/LGPL-2",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/LGPL-2.1": {
+        "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+        "source_path": "/usr/share/common-licenses/LGPL-2.1",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/LGPL-3": {
+        "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+        "source_path": "/usr/share/common-licenses/LGPL-3",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/MPL-1.1": {
+        "sha256": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469",
+        "source_path": "/usr/share/common-licenses/MPL-1.1",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/MPL-2.0": {
+        "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+        "source_path": "/usr/share/common-licenses/MPL-2.0",
+        "source_package": "base-files"
+      },
+      "/usr/share/common-licenses/OFL-1.1": {
+        "sha256": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e",
+        "source_path": "/usr/share/common-licenses/OFL-1.1",
+        "source_package": "base-files"
+      },
+      "/usr/share/doc/base-files/copyright": {
+        "sha256": "c84c664bce3a83eaa327bb9e354c0df588bc535b5e95474aab7ca3cce74937cd",
+        "source_path": "/usr/share/doc/base-files/copyright",
+        "source_package": "base-files"
+      },
+      "/usr/share/doc/ca-certificates/copyright": {
+        "sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c",
+        "source_path": "/usr/share/doc/ca-certificates/copyright",
+        "source_package": "ca-certificates"
+      },
+      "/usr/share/doc/libc-bin/copyright": {
+        "sha256": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d",
+        "source_path": "/usr/share/doc/libc-bin/copyright",
+        "source_package": "libc-bin"
+      },
+      "/usr/share/doc/libc6/copyright": {
+        "sha256": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d",
+        "source_path": "/usr/share/doc/libc6/copyright",
+        "source_package": "libc6:amd64"
+      },
+      "/usr/share/doc/libcrypt1/copyright": {
+        "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16",
+        "source_path": "/usr/share/doc/libcrypt1/copyright",
+        "source_package": "libcrypt1:amd64"
+      },
+      "/usr/share/doc/libpcre2-8-0/copyright": {
+        "sha256": "e915cde4251f96ec6af107ecd2e194440a4e69440893b0c982802f8a1e4ae40a",
+        "source_path": "/usr/share/doc/libpcre2-8-0/copyright",
+        "source_package": "libpcre2-8-0:amd64"
+      },
+      "/usr/share/doc/nginx/copyright": {
+        "sha256": "4f72e2bccf0bcd839dd447ab6f359336f428caa1987a9afec2bc9ade5711658a",
+        "source_path": "/usr/share/doc/nginx/copyright",
+        "source_package": "nginx"
+      },
+      "/usr/share/doc/openssl/copyright": {
+        "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+        "source_path": "/usr/share/doc/openssl/copyright",
+        "source_package": "openssl"
+      },
+      "/usr/share/doc/zlib1g/copyright": {
+        "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+        "source_path": "/usr/share/doc/zlib1g/copyright",
+        "source_package": "zlib1g:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+        "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "source_package": "libgcc-s1:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libm.so.6": {
+        "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "source_package": "libc6:amd64"
+      },
+      "/lib/x86_64-linux-gnu/libstdc++.so.6": {
+        "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+        "source_path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "source_package": "libstdc++6:amd64"
+      },
+      "/opt/kemgate/pkcs11-provider.so": {
+        "sha256": "3b7517d22a6b7c916e1ffed9216218c36141fe16c40a738056e38a85c6a3c57a",
+        "source_path": "/opt/kemgate/pkcs11-provider.so",
+        "source_package": "pkcs11-provider-source-1.3.0"
+      },
+      "/usr/lib/softhsm/libsofthsm2.so": {
+        "sha256": "f2c19104e9b4b52681f224e07ff35b02982cde2ddac5c5afc851e37262f753fd",
+        "source_path": "/usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so",
+        "source_package": "libsofthsm2"
+      },
+      "/usr/share/doc/libgcc-s1/copyright": {
+        "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+        "source_path": "/usr/share/doc/gcc-14-base/copyright",
+        "source_package": "libgcc-s1:amd64"
+      },
+      "/usr/share/doc/libsofthsm2/copyright": {
+        "sha256": "8d6974a6428268aa5c198d41e2d5a120a4f7844514122bb589ca5ed7ad4f2dbf",
+        "source_path": "/usr/share/doc/libsofthsm2/copyright",
+        "source_package": "libsofthsm2"
+      },
+      "/usr/share/doc/libstdc++6/copyright": {
+        "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+        "source_path": "/usr/share/doc/gcc-14-base/copyright",
+        "source_package": "libstdc++6:amd64"
+      }
+    },
+    "generated_files": [
+      "etc/group",
+      "etc/nsswitch.conf",
+      "etc/passwd"
+    ],
+    "source_built_openssl": "3.5.10",
+    "optional_provider": {
+      "name": "pkcs11-provider",
+      "version": "1.3.0",
+      "driver": "SoftHSM2 software-token fixture"
+    }
+  },
+  "regular_files": 85,
+  "regular_file_bytes": 21618183,
+  "elf_files": [
+    "lib/x86_64-linux-gnu/libc.so.6",
+    "lib/x86_64-linux-gnu/libcrypt.so.1",
+    "lib/x86_64-linux-gnu/libgcc_s.so.1",
+    "lib/x86_64-linux-gnu/libm.so.6",
+    "lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "lib/x86_64-linux-gnu/libstdc++.so.6",
+    "lib/x86_64-linux-gnu/libz.so.1",
+    "lib64/ld-linux-x86-64.so.2",
+    "opt/kemgate/pkcs11-provider.so",
+    "opt/pqtls/bin/openssl",
+    "opt/pqtls/lib/libcrypto.so.3",
+    "opt/pqtls/lib/libssl.so.3",
+    "usr/lib/softhsm/libsofthsm2.so",
+    "usr/sbin/nginx"
+  ],
+  "cleanup_ok": true
+}

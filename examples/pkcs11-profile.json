@@ -1,0 +1,7 @@
+{
+  "image": "pq-tls:0.7.0-pkcs11",
+  "openssl_config": "/etc/kemgate/pkcs11/openssl.cnf",
+  "softhsm_config": "/etc/kemgate/pkcs11/softhsm2.conf",
+  "token_directory": "/var/lib/kemgate/token",
+  "pin_file": "/etc/kemgate/pkcs11/pin.txt"
+}

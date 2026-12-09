@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 — Provider keys and managed pilot operations
+
+- Add an optional source-pinned PKCS#11 provider image, operator profile, challenge
+  verification and a handle-only version store; exercise nonextractable SoftHSM
+  keys through actual hybrid TLS, renewal, key replacement and recovery.
+- Add managed Linux pilot plan/install/start/check/stop, image-update journaling,
+  verified rollback and interrupted-update recovery. Runtime replacement can interrupt service.
+- Integrate approved Certbot lineages through constrained deploy hooks and renewal
+  orchestration; add atomic expiry/endpoint metrics, alert rules and unit rendering.
+- Add CryptoPro component diagnostics, a serial-based cpnginx configuration draft
+  and authenticated vendor-client probe. Proprietary SDK/store driver and actual
+  GOST interoperability remain stand-dependent; no GOST/PQ combination is claimed.
+- Extend disposable CI labs and separate optional-image provenance/OS auditing.
+
 ## 0.6.0 — External credentials and crypto-adapter contracts
 
 - Import externally issued PEM/DER certificates and keys, unordered PKCS#7 chains,

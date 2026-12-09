@@ -7,3 +7,4 @@
 !third_party/NGINX-LICENSE
 !tools/
 !tools/build_rootfs.py
+!tools/pkcs11_rootfs.py

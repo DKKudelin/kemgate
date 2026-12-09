@@ -17,6 +17,7 @@ import pqtls
 MANIFEST_PATH = "usr/share/kemgate/runtime-files.json"
 SOURCE_FILES = ("Dockerfile", "sources.lock.json", "tools/build_rootfs.py", "tools/runtime_check.py",
                 "tools/audit_image.py", "tools/install_audit_tools.py")
+OPTIONAL_SOURCE_FILES = ("integrations/pkcs11/Dockerfile", "tools/pkcs11_rootfs.py")
 FORBIDDEN = {"sh", "bash", "dash", "apt", "apt-get", "dpkg", "mount", "nsenter",
              "perl", "python3", "sqlite3", "curl", "wget"}
 
@@ -81,6 +82,9 @@ def inspect(image):
             export.stderr.close()
         if manifest is None:
             raise RuntimeError("The runtime provenance manifest is missing")
+        if manifest.get("optional_provider"):
+            report["tested_sources"].update({name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                                              for name in OPTIONAL_SOURCE_FILES})
         errors = validate(files, elf_files, manifest)
         report.update({"passed": not errors, "errors": errors, "manifest": manifest,
                        "regular_files": len(files), "regular_file_bytes": file_bytes,

@@ -1,0 +1,47 @@
+groups:
+  - name: kemgate
+    rules:
+      - alert: KEMGateCertificateExpiring
+        expr: kemgate_expires_timestamp_seconds - time() < 21 * 86400
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'KEMGate certificate chain expires within 21 days: {{ $labels.pilot }}'
+      - alert: KEMGateEndpointFailed
+        expr: kemgate_health_ok == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'KEMGate authenticated TLS/HTTP check failed: {{ $labels.pilot }}'
+      - alert: KEMGateMonitoringStale
+        expr: time() - kemgate_check_timestamp_seconds > 900
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'KEMGate monitor has not completed recently: {{ $labels.pilot }}'
+      - alert: KEMGateRecoveryRequired
+        expr: kemgate_pending_recovery == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'KEMGate interrupted transaction requires recovery: {{ $labels.pilot }}'
+      - alert: KEMGateRenewalFailed
+        expr: kemgate_renewal_failed == 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'KEMGate ACME issuance or deployment failed: {{ $labels.pilot }}'
+      # Replace this pilot label or create one rule per expected pilot. Without
+      # an expected series, a never-started monitor cannot emit a stale metric.
+      - alert: KEMGateMonitoringMissing
+        expr: absent(kemgate_check_timestamp_seconds{pilot="kemgate-pilot"})
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: KEMGate expected pilot metrics are missing

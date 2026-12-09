@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-09T16:20:51.285398+00:00",
-  "version": "0.6.0",
-  "runtime_image": "pq-tls:0.6.0",
-  "inspected_image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
-  "scanned_image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
+  "checked_at": "2026-12-09T17:31:42.645034+00:00",
+  "version": "0.7.0",
+  "runtime_image": "pq-tls:0.7.0",
+  "inspected_image_id": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
+  "scanned_image_id": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
   "tools": {
     "syft": "syft 1.57.2",
     "trivy": "Version: 0.77.0"
@@ -38,9 +38,9 @@
   "fixable_entries": 0,
   "unique_high_or_critical_ids": [],
   "files": {
-    "runtime.json": "98acb101695bc4ea11f00a2cb0e98427ecece849de4d7c8dbb67bb30c2d57776",
-    "sbom.cdx.json": "b6ecf6cc943087c3474203af91250ef21462efb3413d97dcc35851d958d05ad7",
-    "os-vulnerabilities.json": "67efbe1102bfec50c9fcf2da3b34834abaf2e5a0904d9999b9ea556a8a0e5a5b"
+    "runtime.json": "56cfc21d2a35f0488507c7fa8f5463674accd6f97c30abc99ad5964637fe53e9",
+    "sbom.cdx.json": "efa2dbfceca58657efcb79222abe1cb3b58254146d4497003d62c14bb8db05f8",
+    "os-vulnerabilities.json": "ac569638fa748d2c655eb150ded185c2c6fe49762d52183714612a30b01489a3"
   },
   "production_approval": false
 }

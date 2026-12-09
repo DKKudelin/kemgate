@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-09T17:28:12.692823+00:00",
+  "version": "0.7.0",
+  "runtime_image": "pq-tls:0.7.0-pkcs11",
+  "inspected_image_id": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+  "scanned_image_id": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+  "tools": {
+    "syft": "syft 1.57.2",
+    "trivy": "Version: 0.77.0"
+  },
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-10T13:20:02.076774263Z",
+    "UpdatedAt": "2026-12-09T13:20:02.076774632Z",
+    "DownloadedAt": "2026-12-09T15:03:19.380982196Z"
+  },
+  "coverage": {
+    "debian_package_subsets": [
+      "base-files",
+      "ca-certificates",
+      "libc-bin",
+      "libc6",
+      "libcrypt1",
+      "libgcc-s1",
+      "libpcre2-8-0",
+      "libsofthsm2",
+      "libstdc++6",
+      "nginx",
+      "openssl",
+      "zlib1g"
+    ],
+    "source_built_openssl_detected": true,
+    "scope": "OS scan covers Debian file subsets; source-built OpenSSL recorded in SBOM and reviewed separately",
+    "optional_provider": {
+      "name": "pkcs11-provider",
+      "version": "1.3.0",
+      "driver": "SoftHSM2 software-token fixture",
+      "scope": "Source pin and ELF provenance; OS scan does not assess this custom-built provider"
+    }
+  },
+  "finding_entries": 36,
+  "findings_by_severity": {
+    "LOW": 17,
+    "UNKNOWN": 6,
+    "MEDIUM": 13
+  },
+  "fixable_entries": 0,
+  "unique_high_or_critical_ids": [],
+  "files": {
+    "runtime.json": "4b859e9289f0dc02269cf12d893f32407a6a89a051ef9d224715292656c7b9c9",
+    "sbom.cdx.json": "f86807ddc7f8a6695c73fbe651b3fef728368bdfd6c81803fa1cecf1b951d34e",
+    "os-vulnerabilities.json": "5fbe8a7fd19901ff3dc9a14e024d753bcc4c4b7230811ec45e01655bae71ee99"
+  },
+  "production_approval": false
+}

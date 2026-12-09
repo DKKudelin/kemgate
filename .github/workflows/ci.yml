@@ -127,3 +127,54 @@ jobs:
             reports/os-vulnerabilities.json
           if-no-files-found: warn
           retention-days: 14
+
+  pilot:
+    name: PKCS11 and managed pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - run: make pkcs11-build bin/pqtls-healthcheck
+      - name: Token, deploy hook, lifecycle and recovery lab
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              ['sudo', 'env', 'LD_LIBRARY_PATH=' + os.environ.get('LD_LIBRARY_PATH', ''),
+               sys.executable, 'tools/pilot_lab.py'], capture_output=True, text=True,
+          )
+          output = result.stdout + result.stderr
+          print(output, end='')
+          if result.returncode:
+              escaped = output.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=Managed pilot lab failure::' + escaped)
+          sys.exit(result.returncode)
+          PY
+      - run: python3 tools/install_audit_tools.py
+      - name: Optional image provenance and OS audit
+        run: |
+          python3 tools/audit_image.py --image pq-tls:0.7.0-pkcs11 --output reports/pkcs11 \
+            --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
+            --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
+      - name: Save pilot evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: managed-pilot-evidence
+          path: |
+            reports/pilot.json
+            reports/pkcs11/
+          if-no-files-found: warn
+          retention-days: 14

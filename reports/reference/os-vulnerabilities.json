@@ -3,10 +3,10 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a25b9b-8fa0-7ecb-95d1-3f1021990081",
-  "CreatedAt": "2026-12-09T17:20:51.232975537+01:00",
-  "ArtifactID": "sha256:eb38d2c4db535a18e977a9d52ad318c12927b4fc0156178d5c7ad45612cfefd9",
-  "ArtifactName": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
+  "ReportID": "01a25bdc-6e88-7a82-93aa-c467b6034628",
+  "CreatedAt": "2026-12-09T18:31:42.60069589+01:00",
+  "ArtifactID": "sha256:7032842a18546ede0eb89e60bc51aedc1fcf7348fa9724842801928bc44d00cc",
+  "ArtifactName": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
   "ArtifactType": "container_image",
   "Metadata": {
     "Size": 15621120,
@@ -14,18 +14,18 @@
       "Family": "debian",
       "Name": "13.8"
     },
-    "ImageID": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
+    "ImageID": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
     "DiffIDs": [
       "sha256:47f1e787d28dbf9089dd08f0e997ebd75469da986c7fe1c6bd26cb5a7c5b7024",
       "sha256:62df15a30e4a04d7f24744a9ddef78d20388615d2b235ed3d39e2f10111d1325"
     ],
     "RepoTags": [
-      "pq-tls:0.6.0"
+      "pq-tls:0.7.0"
     ],
     "RepoDigests": [
-      "pq-tls@sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b"
+      "pq-tls@sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1"
     ],
-    "Reference": "pq-tls:0.6.0",
+    "Reference": "pq-tls:0.7.0",
     "ImageConfig": {
       "architecture": "amd64",
       "created": "2026-12-09T15:13:11.949202363+01:00",
@@ -48,7 +48,7 @@
         },
         {
           "created": "2026-12-09T14:13:11Z",
-          "created_by": "LABEL org.opencontainers.image.title=KEMGate org.opencontainers.image.version=0.6.0 org.opencontainers.image.source=https://github.com/DKKudelin/kemgate org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.description=Hybrid post-quantum TLS gateway and verification toolkit",
+          "created_by": "LABEL org.opencontainers.image.title=KEMGate org.opencontainers.image.version=0.7.0 org.opencontainers.image.source=https://github.com/DKKudelin/kemgate org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.description=Hybrid post-quantum TLS gateway and verification toolkit",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
@@ -103,7 +103,7 @@
           "org.opencontainers.image.licenses": "Apache-2.0",
           "org.opencontainers.image.source": "https://github.com/DKKudelin/kemgate",
           "org.opencontainers.image.title": "KEMGate",
-          "org.opencontainers.image.version": "0.6.0"
+          "org.opencontainers.image.version": "0.7.0"
         },
         "User": "10001:10001",
         "WorkingDir": "/",
@@ -128,7 +128,7 @@
   },
   "Results": [
     {
-      "Target": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b (debian 13.8)",
+      "Target": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1 (debian 13.8)",
       "Class": "os-pkgs",
       "Type": "debian",
       "Packages": [
@@ -456,7 +456,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:1d14db69674825dc753bc097e5649cd68c1349602da2bcb235e6b65509d84acb",
+          "Fingerprint": "sha256:43adcc148bff6efc751430739b41c15512be91fabebecf4090fa77ce18f55d1e",
           "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
           "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
           "Severity": "LOW",
@@ -513,7 +513,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:38732bc4e096ffcc80ef8b4df9ecefe2a7989f4c34312d0125a2bce30b11173b",
+          "Fingerprint": "sha256:4b02b6df47192c58efdbe8f20a0c21a5213b7b99fe02dbbb41ac51e71613604e",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
           "Severity": "LOW",
@@ -577,7 +577,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:f1a4c2ec5156f636735ff6b05e58ebda5f8b6900f3c6bf15735aa42fa31db107",
+          "Fingerprint": "sha256:c260466c8fbe566488df34b3b44ecc893f80fbfad9b4c552766bf699293c94f5",
           "Title": "glibc: stack guard protection bypass",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -630,7 +630,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c49df8d388c446184e70ec411235a0c9a62a02d76b82200b1645de860bf9a9a8",
+          "Fingerprint": "sha256:182a55f2985dda4117543b5652b315bcfd0f04b61741b4a13ea13eb5a39803de",
           "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
           "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -686,7 +686,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:a7c4ea317984468cf420b40dc925dd2b97e76427fbf13dcff6239fad0e9a7553",
+          "Fingerprint": "sha256:bf4ee06e07a7cc8b120fbf9b1147855470c99b0e68eb670b09cd76a0d088df3d",
           "Title": "glibc: ASLR bypass using cache of thread stack and heap",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -746,7 +746,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d109dad5ec177cd29bb17e50475146d3819f1e9127567504014ac32824bb7b19",
+          "Fingerprint": "sha256:b1587f2c8e460b8e22dfa1dcf009b25ae374dca7ce7db0f7675a0a98e817e925",
           "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
           "Severity": "LOW",
@@ -805,7 +805,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6e6dbdd67c7b5625d5464930d9d7877066240e2e3483d85e3a59ad9d1e838b06",
+          "Fingerprint": "sha256:b026441e29cc389cefa93491f4d030494576b15adc2792a2ebc50dd4120bff14",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
           "Severity": "LOW",
@@ -860,7 +860,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:3046778a83273f173f3dbe2a09925de46ce64da5e9ac88088816a2d96702a215",
+          "Fingerprint": "sha256:610da2d04716be8006ca704ca78e3bd4358ff0ee954dd78f9c6a90882693ec8e",
           "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "UNKNOWN",
@@ -894,7 +894,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:c6e1bcf2b5ecf303ef0f0451a2326c97098636b9a6a30a94400cbf418e48d45a",
+          "Fingerprint": "sha256:b2cf710e7d5eb84cb7b51af75d8e3e8fc5fb6ff56ad15ca7ddbbef95547e5fc8",
           "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
           "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
           "Severity": "UNKNOWN",
@@ -928,7 +928,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:d8c5f3b8d8bcc5146edde01b22c1256bbc96f19b1a8da5b8bc3f58d99c4f7660",
+          "Fingerprint": "sha256:332cb61faa84c09ebc653347987df0e0c657997222b49667c5a19db6747a6873",
           "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
           "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
           "Severity": "UNKNOWN",
@@ -963,7 +963,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:5e4194ba76985c8dbe5f4a1160767f55a0833bbc9786c01136c54df2105c07bd",
+          "Fingerprint": "sha256:d342ba5ffc8362d0046de96f35d6de5d1b9a76243e6daae5e7842389011141f8",
           "Title": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
           "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
           "Severity": "LOW",
@@ -1020,7 +1020,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:afd09996fc8e0234e083a045313a77b0cb30c8605d29267806ab1cbbaba081d4",
+          "Fingerprint": "sha256:72c0cc9032b4247bc59e05129d1faf543cf62bfe067770ce57023701869a6307",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
           "Severity": "LOW",
@@ -1084,7 +1084,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:257e846d3c5a60bf1232f2efc67e1456802777c8cc0e8a2d3609a6ae44953dff",
+          "Fingerprint": "sha256:c5e444327e33e0aa361cc0742bc0fd896433de43cdd80f79093875013e833c3b",
           "Title": "glibc: stack guard protection bypass",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -1137,7 +1137,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:8926f8d715a604a39927ca0f773f86ea3cfb3e6b0559369b45a9340167cceae3",
+          "Fingerprint": "sha256:430f5955c17a9d53822166d9e4df53406de4b6cb615339d7e233ff81788b3fa2",
           "Title": "glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
           "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -1193,7 +1193,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:98566602c7bc5dd9d44aae1e406333af67466078e1e80315976015764a55b086",
+          "Fingerprint": "sha256:6f62b7d41abadb08e49ac59d196b7f91bde5b215e9938d3660257be06479fe8b",
           "Title": "glibc: ASLR bypass using cache of thread stack and heap",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
           "Severity": "LOW",
@@ -1253,7 +1253,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e46dad96273c21d82f28d6e7e98b14f215ad3d8a34a2dc9d99793c6fd7ea42f0",
+          "Fingerprint": "sha256:9f85e91ddb6b22cda85af4a9c94e71b7a1938c14828204a3c313f7a821801cbe",
           "Title": "glibc: information disclosure of heap addresses of pthread_created thread",
           "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
           "Severity": "LOW",
@@ -1312,7 +1312,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:758ae6716dff652adb1c03d99e3cd6589f719c5e8bba848ee63886c73bcb8532",
+          "Fingerprint": "sha256:0c6d173d67045084b5e36cdf326a517878245a9b875c7ae53860dd7dea38c163",
           "Title": "glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
           "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
           "Severity": "LOW",
@@ -1367,7 +1367,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:139db2656d8dc68ebafa14f15a812ff9a05e0bc7456e7c3dd8e69f9b730d9226",
+          "Fingerprint": "sha256:a2c44053b9b6fa69ad001f783e004643716f721300cf7fad1d37b7f136cd6abd",
           "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
           "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
           "Severity": "UNKNOWN",
@@ -1401,7 +1401,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:553782ba64fdee01f7012bb07d4b90660744d79e04b1e54d73365c1419097408",
+          "Fingerprint": "sha256:71805069fd521dd5f6e2c2e6493fda88e11f74b6ccd618aaf623c7d07fae1d4f",
           "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
           "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
           "Severity": "UNKNOWN",
@@ -1435,7 +1435,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:ee1fe34434433056fe0c71def52e243adf62a7457949e5108289de08db74b05c",
+          "Fingerprint": "sha256:9e817df2a7b862d72fa0fc4a98f705944597b6de8a42930dc5e0598db83265b9",
           "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
           "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
           "Severity": "UNKNOWN",
@@ -1469,7 +1469,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:6fdeddfa1792aba6330af6390414268f84cc18ef6c5f22b3265cf79e8acd35ac",
+          "Fingerprint": "sha256:7a22219d18cdbb139356a2b731a8161ba2d924038a0223a7f0dde98734ff3340",
           "Title": "openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
           "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "MEDIUM",
@@ -1525,7 +1525,7 @@
             "Name": "Debian Security Tracker",
             "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
           },
-          "Fingerprint": "sha256:e8d8c975ecda87645251eedec8a09eaed09d053220d94c9bb848c2de2e3955b8",
+          "Fingerprint": "sha256:d1f8722538a462d3f7c1486b1cdee2d3fc85864101b5c67afc15254ff2acf64e",
           "Title": "openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
           "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
           "Severity": "LOW",

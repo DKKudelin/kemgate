@@ -1,7 +1,7 @@
 # Reference image dependency audit
 
-Date: 2026-12-09. Runtime: `pq-tls:0.6.0`, Linux/amd64.
-Image ID: `sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b`.
+Date: 2026-12-09. Runtime: `pq-tls:0.7.0`, Linux/amd64.
+Image ID: `sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1`.
 
 ## Method and coverage
 
@@ -27,7 +27,7 @@ advisories and application-specific reachability still require review.
 
 ```bash
 python3 tools/install_audit_tools.py
-python3 tools/audit_image.py --image pq-tls:0.6.0 \
+python3 tools/audit_image.py --image pq-tls:0.7.0 \
   --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
   --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```
@@ -72,3 +72,21 @@ Low/Unknown glibc findings need further per-CVE assessment. A scan without
 High findings does not prove complete safety, absence of embedded code, or
 production readiness. Independent review, signed distribution, and production
 acceptance remain open work.
+
+## Optional PKCS#11 runtime in 0.7
+
+The optional image has its own [audit metadata](reference/pkcs11/audit.json),
+[filesystem verification](reference/pkcs11/runtime.json),
+[SBOM](reference/pkcs11/sbom.cdx.json) and
+[unfiltered OS findings](reference/pkcs11/os-vulnerabilities.json).
+It contains 85 regular files, 14 ELF files and 21,618,183 regular-file bytes,
+with provenance for 12 Debian package subsets. Its source-pinned custom provider
+is pkcs11-provider 1.3.0; SoftHSM2 is a software-token test driver.
+
+The dated optional-image OS scan found 0 Critical, 0 High, 13 Medium, 17 Low
+and 6 Unknown entries, none carrying a fixed version in that database. These
+extra findings must be assessed for an actual deployment. The standard image's
+counts do not describe the optional image. OS scanning does not assess the
+custom-built PKCS#11 provider's source; its version, archive hash and copied ELF
+provenance are recorded separately. No production approval, hardware-HSM
+acceptance or complete application vulnerability coverage is claimed.

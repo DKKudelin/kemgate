@@ -1,11 +1,14 @@
 {
-  "sampled_at_utc": "2026-12-09T16:30:37.784708+00:00",
-  "scope": "Single host sample during the 0.6.0 benchmark; not the full measurement window",
+  "recorded_at": 1796839130.1462977,
+  "scope": "Snapshot before the final 36x400 benchmark; shared host, not whole-window isolation",
+  "cpu_count": 6,
   "load_average": [
-    6.681640625,
-    6.8994140625,
-    6.25
+    18.6298828125,
+    14.8916015625,
+    12.58447265625
   ],
-  "affinity_cpu_count": 6,
-  "cpu_pressure": "some avg10=32.23 avg60=25.42 avg300=19.70 total=1915905734\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+  "proc_stat": [
+    "cpu  4180048 296662 1452543 3065087 166108 0 155005 4229 0 0"
+  ],
+  "pressure_cpu": "some avg10=79.28 avg60=71.75 avg300=55.24 total=3643018914\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
 }

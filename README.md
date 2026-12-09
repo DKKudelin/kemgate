@@ -10,7 +10,7 @@ post-quantum key exchange into existing HTTPS deployments. It combines Nginx
 and OpenSSL with configuration generation, authenticated TLS probes, isolated
 integration tests, bounded benchmarks, and browser compatibility checks.
 
-**Status: engineering prototype, v0.6.0.** Use it to evaluate a migration and
+**Status: engineering prototype, v0.7.0.** Use it to evaluate a migration and
 run a controlled pilot. Production acceptance and an independent security
 review remain open work.
 
@@ -25,6 +25,9 @@ review remain open work.
   automatic rollback on failure, and interrupted-transaction recovery.
 - Import externally issued PEM/DER, PKCS#7 chains and password-protected PFX/P12;
   inspect provider requirements through an extensible credential/runtime adapter contract.
+- [PKCS#11 software-token pilot](docs/PKCS11.md) with nonexported keys and checked rotation.
+- [Managed install/start/update/recovery](docs/PILOT.md), [Certbot renewal hooks and alerting](docs/RENEWAL.md).
+- [CryptoPro bring-up tools](docs/CRYPTOPRO.md); licensed vendor interoperability remains untested.
 - A runtime pinned to Nginx 1.30.8 and OpenSSL 3.5.10; see [dependency inventory](docs/DEPENDENCIES.md).
 
 Cryptographic primitives and TLS are implemented by upstream OpenSSL.
@@ -83,7 +86,7 @@ The gateway can read the application traffic; this is hop-by-hop TLS.
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.6.0
+  --client-image pq-tls:0.7.0
 ```
 
 For a private CA, add `--ca-file /absolute/path/ca.pem`. The probe requests
@@ -120,6 +123,8 @@ make check        # Python tests, Go tests/vet, public-file and lock consistency
 make runtime-check # Export the image and verify copied files, hashes and ELF provenance
 make lab          # Actual authenticated TLS handshakes and failure cases
 sudo make rotation-lab # Real rotation, active requests, rollback and recovery; requires Go
+make pkcs11-build # Optional provider runtime and separate software-token fixture
+sudo make pilot-lab # Provider keys, deploy hook, lifecycle and recovery
 make benchmark    # Requires Go 1.26.12+; bounded local measurements
 make browsers     # Requires Node/npm and separately installed browser engines
 ```
@@ -144,13 +149,15 @@ Chrome/WebKit trust checks remain open work.
 - Certificate authentication remains classical.
 - TLS tickets/resumption and early data are disabled; HTTP keep-alive is separate.
 - The reference configuration assumes a direct client; trusted proxy chains need configuration.
-- WebSocket, gRPC, HTTP/3, mTLS, and ACME issuance/renewal automation remain open work.
+- WebSocket, gRPC, HTTP/3 and mTLS remain open work. Certbot orchestration and
+  deploy hooks are implemented; live CA/challenge acceptance requires the actual domain.
 - Frontend certificate rotation supports one reference Nginx container per dedicated
   directory store. See [certificate operations](docs/CERTIFICATES.md) for permissions,
   the required mount topology, health checks, and recovery limits.
 - [External/departmental credentials](docs/CREDENTIALS.md) separate supported import
-  formats from provider integrations. GOST/CryptoPro, HSM/PKCS#11 and OS stores
-  have extension contracts; vendor drivers and their TLS interoperability remain open work.
+  formats from provider integrations. PKCS#11 has a software-token pilot;
+  hardware-HSM and OS-store acceptance remain open. CryptoPro has bring-up tools,
+  with SDK/store driver and actual vendor interoperability still required.
 - Independent security review, complete vulnerability disposition, signed distribution, WAN/packet-loss tests,
   and production acceptance remain on the [roadmap](ROADMAP.md).
 - The final image uses scratch plus a file allowlist: Nginx, OpenSSL, their ELF

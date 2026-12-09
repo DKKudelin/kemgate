@@ -75,21 +75,27 @@ def certificate_bundle(data, maximum):
 
 
 def validate_pair(cert, key, *, name, ca=None, min_valid_seconds=7 * 86400):
+    metadata = validate_chain(cert, name=name, ca=ca, min_valid_seconds=min_valid_seconds)
+    if not PRIVATE_KEY.fullmatch(key.strip()):
+        raise ValueError("Supply exactly one unencrypted PEM private key")
+    key_public = openssl("pkey", "-pubout", "-outform", "DER", "-passin", "pass:", data=key)
+    openssl("pkey", "-check", "-noout", "-passin", "pass:", data=key)
+    if sha256(key_public) != metadata["public_key_sha256"]:
+        raise ValueError("Private key does not match the leaf certificate")
+    return metadata
+
+
+def validate_chain(cert, *, name, ca=None, min_valid_seconds=7 * 86400):
+    """Validate public material independently of the key source/provider."""
     name = pqtls.hostname(name)
     if not 0 <= min_valid_seconds <= 366 * 86400:
         raise ValueError("Validity window must be between 0 and 366 days")
     chain = certificate_bundle(cert, 16)
     if ca is not None:
         certificate_bundle(ca, 512)
-    if not PRIVATE_KEY.fullmatch(key.strip()):
-        raise ValueError("Supply exactly one unencrypted PEM private key")
     leaf = chain[0] + b"\n"
     public = openssl("x509", "-pubkey", "-noout", data=leaf)
     public_der = openssl("pkey", "-pubin", "-outform", "DER", data=public)
-    key_public = openssl("pkey", "-pubout", "-outform", "DER", "-passin", "pass:", data=key)
-    openssl("pkey", "-check", "-noout", "-passin", "pass:", data=key)
-    if public_der != key_public:
-        raise ValueError("Private key does not match the leaf certificate")
     san = openssl("x509", "-noout", "-ext", "subjectAltName", data=leaf)
     constraints = openssl("x509", "-noout", "-ext", "basicConstraints", data=leaf)
     if b"DNS:" not in san or b"CA:TRUE" in constraints:
@@ -276,6 +282,9 @@ class Nginx(credentials.RuntimeAdapter):
             raise RuntimeError("Docker/Nginx operation failed: " + str(args[0]))
         return result.stdout
 
+    def expected_keys(self):
+        return [['"/certs/current/privkey.pem"'], ["/certs/current/privkey.pem"]]
+
     def preflight(self, *, recovering=False):
         details = json.loads(self.command("inspect", self.container))[0]
         if (not details["State"]["Running"] or details["Config"]["User"] != "10001:10001"
@@ -294,10 +303,10 @@ class Nginx(credentials.RuntimeAdapter):
         if not recovering:
             config = self.command("exec", self.container, "nginx", "-T")
             certificates = re.findall(r'^\s*ssl_certificate\s+([^;]+);', config, re.MULTILINE)
-            keys = re.findall(r'^\s*ssl_certificate_key\s+([^;]+);', config, re.MULTILINE)
+            keys = re.findall(r'^\s*ssl_certificate_key\s+("[^"\r\n]+"|[^;\r\n]+);', config, re.MULTILINE)
             if (certificates not in [['"/certs/current/fullchain.pem"'], ["/certs/current/fullchain.pem"]]
-                    or keys not in [['"/certs/current/privkey.pem"'], ["/certs/current/privkey.pem"]]):
-                raise ValueError("Adapter requires exactly one static /certs/current certificate/key pair")
+                    or keys not in self.expected_keys()):
+                raise ValueError("Certificate/key directives differ from the selected runtime adapter")
         return {"runtime_adapter": self.identifier, "container_id": self.container, "image_id": self.image, "connect": self.connect,
                 "server_name": self.name, "network": self.network, "path": self.path, "status": self.status,
                 "ca_sha256": sha256(read_pem(self.ca_file)) if self.ca_file else "system"}

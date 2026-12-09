@@ -1,10 +1,11 @@
 # Frontend certificate operations
 
 KEMGate provides an operator-run Linux host tool for one reference Nginx container.
-It accepts an existing certificate/key from your CA or renewal client. Version 0.6
-adds [external credential formats and provider contracts](CREDENTIALS.md), including
-DER, PKCS#7, PFX and password-protected inputs. Certificate issuance, ACME scheduling, backend trust rotation,
-multi-container rollout and unattended recovery are separate work.
+It accepts an existing certificate/key from your CA or renewal client, supporting
+[external formats and provider contracts](CREDENTIALS.md), including DER, PKCS#7,
+PFX and password-protected inputs. The optional [pilot controller](PILOT.md)
+adds lifecycle commands and [Certbot renewal/monitoring](RENEWAL.md).
+Backend trust rotation, multi-container rollout and unattended recovery remain separate work.
 
 ## Layout and permissions
 
@@ -100,7 +101,7 @@ docker run --rm --network host --read-only \
   --tmpfs /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001,mode=1777 \
   --mount type=bind,src=/tmp/kemgate-rotation.conf,dst=/etc/nginx/nginx.conf,readonly \
   --mount type=bind,src=/etc/kemgate/pilot-certs,dst=/certs,readonly \
-  pq-tls:0.6.0 -t
+  pq-tls:0.7.0 -t
 ```
 
 To start the pilot, use the same arguments with `--name kemgate-pilot` and
@@ -179,7 +180,7 @@ recovery operation.
 
 ```bash
 make bin/pqtls-healthcheck
-sudo python3 tools/rotation_lab.py --image pq-tls:0.6.0
+sudo python3 tools/rotation_lab.py --image pq-tls:0.7.0
 ```
 
 The lab uses disposable private CAs, private-key copies restricted to group 10001,

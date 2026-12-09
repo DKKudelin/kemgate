@@ -1,14 +1,14 @@
 {
   "kind": "browsers",
-  "version": "0.6.0",
-  "timestamp": "2026-12-09T16:22:53.036340+00:00",
-  "image": "pq-tls:0.6.0",
+  "version": "0.7.0",
+  "timestamp": "2026-12-09T17:31:29.419621+00:00",
+  "image": "pq-tls:0.7.0",
   "platform": "Linux/x86_64",
   "passed": true,
   "tested_sources": {
-    "pqtls.py": "cc95ba2555b66cda47311ef18386a0e075cd5d934f4fdf2b92f8cff1dcfc30cd",
-    "Dockerfile": "7097bc86a17a58a5041294b5c9e7601c8a156d8ae68e88ec6f1499ae0460d126",
-    "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
+    "pqtls.py": "e8236f8b27ec2c6d1411e8f96246ba145fba0529b7f8af66e4c6b4485e76a091",
+    "Dockerfile": "8e5b25ef77a88fb88316809e860f501a23d522a2c602919a6d0aa6fa77c02c89",
+    "sources.lock.json": "a7b8f86e78a28c1cc6ce737cdd34654e1ccf865fcd50c116f8d36f19f9bd801d",
     "tools/lab.py": "6590f4c4f4aa4610fcd933f6895dd32e51e438cfe306a8e8631a9d38211f7e03",
     "tools/fixture.py": "b1c566061629efd152406c249dbae0f8268ff4f5fb567bf4d2d02fedd58c69b1",
     "tools/experiments.py": "0afed50d926317b3c76e00f1042c50277bc072292d28f18215636c1eda7fc9aa",
@@ -19,7 +19,7 @@
     "tools/build_rootfs.py": "63ecf15e000066725fde20802d065c78f2bbd0311be12259e6b5e1b0e28a0fef",
     "tools/browser-trust-check.js": "07b305229b8f0a64da63c1a2e8984a6bc7d3640b3601bc6833b8cb8daad9ed62"
   },
-  "image_id": "sha256:b4b59e876831c396d4fd0f3da810ecc66640a3d389923633e2b65f2acf888a0b",
+  "image_id": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
   "browsers": [
     {
       "executed": true,
@@ -34,8 +34,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796833373,
-            "validTo": 1797006173
+            "validFrom": 1796837489,
+            "validTo": 1797010289
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -49,8 +49,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796833373,
-            "validTo": 1797006173
+            "validFrom": 1796837489,
+            "validTo": 1797010289
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -74,8 +74,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796833373,
-            "validTo": 1797006173
+            "validFrom": 1796837489,
+            "validTo": 1797010289
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -89,8 +89,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796833373,
-            "validTo": 1797006173
+            "validFrom": 1796837489,
+            "validTo": 1797010289
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -113,8 +113,8 @@
           "securityDetails": {
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796833373,
-            "validTo": 1797006173
+            "validFrom": 1796837489,
+            "validTo": 1797010289
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -150,8 +150,8 @@
           "issuer": "PQ TLS disposable test CA",
           "protocol": "TLS 1.3",
           "subjectName": "pqtls.test",
-          "validFrom": 1796833373,
-          "validTo": 1797006173
+          "validFrom": 1796837489,
+          "validTo": 1797010289
         },
         "backendGroup": "X25519MLKEM768",
         "backendProtocol": "TLSv1.3"
@@ -165,8 +165,8 @@
           "issuer": "PQ TLS disposable test CA",
           "protocol": "TLS 1.3",
           "subjectName": "pqtls.test",
-          "validFrom": 1796833373,
-          "validTo": 1797006173
+          "validFrom": 1796837489,
+          "validTo": 1797010289
         },
         "backendGroup": "X25519MLKEM768",
         "backendProtocol": "TLSv1.3"

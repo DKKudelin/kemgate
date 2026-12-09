@@ -32,5 +32,12 @@
       "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
       "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
     }
+  },
+  "optional_pkcs11": {
+    "version": "1.3.0",
+    "source": "https://github.com/openssl-projects/pkcs11-provider/releases/download/v1.3.0/pkcs11-provider-1.3.0.tar.xz",
+    "sha256": "b8bbc30cfb7865603fff1dd0fb516cce90437d8ddb267e331cd89d6121960538",
+    "driver": "SoftHSM2 from signed Debian repository; actual version in runtime manifest",
+    "scope": "Optional software-token pilot; hardware acceptance required"
   }
 }

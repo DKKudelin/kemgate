@@ -28,10 +28,15 @@ milestone is a reproducible engineering preview of a PQ TLS migration toolkit.
   health checks, graceful Nginx reload, rollback and interrupted-transaction recovery.
 - [x] External PEM/DER/PKCS#7/PFX import, encrypted-key handling and explicit CA trust.
 - [x] Credential/runtime adapter contracts and non-exportable key-reference model.
-- GOST/CryptoPro provider/SDK, PKCS#11/HSM and OS-store drivers with complete
-  runtime/verifier/client interoperability evidence. Contracts do not imply vendor support.
-- ACME issuance/renewal integration, backend CA/key rotation, multi-instance
-  coordination and monitoring across the actual deployment.
+- [x] PKCS#11 software-token driver, nonexported-key store, signed challenge,
+  actual hybrid TLS, certificate/key rotation and verified recovery.
+- [x] Managed Linux pilot install/start/update/stop and runtime-update recovery.
+- [x] Certbot deploy hook/renewal orchestration, expiry/endpoint metrics, alert rules and unit templates.
+- [x] CryptoPro component diagnostics, serial-based cpnginx draft and vendor-client probe.
+- GOST/CryptoPro SDK/runtime/store/verifier driver and actual vendor stand acceptance;
+  hardware-HSM and OS-store interoperability. Bring-up tools do not establish support.
+- Live ACME staging/production issuance on the selected domain/challenge, backend
+  CA/key rotation, multi-instance coordination and deployment monitoring acceptance.
 - WAN/MTU/packet-loss tests and realistic application responses.
 - Documented fronting-proxy trust policies and application compatibility.
 - Measured operational limits and acceptance criteria for a real deployment.

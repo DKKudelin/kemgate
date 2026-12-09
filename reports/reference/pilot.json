@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-12-09T17:50:24.919616+00:00",
+  "checks": [
+    {
+      "name": "token-generated RSA keys are nonextractable; private object read refused",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 challenge signature matches certificate; key bytes absent",
+      "passed": true
+    },
+    {
+      "name": "mismatched token key rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong PIN rejected without fallback or export",
+      "passed": true
+    },
+    {
+      "name": "file install validates actual Nginx config",
+      "passed": true
+    },
+    {
+      "name": "file start verifies hybrid TLS/name/CA/HTTP",
+      "passed": true
+    },
+    {
+      "name": "file repeat start is a checked no-op",
+      "passed": true
+    },
+    {
+      "name": "file monitor publishes verified endpoint and expiry metrics",
+      "passed": true
+    },
+    {
+      "name": "file expiry warning returns a failed check",
+      "passed": true
+    },
+    {
+      "name": "unchanged certificate rotation is a verified no-op",
+      "passed": true
+    },
+    {
+      "name": "approved ACME deploy hook activates renewed certificate with verified TLS",
+      "passed": true
+    },
+    {
+      "name": "runtime upgrade starts candidate and verifies TLS",
+      "passed": true
+    },
+    {
+      "name": "runtime upgrade retains previous deployment",
+      "passed": true
+    },
+    {
+      "name": "failed candidate confirmation restores previous runtime and verified TLS",
+      "passed": true
+    },
+    {
+      "name": "interrupted runtime upgrade is recoverable",
+      "passed": true
+    },
+    {
+      "name": "file final authenticated endpoint health",
+      "passed": true
+    },
+    {
+      "name": "file stop retains credential/deployment state",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 install validates actual Nginx config",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 start verifies hybrid TLS/name/CA/HTTP",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 strict endpoint rejects classical key exchange",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 strict endpoint rejects unknown SNI",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 repeat start is a checked no-op",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 monitor publishes verified endpoint and expiry metrics",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 expiry warning returns a failed check",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 renewal switches certificate using token key",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 release contains no PEM private key",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 interrupted rotation recovers old certificate via real TLS",
+      "passed": true
+    },
+    {
+      "name": "PKCS11 key replacement negotiates TLS with a second nonextractable key",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 final authenticated endpoint health",
+      "passed": true
+    },
+    {
+      "name": "pkcs11 stop retains credential/deployment state",
+      "passed": true
+    }
+  ],
+  "scope": "all",
+  "tested_sources": {
+    "tools/pilot_lab.py": "ed3531da79852bba1c26c10d5af0c963021140cf6c0ac6d1ac81e5b67e96bf95",
+    "tools/operations.py": "93d51dfbe774b5bc990f9b4e086392fb641b89af7c19b78ba21865a7530d6cb2",
+    "tools/pkcs11.py": "20f545c45e8e416229f09b753910a030455d17657e9dc954a3a914fb639f957c",
+    "tools/pkcs11_rootfs.py": "74de62c73491c614cd01e7be2d085303976093a8431a00911c3f150a374732ab",
+    "tools/cryptopro.py": "1c19f13111287ddc19e82dc8d15e5167b18f523b3ad70503d74e80bf59454ae9",
+    "tools/certificates.py": "2e894d0a9c7cb63d0e9b7b8864d076dae74261bac0410b64e72a1d327e4d4523",
+    "tools/credential_adapters.py": "8bac4954affca6db22a15a9e9e69db50109baadb0b4924e1e882c44c56ee390f",
+    "integrations/pkcs11/Dockerfile": "5b7826bfa4c552d449f8220fcc096ff253076a31f19986995a185cf04b0a8386",
+    "tests/test_pilot.py": "033e2757c81ec7e0104d12be7b2842db5ade134383fa4d521382b5de872ccae2",
+    "tests/test_pkcs11.py": "9cc50ffe8e542bfa06f0f994d1031da4eda5c5cee76b014cb12c7b0c0498d11c",
+    "tools/loadclient/cmd/healthcheck/main.go": "0e3864a8271aa8228381fddd9ab056fc7af6151ea4a62e0d305e6474bb3ad69b",
+    "Dockerfile": "8e5b25ef77a88fb88316809e860f501a23d522a2c602919a6d0aa6fa77c02c89",
+    "pqtls.py": "e8236f8b27ec2c6d1411e8f96246ba145fba0529b7f8af66e4c6b4485e76a091",
+    "sources.lock.json": "a7b8f86e78a28c1cc6ce737cdd34654e1ccf865fcd50c116f8d36f19f9bd801d"
+  },
+  "health_client_sha256": "8e6f1c09029f81bf32c4d2b419a42c1416df24d61e8626705668ab989127fca2",
+  "images": {
+    "reference": "sha256:78f87712197d0e51b0e397b6399dd462bf15537100bcaa1ab464aa188d34c5f1",
+    "pkcs11": "sha256:4d4778d574991b1e777886a7dac2f0e38a7743285d1783d0138e703391798519",
+    "fixture": "sha256:76879b6db3328b3a54f87c0950aea32df73bba217d6f8c73479bf98c59a9c38e"
+  },
+  "cleanup_ok": true,
+  "cleanup_errors": [],
+  "passed": true
+}

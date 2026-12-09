@@ -348,10 +348,12 @@ class AdapterRegistry:
 REGISTRY = AdapterRegistry()
 REGISTRY.register(ReferenceOpenSSL())
 INTEGRATIONS = [
-    {"id": "gost-cryptopro", "state": "integration_required", "families": ["gost"],
+    {"id": "gost-cryptopro", "state": "vendor_acceptance_required", "families": ["gost"],
+     "bringup_cli": "tools/cryptopro.py", "gost_handshake_tested": False,
      "requirements": ["provider/SDK", "compatible TLS runtime", "authenticated TLS verifier", "client interoperability tests"]},
-    {"id": "pkcs11-hsm", "state": "integration_required", "key_sources": ["pkcs11 URI", "non-exportable key"],
-     "requirements": ["provider/module", "runtime key handle", "PIN secret reference", "hardware integration tests"]},
+    {"id": "pkcs11-hsm", "state": "optional_software_token_pilot", "key_sources": ["pkcs11 URI", "non-exportable key"],
+     "cli": "tools/pkcs11.py", "runtime": "optional pkcs11-provider image", "private_key_export": False,
+     "requirements": ["operator provider profile", "provisioned token and PIN file", "hardware integration tests"]},
     {"id": "os-certificate-store", "state": "integration_required", "key_sources": ["OS store handle"],
      "requirements": ["platform SDK", "runtime key handle", "authenticated TLS verification"]},
     {"id": "jks-jceks", "state": "integration_required", "key_sources": ["Java keystore alias"],
