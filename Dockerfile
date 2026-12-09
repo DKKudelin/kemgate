@@ -1,4 +1,4 @@
-FROM nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 AS build
+FROM nginx:1.31.0-trixie@sha256:800e7c98538c6bf725f5177e841aa720ae0ed1c378bbea368b6330bfe18a36b3 AS build
 ARG BUILD_JOBS=2
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl gcc libc6-dev make perl \
@@ -15,7 +15,7 @@ RUN ./Configure --prefix=/opt/pqtls --libdir=lib --openssldir=/etc/ssl \
     && make -j"${BUILD_JOBS}" > /build/openssl-build.log 2>&1 \
     && make install_sw > /build/openssl-install.log 2>&1
 
-FROM nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 AS runtime-source
+FROM nginx:1.31.0-trixie@sha256:800e7c98538c6bf725f5177e841aa720ae0ed1c378bbea368b6330bfe18a36b3 AS runtime-source
 RUN apt-get update \
     && apt-get purge -y curl libxml2 libxslt1.1 \
        nginx-module-image-filter nginx-module-njs nginx-module-xslt \
