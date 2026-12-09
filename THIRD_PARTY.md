@@ -14,7 +14,9 @@ relicense independently distributed components or the operating system image.
 
 The runtime image includes project, Nginx, and OpenSSL notices in
 `/usr/share/licenses/kemgate/`. Existing distribution notices remain under
-`/usr/share/doc/`. Source URLs are in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+`/usr/share/doc/` for the file subsets retained in the scratch runtime.
+The runtime manifest identifies their original package versions and source paths.
+Source URLs are in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
 The offline bundle includes notices for the optional Go binary.
 
 This inventory identifies the directly integrated components. It is not a full

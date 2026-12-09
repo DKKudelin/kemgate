@@ -5,3 +5,5 @@
 !third_party/
 !third_party/OPENSSL-LICENSE
 !third_party/NGINX-LICENSE
+!tools/
+!tools/build_rootfs.py

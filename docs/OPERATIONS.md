@@ -37,7 +37,7 @@ docker run --rm --network host --read-only \
   --mount type=bind,src=/tmp/kemgate-review.conf,dst=/etc/nginx/nginx.conf,readonly \
   --mount type=bind,src=/etc/pqtls/tls/fullchain.pem,dst=/etc/pqtls/tls/fullchain.pem,readonly \
   --mount type=bind,src=/etc/pqtls/tls/key.pem,dst=/etc/pqtls/tls/key.pem,readonly \
-  pq-tls:0.3.1 -t
+  pq-tls:0.4.0 -t
 ```
 
 Then use the same arguments with `--name kemgate-pilot` and replace `-t` with
@@ -51,7 +51,7 @@ Test the running endpoint:
 ```bash
 python3 pqtls.py probe \
   --connect 127.0.0.1:8443 --server-name example.com \
-  --client-image pq-tls:0.3.1
+  --client-image pq-tls:0.4.0
 ```
 
 Use the real domain for SNI and certificate name verification even when connecting
@@ -94,3 +94,11 @@ Retain an approved image by digest. Do not silently relax a managed `strict`
 policy in response to handshake failures; decide the policy change explicitly.
 The tool does not install firewall rules, enable port 80 redirects, manage HSTS,
 or provide a service supervisor.
+
+## Minimal runtime
+
+The 0.4 image has no shell or package manager. Use direct commands such as
+`docker exec kemgate-pilot nginx -t` and the external authenticated probe for
+diagnostics. Changing executable dependencies requires a rebuild and renewed
+filesystem, TLS, and image audits. Optional dynamic Nginx modules are absent.
+The file provenance manifest is `/usr/share/kemgate/runtime-files.json`.

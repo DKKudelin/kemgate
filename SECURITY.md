@@ -2,7 +2,7 @@
 
 ## Project status
 
-KEMGate 0.3.x is an engineering preview. There is no production support SLA or
+KEMGate 0.4.x is an engineering preview. There is no production support SLA or
 independent security audit. Security fixes are developed on `main`; earlier
 prototype archives are historical and are not maintained release branches.
 
@@ -37,7 +37,9 @@ or Nginx issues through the corresponding upstream security channels as well.
 
 Pins improve traceability but do not prevent vulnerabilities. Review current
 upstream advisories, update affected components, rebuild, and rerun the TLS
-lab. The base image and its distribution OpenSSL remain in scope alongside
-the separate `/opt/pqtls` OpenSSL. See [dependency maintenance](docs/DEPENDENCIES.md).
+lab. Track the copied Debian file subsets and the separate `/opt/pqtls` OpenSSL;
+review build-stage dependencies separately. The sparse package metadata is
+provenance for the retained files, not a complete Debian installation.
+See [dependency maintenance](docs/DEPENDENCIES.md).
 The [reference image audit](reports/image-audit.md) publishes unresolved findings;
 its scan success must not be interpreted as production security approval.

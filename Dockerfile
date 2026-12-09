@@ -15,7 +15,7 @@ RUN ./Configure --prefix=/opt/pqtls --libdir=lib --openssldir=/etc/ssl \
     && make -j"${BUILD_JOBS}" > /build/openssl-build.log 2>&1 \
     && make install_sw > /build/openssl-install.log 2>&1
 
-FROM nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+FROM nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9 AS runtime-source
 RUN apt-get update \
     && apt-get purge -y curl libxml2 libxslt1.1 \
        nginx-module-image-filter nginx-module-njs nginx-module-xslt \
@@ -23,12 +23,20 @@ RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /opt/pqtls /opt/pqtls
+ENV LD_LIBRARY_PATH="/opt/pqtls/lib"
+RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+    && rm -rf /var/lib/apt/lists/*
+COPY tools/build_rootfs.py /build_rootfs.py
+RUN python3 /build_rootfs.py /runtime-rootfs
+
+FROM scratch
+COPY --from=runtime-source /runtime-rootfs/ /
 COPY LICENSE NOTICE third_party/OPENSSL-LICENSE third_party/NGINX-LICENSE /usr/share/licenses/kemgate/
-ENV PATH="/opt/pqtls/bin:${PATH}" \
+ENV PATH="/opt/pqtls/bin:/usr/sbin" \
     LD_LIBRARY_PATH="/opt/pqtls/lib" \
-    OPENSSL_MODULES="/opt/pqtls/lib/ossl-modules"
+    SSL_CERT_FILE="/etc/ssl/certs/ca-certificates.crt"
 LABEL org.opencontainers.image.title="KEMGate" \
-    org.opencontainers.image.version="0.3.1" \
+    org.opencontainers.image.version="0.4.0" \
     org.opencontainers.image.source="https://github.com/DKKudelin/kemgate" \
     org.opencontainers.image.licenses="Apache-2.0" \
     org.opencontainers.image.description="Hybrid post-quantum TLS gateway and verification toolkit"

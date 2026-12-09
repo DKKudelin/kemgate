@@ -37,7 +37,9 @@ def issue_certificates(directory):
     openssl("req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
             "-nodes", "-days", "2", "-subj", "/CN=Untrusted disposable CA",
             "-keyout", directory / "wrong-ca.key", "-out", directory / "wrong-ca.pem")
-    for role, name in (("gateway", "pqtls.test"), ("origin", "origin.pqtls.test")):
+    for role, name, issuer in (("gateway", "pqtls.test", "ca"),
+                               ("origin", "origin.pqtls.test", "ca"),
+                               ("untrusted", "pqtls.test", "wrong-ca")):
         openssl("req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
                 "-nodes", "-subj", f"/CN={name}", "-keyout", directory / f"{role}.key",
                 "-out", directory / f"{role}.csr")
@@ -45,12 +47,13 @@ def issue_certificates(directory):
         ext.write_text(f"subjectAltName=DNS:{name}\nbasicConstraints=critical,CA:FALSE\n"
                        "keyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\n")
         openssl("x509", "-req", "-in", directory / f"{role}.csr",
-                "-CA", directory / "ca.pem", "-CAkey", directory / "ca.key",
+                "-CA", directory / f"{issuer}.pem", "-CAkey", directory / f"{issuer}.key",
                 "-CAcreateserial", "-days", "2", "-extfile", ext,
                 "-out", directory / f"{role}.pem")
     # The parent directory is 0700. Only these individual files are mounted;
     # the CA private key is never mounted or included in a report or package.
-    for name in ("gateway.key", "origin.key", "gateway.pem", "origin.pem", "ca.pem", "wrong-ca.pem"):
+    for name in ("gateway.key", "origin.key", "untrusted.key", "gateway.pem", "origin.pem",
+                 "untrusted.pem", "ca.pem", "wrong-ca.pem"):
         (directory / name).chmod(0o444)
 
 
@@ -85,7 +88,8 @@ def main():
     created = []
     network_created = False
     checks = []
-    tested_files = ("pqtls.py", "tools/lab.py", "tests/test_security.py", "Dockerfile", "sources.lock.json")
+    tested_files = ("pqtls.py", "tools/lab.py", "tests/test_security.py", "Dockerfile", "sources.lock.json",
+                    "tools/build_rootfs.py", "tests/test_runtime.py")
     report = {"version": pqtls.VERSION, "timestamp": datetime.now(timezone.utc).isoformat(),
               "image": args.image, "checks": checks,
               "tested_sources": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()

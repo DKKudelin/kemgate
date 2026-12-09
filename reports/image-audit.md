@@ -1,64 +1,69 @@
 # Reference image dependency audit
 
-Date: 2026-12-09. Runtime: `pq-tls:0.3.1`, Linux/amd64.
-Image ID: `sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386`.
+Date: 2026-12-09. Runtime: `pq-tls:0.4.0`, Linux/amd64.
+Image ID: `sha256:ea22ebdab08094bc087f7749eb79db1bbde1ba6f4576da80ea724f28e3d857b0`.
 
-## Method
+## Method and coverage
 
 Syft 1.57.2 generated the [CycloneDX inventory](reference/sbom.cdx.json).
-It includes both the distribution OpenSSL and `/opt/pqtls` OpenSSL 3.5.10.
-Trivy 0.77.0 scanned installed Debian OS packages directly from the image,
-using the database updated 2026-12-09 at 07:28 UTC. All severities were included;
-no findings were ignored. Raw data and file hashes are in
-[audit.json](reference/audit.json) and [os-vulnerabilities.json](reference/os-vulnerabilities.json).
+Trivy 0.77.0 scanned Debian OS-package metadata directly from the image,
+using its database updated 2026-12-09 at 07:28 UTC. All severities are retained;
+no ignore file or status suppression was used. [Audit metadata](reference/audit.json)
+records timestamps, image identity, coverage checks, and file hashes.
 
-Reproduce with the named tool versions installed:
+The scratch runtime contains 71 regular files and 9 ELF files,
+with 15,551,208 bytes in regular-file contents (excluding directories/tar overhead).
+[Filesystem verification](reference/runtime.json) checks actual copied bytes and
+provenance. Original package/version/copyright metadata is retained for the
+copied subsets of nine Debian packages, not complete package installations.
+The custom OpenSSL 3.5.10 is independently detected in the SBOM.
+
+The audit fails if an expected package is absent from the scanner inventory
+or the source-built OpenSSL is absent from the SBOM. The OS scan alone does
+not provide complete coverage of source-built software. Upstream OpenSSL/Nginx
+advisories and application-specific reachability still require review.
+
+## Reproduction
 
 ```bash
-syft scan docker:pq-tls:0.3.1 --output cyclonedx-json=reports/sbom.cdx.json
-trivy image --pkg-types os --scanners vuln --format json \
-  --output reports/os-vulnerabilities.json pq-tls:0.3.1
+python3 tools/install_audit_tools.py
+python3 tools/audit_image.py --image pq-tls:0.4.0 \
+  --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
+  --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```
 
-The OS scan does not establish coverage of arbitrary source-built libraries.
-The separate OpenSSL installation is recorded in the SBOM and reviewed against
-upstream advisories. A Trivy scan of the third-party SBOM gave different coverage
-and is not used for the counts below. The direct image scan is the reference.
+The Linux/amd64 audit-tool archives are SHA-256-pinned in sources.lock.json.
+CI uses this same inventory/OS-scan gate after building and testing its own image.
 
-## Remediation performed
+## Changes from 0.3.1
 
-The first direct scan of the unmodified distribution base reported 1 Critical
-and 73 High package/advisory entries, including available fixes. The reference
-build now applies available distribution upgrades, including libc and the
-distribution OpenSSL 3.5.10. It removes unused curl, libxml2, libxslt, njs,
-and image-filter modules plus orphaned dependencies.
+The prior image retained a broad Debian runtime. Version 0.4 copies Nginx,
+OpenSSL, their resolved ELF dependency closure, CA/configuration data, and
+license/provenance metadata into scratch. Shell, package manager, interpreters,
+optional Nginx modules, and unused OS libraries are absent.
 
-The gateway/probe behavior was retested after this runtime change. Custom
-Nginx configurations depending on the removed optional modules are outside
-this reference runtime.
+| OS scan severity | 0.3.1 entries | 0.4.0 entries |
+|---|---:|---:|
+| Critical | 0 | 0 |
+| High | 46 | 0 |
+| Medium | 54 | 1 |
+| Low | 67 | 15 |
+| Unknown | 18 | 6 |
 
-## Remaining findings
+See the [component disposition](../docs/IMAGE-MINIMIZATION.md) for all 11 previous
+High CVEs and the files/packages removed. This is component removal, not a patch
+for those vulnerabilities on other systems or the container host.
 
-| Severity | Package/advisory entries |
-|---|---:|
-| Critical | 0 |
-| High | 46 |
-| Medium | 54 |
-| Low | 67 |
-| Unknown | 18 |
+## Remaining assessment
 
-There are 11 unique High CVE identifiers; repeated entries affect multiple
-binary packages from the same source package. None of the 185 remaining entries
-has a fixed package version listed in this scan. This does not mean they are
-safe, unreachable, false positives, or fully assessed.
+All 22 remaining entries are published in the
+[raw OS scan](reference/os-vulnerabilities.json). None has a fixed version listed
+in this database snapshot. Duplicate entries can refer to the same CVE against
+different package subsets.
 
-High findings include util-linux components, libacl, SQLite, systemd/udev
-libraries, ncurses, and perl-base. Per-CVE reachability/impact disposition
-is unfinished. Running as a non-root user with no capabilities does not
-replace that analysis. The image is **not approved for production** on the
-strength of this report.
-
-Next work is to assess the remaining findings, track distribution fixes, and
-evaluate a smaller runtime without unnecessary OS utilities. Signed provenance
-and an independent security review remain separate tasks. Rebuild and rescan
-before any future image release; the findings are a dated snapshot.
+The Medium OpenSSL finding concerns DTLS and is assessed as unreachable in the
+reference TCP-TLS gateway/probe configuration; the finding is retained. The
+Low/Unknown glibc findings need further per-CVE assessment. A scan without
+High findings does not prove complete safety, absence of embedded code, or
+production readiness. Independent review, signed distribution, and production
+acceptance remain open work.

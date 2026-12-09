@@ -18,11 +18,11 @@
     "golang"
   ],
   "status": "engineering-prototype",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "name_check_date": "2026-12-09",
   "name_check": "No exact public repository-name matches returned by the GitHub repository search API at the time of the check. This does not reserve the name in any account or establish trademark availability.",
   "license": "Apache-2.0",
-  "publication_state": "Public engineering preview source; runtime artifacts are not published by this repository.",
+  "publication_state": "Public engineering preview source with reference runtime and browser trust evidence; binary bundles remain unsigned and are not published as release assets.",
   "name": "kemgate",
   "repository": "https://github.com/DKKudelin/kemgate"
 }

@@ -15,15 +15,22 @@
   },
   "playwright_cli": "@playwright/cli@0.1.25",
   "runtime_package_policy": {
-    "distribution_updates": "apt-get upgrade during build; installed versions are recorded by the reference image SBOM",
-    "removed": [
-      "curl",
-      "libxml2",
-      "libxslt1.1",
-      "nginx-module-image-filter",
-      "nginx-module-njs",
-      "nginx-module-xslt"
-    ],
-    "orphan_dependencies": "apt-get autoremove --purge"
+    "layout": "scratch root filesystem; allowlisted Nginx/OpenSSL ELF closure and CA/configuration data",
+    "distribution_updates": "Applied in runtime-source stage before selecting files",
+    "package_metadata": "Original dpkg status and copyright notices retained for copied file subsets",
+    "provenance": "/usr/share/kemgate/runtime-files.json",
+    "builder_only": "Python, shell, apt and unused libraries remain in build stages"
+  },
+  "audit_tools_linux_amd64": {
+    "syft": {
+      "version": "1.57.2",
+      "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
+      "sha256": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
+    },
+    "trivy": {
+      "version": "0.77.0",
+      "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
+      "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+    }
   }
 }

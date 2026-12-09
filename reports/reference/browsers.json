@@ -1,23 +1,25 @@
 {
   "kind": "browsers",
-  "version": "0.3.1",
-  "timestamp": "2026-12-09T12:16:45.731145+00:00",
-  "image": "pq-tls:0.3.1",
+  "version": "0.4.0",
+  "timestamp": "2026-12-09T14:13:59.506459+00:00",
+  "image": "pq-tls:0.4.0",
   "platform": "Linux/x86_64",
   "passed": true,
   "tested_sources": {
-    "pqtls.py": "3b2938101e97dff3c266be2f1440619089ca6914057eb2644ded9c9d38f4f6e0",
-    "Dockerfile": "5b13f7ce189ec79a58db61abe74076bc3a8bbf9e795693c53ec62a6cf2d2e802",
-    "sources.lock.json": "e94724b6597461708e9c44d15b172ee6ce0042e338505bad07f0d95da45c6b1e",
-    "tools/lab.py": "5789f64e3cc81fcf938963f2c4f8e31c3130ec1fc60ea9be378cbdc85318642d",
-    "tools/fixture.py": "7149b7c41034add88a9db9ad488cfdc8cd9ad13a68f7f52f7d5b5f41ad2f527b",
-    "tools/experiments.py": "b61ab4ada306430408624857e6d802fd44bbc0ad61b8fbc81aaa20bfd901003a",
+    "pqtls.py": "ac62bdc7be67b59dad9c6e3f0a2ff5c15daeae1751dd213dbaeb5063f61fd4fc",
+    "Dockerfile": "4cd620d0fe72f5a91cb9dff395aec78fc131c6d65c34dab338198dbb31d55d9f",
+    "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
+    "tools/lab.py": "6590f4c4f4aa4610fcd933f6895dd32e51e438cfe306a8e8631a9d38211f7e03",
+    "tools/fixture.py": "b1c566061629efd152406c249dbae0f8268ff4f5fb567bf4d2d02fedd58c69b1",
+    "tools/experiments.py": "0afed50d926317b3c76e00f1042c50277bc072292d28f18215636c1eda7fc9aa",
     "tools/browser-check.js": "fe19358e8ad0f59d2d72c6acffd199df998c92c4b50523e073f40d798435a0b5",
     "tools/loadclient/main.go": "309da208c68ae56c57a4e5daaf70f9f5dd3c2ae886a0b059e3f5841fd6234a58",
     "tools/loadclient/go.mod": "1613d0d6a15dbf66d4d9d816af15cd0c103512730af09f8747c07ce8932ba026",
-    ".go-version": "46240ddea73b23b6d251d0dd329ec94193ace21ec29e4de47c99679f47067b3d"
+    ".go-version": "46240ddea73b23b6d251d0dd329ec94193ace21ec29e4de47c99679f47067b3d",
+    "tools/build_rootfs.py": "63ecf15e000066725fde20802d065c78f2bbd0311be12259e6b5e1b0e28a0fef",
+    "tools/browser-trust-check.js": "07b305229b8f0a64da63c1a2e8984a6bc7d3640b3601bc6833b8cb8daad9ed62"
   },
-  "image_id": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386",
+  "image_id": "sha256:ea22ebdab08094bc087f7749eb79db1bbde1ba6f4576da80ea724f28e3d857b0",
   "browsers": [
     {
       "executed": true,
@@ -32,8 +34,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796818605,
-            "validTo": 1796991405
+            "validFrom": 1796825639,
+            "validTo": 1796998439
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -47,8 +49,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796818605,
-            "validTo": 1796991405
+            "validFrom": 1796825639,
+            "validTo": 1796998439
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -72,8 +74,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796818605,
-            "validTo": 1796991405
+            "validFrom": 1796825639,
+            "validTo": 1796998439
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -87,8 +89,8 @@
             "issuer": "PQ TLS disposable test CA",
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796818605,
-            "validTo": 1796991405
+            "validFrom": 1796825639,
+            "validTo": 1796998439
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -111,8 +113,8 @@
           "securityDetails": {
             "protocol": "TLS 1.3",
             "subjectName": "pqtls.test",
-            "validFrom": 1796818605,
-            "validTo": 1796991405
+            "validFrom": 1796825639,
+            "validTo": 1796998439
           },
           "backendGroup": "X25519MLKEM768",
           "backendProtocol": "TLSv1.3"
@@ -132,6 +134,56 @@
   "group_evidence": "Temporary gateway response headers generated from its own $ssl_curve; backend JSON from controlled origin",
   "scope": "Installed Chrome plus Playwright Firefox/WebKit on Linux; not a Safari/iOS or full release-channel matrix",
   "playwright_cli": "0.1.25",
+  "trusted_browser": {
+    "executed": true,
+    "browser": "firefox",
+    "version": "159.0",
+    "ignore_https_errors": false,
+    "trust_anchor": "Disposable private CA in isolated Firefox policy/profile",
+    "cases": [
+      {
+        "profile": "compat",
+        "status": 200,
+        "group": "X25519MLKEM768",
+        "protocol": "TLSv1.3",
+        "securityDetails": {
+          "issuer": "PQ TLS disposable test CA",
+          "protocol": "TLS 1.3",
+          "subjectName": "pqtls.test",
+          "validFrom": 1796825639,
+          "validTo": 1796998439
+        },
+        "backendGroup": "X25519MLKEM768",
+        "backendProtocol": "TLSv1.3"
+      },
+      {
+        "profile": "strict",
+        "status": 200,
+        "group": "X25519MLKEM768",
+        "protocol": "TLSv1.3",
+        "securityDetails": {
+          "issuer": "PQ TLS disposable test CA",
+          "protocol": "TLS 1.3",
+          "subjectName": "pqtls.test",
+          "validFrom": 1796825639,
+          "validTo": 1796998439
+        },
+        "backendGroup": "X25519MLKEM768",
+        "backendProtocol": "TLSv1.3"
+      }
+    ],
+    "negative": {
+      "untrusted_issuer": {
+        "rejected": true,
+        "error": "page.goto: SEC_ERROR_UNKNOWN_ISSUER"
+      },
+      "wrong_hostname": {
+        "rejected": true,
+        "error": "page.goto: SSL_ERROR_BAD_CERT_DOMAIN"
+      }
+    },
+    "evidence_consistent": true
+  },
   "cleanup_ok": true,
   "cleanup_errors": []
 }

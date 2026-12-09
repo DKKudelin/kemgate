@@ -1,10 +1,12 @@
 {
-  "checked_at": "2026-12-09",
-  "runtime_image": "pq-tls:0.3.1",
-  "inspected_image_id": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386",
+  "checked_at": "2026-12-09T14:18:56.375796+00:00",
+  "version": "0.4.0",
+  "runtime_image": "pq-tls:0.4.0",
+  "inspected_image_id": "sha256:ea22ebdab08094bc087f7749eb79db1bbde1ba6f4576da80ea724f28e3d857b0",
+  "scanned_image_id": "sha256:ea22ebdab08094bc087f7749eb79db1bbde1ba6f4576da80ea724f28e3d857b0",
   "tools": {
-    "syft": "1.57.2",
-    "trivy": "0.77.0"
+    "syft": "syft 1.57.2",
+    "trivy": "Version: 0.77.0"
   },
   "database": {
     "Version": 2,
@@ -12,32 +14,33 @@
     "UpdatedAt": "2026-12-09T07:28:19.76672458Z",
     "DownloadedAt": "2026-12-09T12:04:17.903785241Z"
   },
-  "scope": "Direct installed Debian OS-package scan; all severities, no ignore file; source-built OpenSSL tracked separately in SBOM and upstream review",
+  "coverage": {
+    "debian_package_subsets": [
+      "base-files",
+      "ca-certificates",
+      "libc-bin",
+      "libc6",
+      "libcrypt1",
+      "libpcre2-8-0",
+      "nginx",
+      "openssl",
+      "zlib1g"
+    ],
+    "source_built_openssl_detected": true,
+    "scope": "OS scan covers Debian file subsets; source-built OpenSSL recorded in SBOM and reviewed separately"
+  },
+  "finding_entries": 22,
   "findings_by_severity": {
-    "LOW": 67,
-    "HIGH": 46,
-    "MEDIUM": 54,
-    "UNKNOWN": 18
+    "LOW": 15,
+    "UNKNOWN": 6,
+    "MEDIUM": 1
   },
-  "finding_entries": 185,
   "fixable_entries": 0,
-  "unique_high_or_critical_ids": [
-    "CVE-2025-69720",
-    "CVE-2026-119373",
-    "CVE-2026-119374",
-    "CVE-2026-119379",
-    "CVE-2026-16742",
-    "CVE-2026-54369",
-    "CVE-2026-76642",
-    "CVE-2026-78408",
-    "CVE-2026-78409",
-    "CVE-2026-78410",
-    "CVE-2026-9538"
-  ],
+  "unique_high_or_critical_ids": [],
   "files": {
-    "os-vulnerabilities.json": "e986a09f7e6bd3f45bd01cb7afcff4ab3abaae766db38630b73ac3cb20547d74",
-    "sbom.cdx.json": "643d91827af90aa5fd436f2be2ee4fe9922f1a13cc2aa798a381f3ddc78c3a87"
+    "runtime.json": "f340d0307930926e5e63e83d1233bac00685af42973543da4a02036eb26851d6",
+    "sbom.cdx.json": "5fb3f632fa4d1b7983edf0a9554520bf7783e8d542cfce99d09a4884b1b09d40",
+    "os-vulnerabilities.json": "a4816fc265837738da619f109aa7559d2c054dbb82f633c23e4804dbb2276e84"
   },
-  "production_approval": false,
-  "scanned_image_id": "sha256:3f7f4b1326babd37548c6a843b334c511db0d7bf8dd2f5bedb64d004e34f4386"
+  "production_approval": false
 }

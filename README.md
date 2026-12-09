@@ -10,7 +10,7 @@ post-quantum key exchange into existing HTTPS deployments. It combines Nginx
 and OpenSSL with configuration generation, authenticated TLS probes, isolated
 integration tests, bounded benchmarks, and browser compatibility checks.
 
-**Status: engineering prototype, v0.3.1.** Use it to evaluate a migration and
+**Status: engineering prototype, v0.4.0.** Use it to evaluate a migration and
 run a controlled pilot. Production acceptance and an independent security
 review remain open work.
 
@@ -39,6 +39,7 @@ cd kemgate
 make build
 make test
 make doctor
+make runtime-check
 make lab
 ```
 
@@ -78,7 +79,7 @@ The gateway can read the application traffic; this is hop-by-hop TLS.
 python3 pqtls.py probe \
   --connect example.com:443 \
   --server-name example.com \
-  --client-image pq-tls:0.3.1
+  --client-image pq-tls:0.4.0
 ```
 
 For a private CA, add `--ca-file /absolute/path/ca.pem`. The probe requests
@@ -112,6 +113,7 @@ for container mounts, private-key permissions, backend TLS, and rollback.
 
 ```bash
 make check        # Python tests, Go tests/vet, public-file and lock consistency checks
+make runtime-check # Export the image and verify copied files, hashes and ELF provenance
 make lab          # Actual authenticated TLS handshakes and failure cases
 make benchmark    # Requires Go 1.26.12+; bounded local measurements
 make browsers     # Requires Node/npm and separately installed browser engines
@@ -126,8 +128,11 @@ See [benchmark results](reports/benchmark.md), [browser results](reports/browser
 and the [reference evidence directory](reports/reference/README.md). Measurements
 are local, CPU-limited, small-response tests, not production capacity promises.
 Linux Playwright WebKit results do not establish Safari/macOS/iOS support.
-Browser transport checks currently use a temporary test-certificate exception;
-positive browser trust validation is an open task.
+The three-engine transport matrix uses a temporary test-certificate exception.
+A separate Firefox phase installs a disposable private CA into an isolated
+profile and verifies both profiles, unknown-issuer rejection, and wrong-hostname
+rejection with certificate validation enabled. Public WebPKI and equivalent
+Chrome/WebKit trust checks remain open work.
 
 ## Current boundaries
 
@@ -137,14 +142,16 @@ positive browser trust validation is an open task.
 - WebSocket, gRPC, HTTP/3, mTLS, ACME automation, and certificate rotation are outside the current MVP.
 - Independent security review, complete vulnerability disposition, signed distribution, WAN/packet-loss tests,
   and production acceptance remain on the [roadmap](ROADMAP.md).
-- Base-distribution libraries remain alongside the separate OpenSSL runtime;
-  both need tracking and updates. Optional XSLT, njs, and image-filter modules
-  are removed from the reference runtime.
+- The final image uses scratch plus a file allowlist: Nginx, OpenSSL, their ELF
+  dependencies, CA/configuration data, and provenance/license metadata. It has
+  no shell or package manager. Optional dynamic Nginx modules are not included.
 
 A reference [SBOM and image audit](reports/image-audit.md) are included.
-After applying available updates and removing unused modules, the dated OS scan
-still reports 46 High entries (11 distinct CVEs), with no listed fixed versions.
-Their impact is not fully assessed. The image is not approved for production.
+The dated OS scan reports 0 Critical/High entries, 1 Medium, 15 Low and 6 Unknown.
+The [minimization assessment](docs/IMAGE-MINIMIZATION.md) accounts for the previous
+High findings and the actual files removed. Package metadata is retained for
+the copied file subsets, and the audit rejects incomplete scanner inventories.
+These results do not constitute production approval or a complete vulnerability assessment.
 
 ## Standards and contributing
 

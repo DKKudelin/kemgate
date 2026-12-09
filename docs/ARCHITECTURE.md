@@ -16,10 +16,16 @@ flowchart LR
 
 The Dockerfile pins the official Nginx base by digest. It builds OpenSSL from
 a SHA-256-checked source archive into `/opt/pqtls`. `LD_LIBRARY_PATH` directs
-the Nginx binary and OpenSSL CLI to those libraries. Distribution libraries
-remain present; the base image's package database alone does not describe the
-separate OpenSSL installation. Updating the base and updating OpenSSL are
-distinct maintenance tasks.
+the Nginx binary and OpenSSL CLI to those libraries. A separate assembly stage
+copies their ELF dependency closure and required CA/configuration files into
+a scratch image. It retains package/version and copyright metadata only for
+the copied file subsets. The distro OpenSSL executable/libraries, shell,
+package manager, and optional Nginx modules are not copied.
+
+`/usr/share/kemgate/runtime-files.json` records each copied file's SHA-256,
+source path, and package owner. `make runtime-check` independently exports the
+image, verifies that manifest, and rejects untracked ELF files and forbidden
+utilities. The source-built OpenSSL is recorded separately in the inventory.
 
 The reference containers use UID 10001, read-only root filesystems, no Linux
 capabilities, explicit CPU/memory/PID limits, and writable temporary storage.
@@ -71,4 +77,10 @@ This temporary fixture behavior is separate from the normal gateway renderer.
 Browser experiments use temporary diagnostic headers from the controlled gateway,
 an exact-destination loopback CONNECT proxy, and isolated contexts. Transport
 checks temporarily ignore the test CA, with a separate negative trust check.
-Those checks do not establish positive browser trust or Safari compatibility.
+Separately, a new Firefox process imports the temporary private CA using a
+per-process policy file. Its isolated profile uses normal certificate validation
+for both policies and rejects a different issuer and certificate hostname.
+This establishes private-CA trust in that Firefox build, not public WebPKI or
+Safari compatibility. The system trust store is not modified.
+See [Playwright launch configuration](https://playwright.dev/docs/api/class-browsertype)
+and [Firefox certificate policy](https://firefox-admin-docs.mozilla.org/reference/policies/certificates/).

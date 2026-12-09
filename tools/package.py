@@ -15,16 +15,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pqtls  # noqa: E402
+from runtime_check import SOURCE_FILES as RUNTIME_SOURCE_FILES
 
 FILES = [
     "README.md", "README.ru.md", "SPEC.md", "Dockerfile", ".dockerignore", ".gitignore", "Makefile",
     "LICENSE", "NOTICE", "THIRD_PARTY.md", "SECURITY.md", "CONTRIBUTING.md", "ROADMAP.md", "CHANGELOG.md",
     ".go-version", "tools/loadclient/go.mod", "tools/check_publication.py",
+    "tools/build_rootfs.py", "tools/runtime_check.py", "tools/audit_image.py", "tools/install_audit_tools.py",
+    "tests/test_runtime.py",
+    "tools/browser-trust-check.js", "reports/reference/runtime.json", "reports/runtime.json",
+    "docs/IMAGE-MINIMIZATION.md",
     "docs/ARCHITECTURE.md", "docs/OPERATIONS.md", "docs/DEPENDENCIES.md", "docs/RELEASING.md",
     "reports/reference/README.md", "reports/reference/lab.json", "reports/reference/benchmark.json",
     "reports/reference/browsers.json",
     "reports/image-audit.md", "reports/reference/sbom.cdx.json",
     "reports/reference/os-vulnerabilities.json", "reports/reference/audit.json",
+    "reports/reference/host-environment.json",
     "sources.lock.json", "pqtls.py", "tools/lab.py", "tools/package.py",
     "tests/test_security.py", "examples/compat.conf", "examples/strict.conf",
     "tests/test_experiments.py", "tests/test_publication.py", "tools/fixture.py", "tools/experiments.py",
@@ -54,7 +60,8 @@ def main():
     if not evidence.get("passed") or not evidence.get("cleanup_ok"):
         raise SystemExit("A successful lab report is required before packaging")
     tested_sources = evidence.get("tested_sources", {})
-    required = {"pqtls.py", "tools/lab.py", "tests/test_security.py", "Dockerfile", "sources.lock.json"}
+    required = {"pqtls.py", "tools/lab.py", "tests/test_security.py", "Dockerfile", "sources.lock.json",
+                "tools/build_rootfs.py", "tests/test_runtime.py"}
     if set(tested_sources) != required or any(sha256(ROOT / name) != digest
                                               for name, digest in tested_sources.items()):
         raise SystemExit("The implementation changed since the lab report; rerun the lab")
@@ -63,14 +70,21 @@ def main():
         raise SystemExit("The current image differs from the image tested in the lab")
     audit = json.loads((ROOT / "reports/reference/audit.json").read_text())
     if (audit.get("inspected_image_id") != image["Id"]
-            or set(audit.get("files", {})) != {"sbom.cdx.json", "os-vulnerabilities.json"}):
+            or set(audit.get("files", {})) != {"sbom.cdx.json", "os-vulnerabilities.json", "runtime.json"}):
         raise SystemExit("The image audit is for a different runtime; regenerate it")
     if any(sha256(ROOT / "reports/reference" / name) != digest
            for name, digest in audit.get("files", {}).items()):
         raise SystemExit("The image audit files changed after the recorded scan")
+    runtime = json.loads((ROOT / "reports/reference/runtime.json").read_text())
+    if (not runtime.get("passed") or not runtime.get("cleanup_ok")
+            or runtime.get("image_id") != image["Id"]
+            or set(runtime.get("tested_sources", {})) != set(RUNTIME_SOURCE_FILES)
+            or any(sha256(ROOT / name) != digest for name, digest in runtime["tested_sources"].items())):
+        raise SystemExit("Runtime provenance evidence is stale; rerun the image audit")
     experiment_sources = {"pqtls.py", "Dockerfile", "sources.lock.json", "tools/lab.py", "tools/fixture.py",
                           "tools/experiments.py", "tools/browser-check.js", "tools/loadclient/main.go",
-                          "tools/loadclient/go.mod", ".go-version"}
+                          "tools/loadclient/go.mod", ".go-version", "tools/build_rootfs.py",
+                          "tools/browser-trust-check.js"}
     for kind in ("benchmark", "browsers"):
         measured = json.loads((ROOT / f"reports/{kind}.json").read_text())
         if not measured.get("passed") or not measured.get("cleanup_ok") or measured.get("image_id") != image["Id"]:
@@ -84,6 +98,9 @@ def main():
             cases = measured.get("cases", [])
             if len(cases) < 36 or any(not case.get("passed") or case.get("successful_requests", 0) < 200 for case in cases):
                 raise SystemExit("Packaging requires at least 36 successful benchmark runs with 200+ requests each")
+        elif not (measured.get("trusted_browser", {}).get("evidence_consistent")
+                  and measured["trusted_browser"].get("ignore_https_errors") is False):
+            raise SystemExit("Packaging requires Firefox certificate trust evidence without verification exceptions")
     args.output.mkdir(parents=True, exist_ok=True)
     archive = args.output.resolve() / f"pq-tls-{pqtls.VERSION}-prototype.tar.gz"
     if archive.exists() or archive.with_name(archive.name + ".sha256").exists():

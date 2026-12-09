@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 — Minimal runtime and authenticated browser checks
+
+- Assemble a scratch runtime from Nginx/OpenSSL's ELF dependency closure, CA data,
+  and explicit configuration files, preserving file hashes, package provenance, and notices.
+- Independently verify the exported image and reject untracked ELF/utility files.
+- Add reproducible Syft/Trivy auditing with inventory coverage checks and a CI
+  gate for High/Critical OS findings. Keep all findings visible in the report.
+- Add isolated Firefox private-CA validation with certificate verification enabled,
+  including rejection of an unknown issuer and a wrong certificate hostname.
+- Bind the new build and browser test sources into recorded release evidence.
+
 ## 0.3.1 — Consistent loopback policy
 
 - Define the plain HTTP allowlist explicitly as IPv4 127.0.0.0/8 and IPv6 ::1.

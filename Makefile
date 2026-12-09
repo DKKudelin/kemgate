@@ -1,7 +1,7 @@
-IMAGE ?= pq-tls:0.3.1
+IMAGE ?= pq-tls:0.4.0
 GO ?= go
 
-.PHONY: build test test-client check lab doctor package benchmark browsers
+.PHONY: build test test-client check runtime-check audit lab doctor package benchmark browsers
 build:
 	docker build --build-arg BUILD_JOBS=2 -t $(IMAGE) .
 test:
@@ -11,6 +11,10 @@ test-client:
 	GOMAXPROCS=2 GOTOOLCHAIN=local $(GO) -C tools/loadclient vet ./...
 check: test test-client
 	python3 tools/check_publication.py
+runtime-check:
+	python3 tools/runtime_check.py --image $(IMAGE)
+audit:
+	python3 tools/audit_image.py --image $(IMAGE) --fail-on HIGH,CRITICAL
 lab:
 	python3 tools/lab.py --image $(IMAGE) --report reports/lab.json
 doctor:

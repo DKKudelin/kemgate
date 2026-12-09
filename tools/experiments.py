@@ -31,7 +31,8 @@ def sha(path):
 
 SOURCE_FILES = ["pqtls.py", "Dockerfile", "sources.lock.json", "tools/lab.py", "tools/fixture.py",
                 "tools/experiments.py", "tools/browser-check.js", "tools/loadclient/main.go",
-                "tools/loadclient/go.mod", ".go-version"]
+                "tools/loadclient/go.mod", ".go-version", "tools/build_rootfs.py",
+                "tools/browser-trust-check.js"]
 
 
 def browser_result(value, depth=0):
@@ -168,7 +169,9 @@ class Proxy(socketserver.ThreadingTCPServer):
 
 def browsers(stack, args, report):
     proxy = Proxy({"pqtls.test:8443": (stack.ip("compat"), 8443),
-                   "pqtls.test:9443": (stack.ip("strict"), 8443)})
+                   "pqtls.test:9443": (stack.ip("strict"), 8443),
+                   "pqtls.test:10443": (stack.container_ip(stack.untrusted_name), 8443),
+                   "wrong.pqtls.test:11443": (stack.container_ip(stack.origin_name), 8443)})
     worker = threading.Thread(target=proxy.serve_forever, daemon=True)
     worker.start()
     proxy_url = "http://127.0.0.1:" + str(proxy.server_address[1])
@@ -181,9 +184,9 @@ def browsers(stack, args, report):
     out.mkdir(parents=True, exist_ok=True)
     report["playwright_cli"] = subprocess.check_output(base + ["--version"], text=True, timeout=30).strip()
 
-    def cli(session, command, timeout=45):
+    def cli(session, command, timeout=45, env=None):
         process = subprocess.run(base + ["-s=" + session, *command, "--json"],
-                                 cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+                                 cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
         try:
             value = json.loads(process.stdout)
         except json.JSONDecodeError:
@@ -229,6 +232,40 @@ def browsers(stack, args, report):
                     cli(session, ["close"])
                 except Exception:
                     report.setdefault("browser_cleanup_errors", []).append(session)
+
+        # Firefox's Playwright build supports a per-process policy file. The CA
+        # is imported only into its temporary profile, never a host trust store.
+        session = stack.prefix + "-firefox-trusted"
+        policies = stack.directory / "firefox-policies.json"
+        policies.write_text(json.dumps({"policies": {"Certificates": {
+            "ImportEnterpriseRoots": False, "Install": [str(stack.directory / "ca.pem")],
+        }}}))
+        trusted_config = stack.directory / "firefox-trusted-cli.json"
+        trusted_config.write_text(json.dumps({
+            "browser": {"browserName": "firefox", "isolated": True,
+                        "launchOptions": {"headless": True, "proxy": {"server": proxy_url}},
+                        "contextOptions": {"ignoreHTTPSErrors": False}},
+            "outputDir": str(out / "firefox-trusted"), "outputMode": "stdout",
+        }))
+        environment = dict(os.environ, PLAYWRIGHT_FIREFOX_POLICIES_JSON=str(policies))
+        try:
+            cli(session, ["open", "about:blank", "--config", str(trusted_config), "--browser", "firefox"],
+                env=environment)
+            observation = cli(session, ["run-code", "--filename", str(ROOT / "tools/browser-trust-check.js")],
+                              timeout=60, env=environment)
+            result = browser_result(observation)
+            if result is None:
+                raise RuntimeError("Missing trusted-browser evidence")
+            report["trusted_browser"] = result
+            print(f"TRUSTED firefox {result.get('version')}: "
+                  f"{'PASS' if result.get('evidence_consistent') else 'FAIL'}", flush=True)
+        except Exception as exc:
+            report["trusted_browser"] = {"executed": False, "error": str(exc)}
+        finally:
+            try:
+                cli(session, ["close"], env=environment)
+            except Exception:
+                report.setdefault("browser_cleanup_errors", []).append(session)
     finally:
         proxy.stopping.set()
         proxy.shutdown()
@@ -237,6 +274,9 @@ def browsers(stack, args, report):
     report["passed"] = (
         len(report["browsers"]) == 3 and not report.get("browser_cleanup_errors")
         and all(browser.get("executed") and browser.get("evidence_consistent") for browser in report["browsers"])
+        and report.get("trusted_browser", {}).get("executed")
+        and report["trusted_browser"].get("evidence_consistent")
+        and report["trusted_browser"].get("ignore_https_errors") is False
     )
 
 
@@ -275,6 +315,12 @@ def write_summary(report, output):
         lines += ["", "Firefox и WebKit — сборки Playwright. WebKit на Linux не подтверждает совместимость Safari, iOS или macOS.",
                   "HTTP/2/3 и реальные мобильные устройства в этот прогон не входят. Сертификаты остаются классическими ECDSA.",
                   "Ошибка strict у клиента без PQ считается наблюдаемым ограничением совместимости, а не поводом включать fallback."]
+        trusted = report.get("trusted_browser", {})
+        lines += ["", "## Отдельная проверка доверия Firefox", "",
+                  "Временный частный УЦ установлен только в отдельный временный профиль Firefox; ignoreHTTPSErrors=false.",
+                  "Проверяются compat/strict с валидной цепочкой, отказ для неизвестного УЦ и неверного имени.",
+                  "Результат: " + ("Подтверждено" if trusted.get("evidence_consistent") else "Не подтверждено") + ".",
+                  "Это проверка частного УЦ; публичная WebPKI, Chrome/WebKit без исключений и Safari ещё требуют своих испытаний."]
     output.with_suffix(".md").write_text("\n".join(lines) + "\n")
 
 
@@ -296,7 +342,7 @@ def main():
               "tested_sources": {name: sha(ROOT / name) for name in SOURCE_FILES}}
     stack = None
     try:
-        stack = Stack(args.image, close_backend=args.kind == "benchmark")
+        stack = Stack(args.image, close_backend=args.kind == "benchmark", include_untrusted=args.kind == "browsers")
         with stack:
             report["image_id"] = stack.image_id
             (benchmark if args.kind == "benchmark" else browsers)(stack, args, report)

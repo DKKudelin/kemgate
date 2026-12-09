@@ -13,6 +13,8 @@ copies are kept here so public measurement claims can be examined.
 - [Linux browser matrix](browsers.json)
 - [CycloneDX inventory](sbom.cdx.json)
 - [Direct image OS-package scan](os-vulnerabilities.json) and [audit metadata](audit.json)
+- [Exported filesystem and provenance verification](runtime.json)
+- [Host CPU contention sample during the benchmark](host-environment.json)
 
 See the [image audit summary](../image-audit.md) for unresolved findings and scope.
 

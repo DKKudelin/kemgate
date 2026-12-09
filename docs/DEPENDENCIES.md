@@ -48,9 +48,30 @@ XML/XSLT, njs, and image-filter modules and their orphan dependencies. Apt packa
 come from signed repositories and are not snapshot-pinned. Browser engine
 installation has separate state. Byte-for-byte reproducible builds are not claimed.
 
-The base Debian/OpenSSL packages remain in the image alongside `/opt/pqtls`.
-`dpkg-query` identifies distribution packages, while sources.lock.json identifies
-the source-built OpenSSL. A full SBOM must include both; the source lock alone
-is not an OS SBOM. The dated reference inventory and OS scan are published in reports/reference/.
+The final scratch image contains a file subset from nine Debian packages and
+the source-built OpenSSL. Its sparse dpkg status metadata describes provenance
+for those files, not complete package installations. The Debian OpenSSL package
+contributes configuration and copyright data; its executables/libraries are not
+copied. The custom OpenSSL is independently detected in the CycloneDX inventory.
+`make runtime-check` verifies actual file bytes and provenance; `audit_image.py`
+rejects an OS scan that omits an expected package or an SBOM missing the custom
+OpenSSL. The dated inventory and scan are published in reports/reference/.
 Completeness of component coverage, per-CVE disposition, and signed provenance
 remain release-supply-chain work on the roadmap.
+
+## Reproduce the reference audit
+
+The optional Syft/Trivy Linux/amd64 archives are checksum-pinned in sources.lock.json.
+They are host/CI audit tools, outside the gateway runtime and offline bundle:
+
+```bash
+python3 tools/install_audit_tools.py
+python3 tools/audit_image.py --image pq-tls:0.4.0 \
+  --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
+  --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
+```
+
+The report records the scanner DB timestamp and does not suppress findings.
+CI runs the same OS vulnerability gate after the actual TLS lab. This gate is
+not a complete analysis of source-built software or a substitute for reviewing
+OpenSSL/Nginx upstream advisories and application-specific reachability.

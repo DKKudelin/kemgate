@@ -11,13 +11,17 @@ milestone is a reproducible engineering preview of a PQ TLS migration toolkit.
 - [x] Source publication checks and least-privilege GitHub CI definitions.
 - [x] Authenticated frontend/backend TLS lab and browser/load experiment tooling.
 - [x] Reference CycloneDX inventory and direct OS-package scan with published findings.
-- [ ] Observe the initial GitHub Actions run on the public repository.
+- [x] Observe the initial GitHub Actions run on the public repository.
 - [ ] Enable the repository's private vulnerability reporting.
 
 ## Next — Pilot readiness
 
-- Positive browser certificate validation without verification exceptions;
-  Safari/macOS/iOS and managed application clients.
+- [x] File-allowlisted runtime and independently verified ELF provenance.
+- [x] Positive Firefox private-CA validation without verification exceptions,
+  with unknown-issuer and wrong-hostname negative controls.
+- [x] Reproducible image audit with scanner-coverage checks and a CI OS vulnerability gate.
+- Public WebPKI, equivalent Chrome/WebKit trust checks, Safari/macOS/iOS,
+  and managed application clients.
 - TLS resumption with explicit evidence of original key exchange, lifetime,
   key rotation, and performance tradeoffs; keep 0-RTT disabled until reviewed.
 - Certificate renewal and rotation, health checks, graceful reload, and rollback.

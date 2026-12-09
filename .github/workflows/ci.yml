@@ -68,7 +68,7 @@ jobs:
       - run: make bin/pqtls-loadclient
 
   tls:
-    name: Runtime build and authenticated TLS lab
+    name: Runtime, TLS lab, and OS audit
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -79,13 +79,26 @@ jobs:
         with:
           python-version: '3.14'
       - run: make build
+      - run: make runtime-check
       - run: make doctor
       - run: make lab
+      - name: Install pinned audit tools
+        run: python3 tools/install_audit_tools.py
+      - name: Inventory and OS vulnerability gate
+        run: |
+          python3 tools/audit_image.py \
+            --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
+            --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
       - name: Save TLS evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: tls-lab-evidence
-          path: reports/lab.json
+          path: |
+            reports/lab.json
+            reports/runtime.json
+            reports/audit.json
+            reports/sbom.cdx.json
+            reports/os-vulnerabilities.json
           if-no-files-found: warn
           retention-days: 14

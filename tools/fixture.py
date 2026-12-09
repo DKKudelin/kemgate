@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Stack:
-    def __init__(self, image, *, close_backend=False):
+    def __init__(self, image, *, close_backend=False, include_untrusted=False):
         self.image_id = run(["docker", "image", "inspect", "--format", "{{.Id}}", image])
         self.image = image
         self.prefix = "pqtls-exp-" + uuid.uuid4().hex[:12]
@@ -25,6 +25,7 @@ class Stack:
         self.network_created = False
         self.temp = None
         self.close_backend = close_backend
+        self.include_untrusted = include_untrusted
 
     def __enter__(self):
         runtime = ROOT / ".runtime"
@@ -41,6 +42,10 @@ class Stack:
                 '"connection_requests":$connection_requests,"session_reused":"$ssl_session_reused","forwarded_for":',
             )
             self.start(origin, observed_origin, "origin")
+            self.origin_name = origin
+            if self.include_untrusted:
+                self.untrusted_name = self.prefix + "-untrusted"
+                self.start(self.untrusted_name, origin_config(), "untrusted")
             for profile in ("compat", "strict"):
                 name = self.prefix + "-" + profile
                 config = pqtls.render_gateway(
@@ -90,6 +95,9 @@ class Stack:
 
     def ip(self, profile):
         name = self.targets[profile].rsplit(":", 1)[0]
+        return self.container_ip(name)
+
+    def container_ip(self, name):
         return self.details[name]["NetworkSettings"]["Networks"][self.network]["IPAddress"]
 
     def resources(self):
