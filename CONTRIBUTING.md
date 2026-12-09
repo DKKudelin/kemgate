@@ -7,17 +7,20 @@ and [security boundaries](SECURITY.md) before changing TLS behavior.
 ## Development
 
 Use Linux, Python 3.11+, Docker Engine, and Go 1.26.12 or newer for the optional
-load client. Commands run from the repository root:
+load and certificate-health clients. Commands run from the repository root:
 
 ```bash
 make check
 make build
 make lab
+make bin/pqtls-healthcheck
+sudo python3 tools/rotation_lab.py
 ```
 
 Python uses only the standard library. The Go module also has no third-party
 modules. Keep those dependency surfaces small. GitHub CI runs Python tests,
-Go tests/vet, source publication checks, a runtime build, and the real TLS lab.
+Go tests/vet, source publication checks, a runtime build, the real TLS lab,
+and the certificate rotation/recovery lab with temporary group-restricted key copies.
 Performance and browser experiments run separately on a prepared host.
 
 For a TLS policy change, include a real handshake test and appropriate failure

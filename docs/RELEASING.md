@@ -13,6 +13,8 @@ make build
 make doctor
 make runtime-check
 make lab
+make bin/pqtls-healthcheck
+sudo python3 tools/rotation_lab.py
 git diff --check
 ```
 
@@ -40,12 +42,13 @@ make browsers
 make package
 ```
 
-Packaging requires successful lab, browser, and at least 36 load runs with
+Packaging requires successful TLS/rotation labs, browser, and at least 36 load runs with
 200+ measured requests each, identical image IDs, matching tested-source hashes,
-and the measured load binary. It includes an explicit file list plus notices;
+and the measured load/health binaries. Rotation evidence must match the current
+tool, tests, client binary and runtime image. It includes an explicit file list plus notices;
 temporary keys and runtime state are excluded.
 
-The output is `dist/pq-tls-0.4.0-prototype.tar.gz` and an adjacent SHA-256 file.
+The output is `dist/pq-tls-0.5.0-prototype.tar.gz` and an adjacent SHA-256 file.
 Verify SHA256SUMS after extraction and check the archive for unexpected files.
 The generated bundle is unsigned; a checksum from the same untrusted channel
 does not authenticate its publisher. Do not label it a signed or audited release.

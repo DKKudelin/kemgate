@@ -1,7 +1,7 @@
-IMAGE ?= pq-tls:0.4.0
+IMAGE ?= pq-tls:0.5.0
 GO ?= go
 
-.PHONY: build test test-client check runtime-check audit lab doctor package benchmark browsers
+.PHONY: build test test-client check runtime-check audit lab rotation-lab doctor package benchmark browsers
 build:
 	docker build --build-arg BUILD_JOBS=2 -t $(IMAGE) .
 test:
@@ -17,6 +17,8 @@ audit:
 	python3 tools/audit_image.py --image $(IMAGE) --fail-on HIGH,CRITICAL
 lab:
 	python3 tools/lab.py --image $(IMAGE) --report reports/lab.json
+rotation-lab: bin/pqtls-healthcheck
+	python3 tools/rotation_lab.py --image $(IMAGE)
 doctor:
 	python3 pqtls.py doctor --client-image $(IMAGE)
 package:
@@ -24,6 +26,9 @@ package:
 bin/pqtls-loadclient: tools/loadclient/main.go tools/loadclient/go.mod .go-version
 	mkdir -p bin
 	CGO_ENABLED=0 GOMAXPROCS=2 GOTOOLCHAIN=local $(GO) -C tools/loadclient build -trimpath -o ../../$@ .
+bin/pqtls-healthcheck: tools/loadclient/cmd/healthcheck/main.go tools/loadclient/go.mod .go-version
+	mkdir -p bin
+	CGO_ENABLED=0 GOMAXPROCS=2 GOTOOLCHAIN=local $(GO) -C tools/loadclient build -trimpath -o ../../$@ ./cmd/healthcheck
 benchmark: bin/pqtls-loadclient
 	python3 tools/experiments.py benchmark --image $(IMAGE)
 browsers:

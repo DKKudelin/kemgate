@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 PQ_GROUP = "X25519MLKEM768"
 PROFILES = {
     "compat": {

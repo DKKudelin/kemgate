@@ -24,7 +24,10 @@ milestone is a reproducible engineering preview of a PQ TLS migration toolkit.
   and managed application clients.
 - TLS resumption with explicit evidence of original key exchange, lifetime,
   key rotation, and performance tradeoffs; keep 0-RTT disabled until reviewed.
-- Certificate renewal and rotation, health checks, graceful reload, and rollback.
+- [x] Frontend certificate/key validation, versioned directory stores, authenticated
+  health checks, graceful Nginx reload, rollback and interrupted-transaction recovery.
+- ACME issuance/renewal integration, backend CA/key rotation, multi-instance
+  coordination and monitoring across the actual deployment.
 - WAN/MTU/packet-loss tests and realistic application responses.
 - Documented fronting-proxy trust policies and application compatibility.
 - Measured operational limits and acceptance criteria for a real deployment.

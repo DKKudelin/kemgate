@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pqtls  # noqa: E402
 from runtime_check import SOURCE_FILES as RUNTIME_SOURCE_FILES
+from certificates import SOURCE_FILES as ROTATION_SOURCE_FILES
 
 FILES = [
     "README.md", "README.ru.md", "SPEC.md", "Dockerfile", ".dockerignore", ".gitignore", "Makefile",
@@ -24,6 +25,9 @@ FILES = [
     "tools/build_rootfs.py", "tools/runtime_check.py", "tools/audit_image.py", "tools/install_audit_tools.py",
     "tests/test_runtime.py",
     "tools/browser-trust-check.js", "reports/reference/runtime.json", "reports/runtime.json",
+    "tools/certificates.py", "tools/rotation_lab.py", "tests/test_certificates.py",
+    "tools/loadclient/cmd/healthcheck/main.go", "tools/loadclient/cmd/healthcheck/main_test.go",
+    "bin/pqtls-healthcheck", "docs/CERTIFICATES.md", "reports/rotation.json", "reports/reference/rotation.json",
     "docs/IMAGE-MINIMIZATION.md",
     "docs/ARCHITECTURE.md", "docs/OPERATIONS.md", "docs/DEPENDENCIES.md", "docs/RELEASING.md",
     "reports/reference/README.md", "reports/reference/lab.json", "reports/reference/benchmark.json",
@@ -31,6 +35,7 @@ FILES = [
     "reports/image-audit.md", "reports/reference/sbom.cdx.json",
     "reports/reference/os-vulnerabilities.json", "reports/reference/audit.json",
     "reports/reference/host-environment.json",
+    "reports/reference/benchmark-interruption.json",
     "sources.lock.json", "pqtls.py", "tools/lab.py", "tools/package.py",
     "tests/test_security.py", "examples/compat.conf", "examples/strict.conf",
     "tests/test_experiments.py", "tests/test_publication.py", "tools/fixture.py", "tools/experiments.py",
@@ -68,6 +73,13 @@ def main():
     image = json.loads(subprocess.check_output(["docker", "image", "inspect", args.image], text=True))[0]
     if image["Id"] != evidence.get("image_id"):
         raise SystemExit("The current image differs from the image tested in the lab")
+    rotation = json.loads((ROOT / "reports/rotation.json").read_text())
+    if (not rotation.get("passed") or not rotation.get("cleanup_ok")
+            or rotation.get("image_id") != image["Id"]
+            or rotation.get("client_sha256") != sha256(ROOT / "bin/pqtls-healthcheck")
+            or set(rotation.get("tested_sources", {})) != set(ROTATION_SOURCE_FILES)
+            or any(sha256(ROOT / name) != digest for name, digest in rotation.get("tested_sources", {}).items())):
+        raise SystemExit("A successful rotation lab for the current sources, health client and image is required")
     audit = json.loads((ROOT / "reports/reference/audit.json").read_text())
     if (audit.get("inspected_image_id") != image["Id"]
             or set(audit.get("files", {})) != {"sbom.cdx.json", "os-vulnerabilities.json", "runtime.json"}):

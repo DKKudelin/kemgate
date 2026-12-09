@@ -29,7 +29,8 @@ utilities. The source-built OpenSSL is recorded separately in the inventory.
 
 The reference containers use UID 10001, read-only root filesystems, no Linux
 capabilities, explicit CPU/memory/PID limits, and writable temporary storage.
-Private keys are individually mounted. No automatic production configuration
+Private keys use individual read-only mounts in the static lab or a dedicated
+read-only directory store for checked frontend rotation. No automatic production configuration
 or host-library replacement is performed.
 
 ## Policy and trust
@@ -84,3 +85,21 @@ This establishes private-CA trust in that Firefox build, not public WebPKI or
 Safari compatibility. The system trust store is not modified.
 See [Playwright launch configuration](https://playwright.dev/docs/api/class-browsertype)
 and [Firefox certificate policy](https://firefox-admin-docs.mozilla.org/reference/policies/certificates/).
+
+## Certificate control plane
+
+The optional host-side certificate tool validates an existing pair, creates a
+restricted version directory and atomically switches a relative `current`
+symlink under a per-store lock. A fsynced pending marker binds the previous and
+candidate versions to one container/image, trust input and health target.
+No controller, shell or Docker socket is added to the gateway image.
+
+The Nginx adapter requires a read-only directory mount and the reference launch
+configuration. It tests and reloads Nginx, then observes the candidate leaf DER
+fingerprint, verified issuer/hostname, hybrid group and HTTP status on three
+fresh connections. These observations come from one Go TLS connection per check;
+HTTP content cannot supply the certificate or negotiated-group fields.
+Failed activation restores and verifies the previous pair; unresolved or
+interrupted transactions require explicit recovery. ACME issuance, multi-node
+coordination and backend trust rotation are outside this adapter.
+See [certificate operations](CERTIFICATES.md) for the complete scope and limits.

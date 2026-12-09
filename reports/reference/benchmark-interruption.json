@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-09T15:11:13.232065+00:00",
+  "version": "0.5.0",
+  "attempt": "initial incomplete load series",
+  "exit_code": 143,
+  "signal": "SIGTERM",
+  "sender": "unknown",
+  "complete": false,
+  "logged_completed_trial_summaries": 15,
+  "final_raw_report_written": false,
+  "used_as_release_evidence": false,
+  "cleanup": "three pqtls-exp-906b0abbc4fc service containers and its internal network removed after process termination"
+}

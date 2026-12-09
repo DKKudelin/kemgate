@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 — Certificate rotation and recovery
+
+- Validate frontend certificate/key matching, DNS identity, chain, server purpose,
+  current validity and the required remaining lifetime before installation.
+- Keep restricted versioned certificate pairs behind an atomic directory symlink,
+  with a per-store lock and durable pending-transaction marker.
+- Check the reference Nginx mount/launch topology, test configuration, gracefully
+  reload, and confirm the exact leaf fingerprint, verified hybrid TLS and healthy
+  HTTP on fresh connections. Repeated installation of the active pair is a healthy no-op.
+- Restore and verify the previous pair after a failed reload or health check;
+  retain unresolved transactions for explicit recovery after interruption.
+- Exercise active requests, fresh-connection sampling, invalid candidates,
+  real Nginx/HTTP failure injection and recovery in a disposable CI lab.
+
 ## 0.4.0 — Minimal runtime and authenticated browser checks
 
 - Assemble a scratch runtime from Nginx/OpenSSL's ELF dependency closure, CA data,

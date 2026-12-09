@@ -7,7 +7,7 @@ continuing claim that no vulnerabilities exist.
 |---|---|---|
 | Nginx | 1.30.8, OCI digest in sources.lock.json | [Downloads](https://nginx.org/en/download.html), [advisories](https://nginx.org/en/security_advisories.html) |
 | OpenSSL | 3.5.10, archive SHA-256 | [Release](https://github.com/openssl/openssl/releases/tag/openssl-3.5.10), [3.5 advisories](https://www.openssl-library.org/news/vulnerabilities-3.5/) |
-| Benchmark Go | Minimum 1.26.12; CI also checks 1.27.5 | [Release history](https://go.dev/doc/devel/release), [downloads](https://go.dev/dl/) |
+| Go clients | Minimum 1.26.12; CI also checks 1.27.5 | [Release history](https://go.dev/doc/devel/release), [downloads](https://go.dev/dl/) |
 | Python | 3.11+; CI 3.11/3.14 | Host/CI standard library only |
 | Browser tooling | @playwright/cli@0.1.25 | [Upstream](https://github.com/microsoft/playwright-cli); engine packages installed separately |
 | GitHub Actions | Full commit SHAs in .github/workflows/ci.yml | Official actions repositories; Dependabot proposes updates |
@@ -15,7 +15,9 @@ continuing claim that no vulnerabilities exist.
 The original 0.2.0 load binary used Go 1.26.3. Go has since published security
 fixes in that branch. The public preview raises the minimum to 1.26.12 and
 requires rebuilding the binary and rerunning experiments. This toolchain is
-used only by the optional benchmark; it is not the Nginx/OpenSSL runtime.
+used by the optional benchmark and certificate health checker; it is not the
+Nginx/OpenSSL runtime. The health checker uses verified Go TLS state to bind
+the served leaf fingerprint, hybrid group and HTTP status to one connection.
 
 Nginx/OpenSSL upstream version/advisory review did not identify a newer stable
 1.30.x / 3.5.x patch at the review date. This is a version/advisory review,
@@ -29,7 +31,8 @@ which records unresolved findings.
 3. Update Dockerfile and sources.lock.json together. For Go, also update
    .go-version, tools/loadclient/go.mod, the CI matrix, and documentation.
 4. Preserve changed upstream license notices.
-5. Run `make check`, rebuild the image/client, and run `make doctor` / `make lab`.
+5. Run `make check`, rebuild the image/clients, and run `make doctor`, `make lab`
+   and the certificate rotation lab.
 6. Rerun browser/load experiments before issuing new performance/compatibility
    claims or packaging. Reports bind the tested source hashes and image ID.
 7. Review the complete image package inventory and current scanner findings
@@ -66,7 +69,7 @@ They are host/CI audit tools, outside the gateway runtime and offline bundle:
 
 ```bash
 python3 tools/install_audit_tools.py
-python3 tools/audit_image.py --image pq-tls:0.4.0 \
+python3 tools/audit_image.py --image pq-tls:0.5.0 \
   --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
   --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```

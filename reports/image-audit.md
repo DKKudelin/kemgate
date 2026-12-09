@@ -1,13 +1,13 @@
 # Reference image dependency audit
 
-Date: 2026-12-09. Runtime: `pq-tls:0.4.0`, Linux/amd64.
-Image ID: `sha256:ea22ebdab08094bc087f7749eb79db1bbde1ba6f4576da80ea724f28e3d857b0`.
+Date: 2026-12-09. Runtime: `pq-tls:0.5.0`, Linux/amd64.
+Image ID: `sha256:de6630ea2b184d482dc52a6d825764b625ac599d51b7793e4a92c4168bee9968`.
 
 ## Method and coverage
 
 Syft 1.57.2 generated the [CycloneDX inventory](reference/sbom.cdx.json).
 Trivy 0.77.0 scanned Debian OS-package metadata directly from the image,
-using its database updated 2026-12-09 at 07:28 UTC. All severities are retained;
+using its database updated 2026-12-09 at 13:20 UTC. All severities are retained;
 no ignore file or status suppression was used. [Audit metadata](reference/audit.json)
 records timestamps, image identity, coverage checks, and file hashes.
 
@@ -27,7 +27,7 @@ advisories and application-specific reachability still require review.
 
 ```bash
 python3 tools/install_audit_tools.py
-python3 tools/audit_image.py --image pq-tls:0.4.0 \
+python3 tools/audit_image.py --image pq-tls:0.5.0 \
   --syft .runtime/audit-tools/syft --trivy .runtime/audit-tools/trivy \
   --trivy-cache .runtime/trivy-cache --fail-on HIGH,CRITICAL
 ```
@@ -42,13 +42,18 @@ OpenSSL, their resolved ELF dependency closure, CA/configuration data, and
 license/provenance metadata into scratch. Shell, package manager, interpreters,
 optional Nginx modules, and unused OS libraries are absent.
 
-| OS scan severity | 0.3.1 entries | 0.4.0 entries |
+| OS scan severity | 0.3.1 entries | 0.5.0 entries |
 |---|---:|---:|
 | Critical | 0 | 0 |
 | High | 46 | 0 |
 | Medium | 54 | 1 |
 | Low | 67 | 15 |
 | Unknown | 18 | 6 |
+
+The 0.3.1 baseline used the earlier 07:28 UTC database snapshot on the same
+date. The 0.5 refresh leaves the 0.4 finding counts unchanged; its runtime
+filesystem is unchanged and the image version label is updated. Certificate
+operations and the health binary remain host-side tooling, outside the image.
 
 See the [component disposition](../docs/IMAGE-MINIMIZATION.md) for all 11 previous
 High CVEs and the files/packages removed. This is component removal, not a patch

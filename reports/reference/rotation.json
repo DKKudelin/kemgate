@@ -1,0 +1,534 @@
+{
+  "version": "0.5.0",
+  "timestamp": "2026-12-09T15:10:33.155744+00:00",
+  "image": "pq-tls:0.5.0",
+  "checks": [
+    {
+      "name": "validated initial pair installed with restricted private-key permissions",
+      "passed": true
+    },
+    {
+      "name": "baseline validates certificate, hostname, hybrid group and HTTP on one connection",
+      "passed": true
+    },
+    {
+      "name": "new certificate and key activate after authenticated health confirmation",
+      "passed": true,
+      "health": {
+        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false,
+        "consecutive_confirmations": 3
+      }
+    },
+    {
+      "name": "active verified hybrid request completes across graceful reload",
+      "passed": true,
+      "before": {
+        "status": 200,
+        "connection": "3",
+        "connection_requests": 1,
+        "group": "X25519MLKEM768",
+        "body_expected_bytes": 16384,
+        "body_buffered_bytes": 1749
+      },
+      "after": {
+        "body_bytes": 16384,
+        "body_sha256": "1bd4db450abc8914c2fac721cace2704ff4c16028e6d07293154dad289835694"
+      }
+    },
+    {
+      "name": "sampled fresh TLS connections remain authenticated and HTTP-healthy during rotation",
+      "passed": true,
+      "samples": [
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        },
+        {
+          "passed": true,
+          "http_status": 200,
+          "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2"
+        }
+      ],
+      "note": "Native host TLS compatibility sampler; not a PQ or zero-downtime guarantee"
+    },
+    {
+      "name": "repeated active pair is a healthy no-op",
+      "passed": true
+    },
+    {
+      "name": "rejects mismatched key before changing active files",
+      "passed": true
+    },
+    {
+      "name": "rejects wrong hostname before changing active files",
+      "passed": true
+    },
+    {
+      "name": "rejects untrusted issuer before changing active files",
+      "passed": true
+    },
+    {
+      "name": "rejects expired certificate before changing active files",
+      "passed": true
+    },
+    {
+      "name": "rejects insufficient remaining lifetime before changing active files",
+      "passed": true
+    },
+    {
+      "name": "automatic rollback after Nginx validation failure",
+      "passed": true,
+      "restored_health": {
+        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false
+      }
+    },
+    {
+      "name": "automatic rollback after real HTTP 503 after reload",
+      "passed": true,
+      "restored_health": {
+        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false
+      }
+    },
+    {
+      "name": "SIGKILL transaction recovers even when selected candidate fails nginx -t",
+      "passed": true,
+      "writer_exit_code": -9,
+      "health": {
+        "certificate_sha256": "d9e54178afe7a3be5b3018ec9288da1cbb9fe1058fa822b177dfded76362e3e2",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false,
+        "consecutive_confirmations": 3
+      }
+    },
+    {
+      "name": "strict frontend rotates with the same verified hybrid health policy",
+      "passed": true,
+      "health": {
+        "certificate_sha256": "68050834ada7b9ca09352498e4ec81a99b71ed74540dad1883f34ecf84b32db7",
+        "certificate_verified": true,
+        "go_version": "go1.26.12",
+        "group": "X25519MLKEM768",
+        "http_status": 200,
+        "passed": true,
+        "protocol": "TLSv1.3",
+        "session_resumed": false,
+        "consecutive_confirmations": 3
+      }
+    },
+    {
+      "name": "adapter rejects individual certificate/key bind mounts",
+      "passed": true
+    }
+  ],
+  "client_sha256": "8e6f1c09029f81bf32c4d2b419a42c1416df24d61e8626705668ab989127fca2",
+  "tested_sources": {
+    "tools/certificates.py": "34321f03801f51e1e816982e20ec76b8bcb084f8742dc4a5ea3a8057aa9c6975",
+    "tools/rotation_lab.py": "2845fc2cd7db4bb2dbcc8803f8c9ba2ce182ba8a9ce86707208f6bbca3287944",
+    "tests/test_certificates.py": "52a3de6a3079c44bad839055a08fcee9d58e74eed553057904078df37dae2e1f",
+    "tools/loadclient/cmd/healthcheck/main.go": "0e3864a8271aa8228381fddd9ab056fc7af6151ea4a62e0d305e6474bb3ad69b",
+    "tools/loadclient/cmd/healthcheck/main_test.go": "a04627cce69eae522997f29b29360d5f7f657a3396e8b8bd335ad558eb6e68d6",
+    "tools/loadclient/go.mod": "1613d0d6a15dbf66d4d9d816af15cd0c103512730af09f8747c07ce8932ba026",
+    ".go-version": "46240ddea73b23b6d251d0dd329ec94193ace21ec29e4de47c99679f47067b3d",
+    "pqtls.py": "8a8b7f016a3a33ad3943a45c5a262949583cec11dd41291f828df316005bccd8",
+    "tools/lab.py": "6590f4c4f4aa4610fcd933f6895dd32e51e438cfe306a8e8631a9d38211f7e03",
+    "Dockerfile": "c0d628a4c436b85f67e3c118a4ead7c7429120b88cfebd27dd735fdfeb0e078f",
+    "sources.lock.json": "94edd0014aaa95e060fcf5214491fa9699213acefa725e06feb30ae2ea6eea73",
+    "Makefile": "d7d6c28881e18e2c2a9003795cc8916b79172e65400b31c3501b849775ba5689"
+  },
+  "image_id": "sha256:de6630ea2b184d482dc52a6d825764b625ac599d51b7793e4a92c4168bee9968",
+  "cleanup_ok": true,
+  "cleanup_errors": [],
+  "passed": true
+}
